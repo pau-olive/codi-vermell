@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CODI VERMELL — la nit</title>
+    <meta
+      name="description"
+      content="Hospital de nit, quatre de guàrdia, entren ferits. Que no se'n mori cap. Però un de vosaltres vol que en morin tres."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link rel="stylesheet" href="estil.css" />
+    <link rel="stylesheet" href="estil-joc.css" />
+    <link rel="stylesheet" href="minijocs.css" />
+    <link rel="stylesheet" href="joc-nit.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <link rel="stylesheet" href="portada.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070b0a'/%3E%3Cpath d='M3 17h5l2-6 3 12 3-9 2 3h11' stroke='%23ff4d5e' stroke-width='2' fill='none'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main id="app"></main>
+
+    <!--
+      L'HOSPITAL MODELAT. Va abans que el joc i en un mòdul a part a posta.
+
+      `hospital3d.js` canvia l'arquitectura de caixes que genera `motor3d.js`
+      pel model fet amb Blender (`model/hospital.glb`) i, de pas, comença a
+      baixar-lo mentre encara s'està al menú. Ho fa des de fora, embolcallant
+      el motor: no hi ha ni una línia tocada a `motor3d.js`, que el
+      comparteixen el joc nou i el vell.
+
+      És additiu i reversible: si el `.glb` no hi és o no arriba, el joc es
+      queda amb la geometria de sempre. Treure aquestes dues línies el torna
+      exactament a com era.
+
+      Va DAVANT del mòdul del menú perquè els mòduls s'executen en ordre: el
+      motor ha d'estar embolcallat abans que ningú en pugui fer cap.
+    -->
+    <script type="module" src="./hospital3d.js"></script>
+    <!-- Ajustos (P), xat amb veu (V) i resum (J): un sol script, la resta viatja amb ell. -->
+    <script type="module" src="./ajustos.js"></script>
+
+    <script type="module">
+      /**
+       * La porta d'entrada del joc.
+       *
+       * Abans aquí hi havia la partida: s'hi entrava per una adreça amb
+       * paràmetres i prou. Ara hi ha el MENÚ (`menu.js`), que és qui sap
+       * crear sales, triar càrrec, ajustar el so, obrir la pausa i tornar
+       * aquí quan s'abandona una partida. Aquest fitxer només diu on va tot:
+       * `#app` és per a la partida, i el menú es penja a part de `<body>`
+       * perquè el joc buida `#app` en arrencar.
+       *
+       * Els paràmetres de l'adreça segueixen valent, perquè és com es passa
+       * una sala a algú altre:
+       *   ?sala=ABCD      entra directament a la pantalla del codi, plena
+       *   ?rol=logistica  deixa triat aquest càrrec
+       *   ?nom=Pau        deixa escrit aquest nom
+       *   ?pelicula=1     torna a posar la pel·lícula
+       */
+      import { arrencaMenu } from './menu.js';
+
+      const arrel = document.querySelector('#app');
+
+      try {
+        // Ganxo de proves: des de fora es pot mirar en quina pantalla som i
+        // forçar accions sense haver de clicar res.
+        window.__MENU = await arrencaMenu(arrel);
+      } catch (e) {
+        arrel.innerHTML =
+          `<div class="carregant"><div class="punts">NO S’HA POGUT OBRIR</div><small>${e.message}</small></div>`;
+        console.error(e);
+      }
+    </script>
+  </body>
+</html>

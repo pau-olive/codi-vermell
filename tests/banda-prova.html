@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Codi Vermell — prova de la banda sonora</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { background:#12151c; color:#dfe6f0; font:14px/1.4 system-ui,sans-serif; margin:0; padding:16px; max-width:980px; margin:auto }
+  h1 { font-size:18px } h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:#8fa3bf; margin:18px 0 6px }
+  button { background:#232a38; color:#dfe6f0; border:1px solid #34405a; border-radius:6px; padding:6px 10px; margin:2px; cursor:pointer; font:inherit }
+  button:hover { background:#2f3a52 } button.on { background:#a62b2b; border-color:#d44 }
+  canvas { width:100%; height:80px; background:#0a0c10; border-radius:6px; display:block }
+  .fila { display:flex; align-items:center; gap:10px; flex-wrap:wrap } input[type=range] { width:220px }
+  pre { background:#0a0c10; padding:8px; border-radius:6px; max-height:160px; overflow:auto; font-size:12px }
+  #estat { color:#9fd; font-family:monospace; font-size:12px }
+</style>
+</head>
+<body>
+<h1>Banda sonora — prova a mà</h1>
+<p>Fes clic a qualsevol botó per començar (el navegador no deixa sonar abans del primer gest). <b>M</b> silencia la música.</p>
+<canvas id="espectre" width="900" height="80"></canvas>
+<div class="fila"><span>Volum <input id="vol" type="range" min="0" max="1" step="0.01" value="0.55"></span>
+  <button id="mut">Silenci (M)</button></div>
+<div id="estat"></div>
+<h2>Fase</h2><div id="fases"></div>
+<h2>Rol (hi sona el leitmotiv; «targeta» = pantalla de resultats)</h2><div id="rols"></div>
+<h2>Situació (cada id de la taula; el catàleg real si existeix)</h2><div id="sits"></div>
+<h2>Amenaça: distància al zombi més proper</h2>
+<div class="fila"><input id="dist" type="range" min="0" max="40" step="0.5" value="40"><span id="distTxt">cap</span>
+  <label><input type="checkbox" id="pers"> persegueix</label></div>
+<h2>Stingers</h2><div id="stg"></div>
+<h2>Registre</h2><pre id="log"></pre>
+<script type="module">
+import { BandaSonora as B, ROLS, SITUACIONS, STINGERS_LLISTA } from './banda-sonora.js';
+window.B = B;
+B.init();
+const $ = (id) => document.getElementById(id);
+const log = (t) => { $('log').textContent = `${new Date().toLocaleTimeString()} ${t}\n` + $('log').textContent.slice(0, 3000); };
+const boto = (pare, text, fn) => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => { fn(); log(text); }; $(pare).append(b); };
+
+boto('fases', 'menú', () => B.fase('menu'));
+for (let n = 1; n <= 4; n++) boto('fases', `cinemàtica nit ${n}`, () => B.fase('cinematica', { nit: n }));
+for (let n = 1; n <= 4; n++) boto('fases', `nit ${n}`, () => B.fase('nit', { nit: n }));
+boto('fases', 'resultats (0 morts)', () => B.fase('resultats', { nit: 2, morts: 0 }));
+boto('fases', 'resultats (3 morts)', () => B.fase('resultats', { nit: 2, morts: 3 }));
+boto('fases', 'final: victòria', () => B.fase('final', { guanya: true }));
+boto('fases', 'final: derrota', () => B.fase('final', { guanya: false }));
+boto('rols', 'cap rol', () => B.rol(null));
+for (const r of ROLS) { boto('rols', r, () => B.rol(r)); boto('rols', `${r} (targeta)`, () => B.rolTargeta(r, 8)); }
+const ids = new Set(Object.keys(SITUACIONS));
+function pinta() { $('sits').innerHTML = ''; boto('sits', 'neteja', () => B.situacio(null)); for (const id of ids) boto('sits', id, () => B.situacio(id)); }
+B.carregaCataleg().then((c) => { if (c) for (const k of c.keys()) ids.add(k); pinta(); });
+pinta();
+for (const s of STINGERS_LLISTA) boto('stg', s, () => B.stinger(s));
+
+const dist = $('dist');
+dist.oninput = () => { const d = +dist.value; $('distTxt').textContent = d >= 40 ? 'cap' : `${d} m`; B.amenaça(d >= 40 ? null : d, { persegueix: $('pers').checked }); };
+$('pers').onchange = dist.oninput;
+$('vol').oninput = (e) => B.volum(+e.target.value);
+$('mut').onclick = () => B.mute();
+
+const cv = $('espectre'); const g = cv.getContext('2d');
+function dibuixa() {
+  requestAnimationFrame(dibuixa);
+  const an = B.analitzador; if (!an) return;
+  const f = new Float32Array(an.frequencyBinCount); an.getFloatFrequencyData(f);
+  g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = '#e8573d';
+  const N = 90; const hz = B.ctx.sampleRate / an.fftSize;
+  for (let i = 0; i < N; i++) {
+    const a = Math.floor(30 * (6000 / 30) ** (i / N) / hz);
+    const b = Math.max(a + 1, Math.floor(30 * (6000 / 30) ** ((i + 1) / N) / hz));
+    let m = -140; for (let k = a; k < b; k++) m = Math.max(m, f[k]);
+    const h = Math.max(0, (m + 100) / 100) * cv.height;
+    g.fillRect(i * (cv.width / N), cv.height - h, cv.width / N - 1, h);
+  }
+  const e = B.estat();
+  $('estat').textContent = `${e.fase} · rol=${e.rol} · ${e.tempo.toFixed(0)} bpm · capes ` + Object.entries(e.capes).map(([k, v]) => `${k}:${v.toFixed(2)}`).join(' ') + ` · ctx=${B.ctx.state}`;
+  $('mut').classList.toggle('on', B.mutat);
+}
+dibuixa();
+</script>
+</body>
+</html>

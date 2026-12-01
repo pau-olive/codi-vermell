@@ -1,0 +1,27 @@
+CODI VERMELL - paquet d'entrega
+================================
+
+COM ES JUGA (Windows)
+1. Descomprimeix el zip a qualsevol carpeta (millor fora de "Descarregues" si l'antivirus protesta).
+2. Fes doble clic a jugar.cmd. S'obre una finestra negra (el servidor) i, al cap de 3 segons, el navegador.
+3. Si el navegador no s'obre, escriu http://localhost:4310 a Chrome o Edge.
+4. Crea una sala, tria un carrec i prem Comencar. Els carrecs que no agafi ningu els juga la maquina.
+   Per jugar amb mes gent de la mateixa xarxa: http://<IP-del-teu-PC>:4310 i el codi de 4 lletres.
+
+CONTROLS: WASD moure, E mirar/curar/agafar (mantingut = curar), F disparar, Q habilitat del carrec,
+R usar objecte, G deixar-lo, 1-6 rànures, TAB inventari, C netejar sala infectada, B sellar porta,
+V parlar (mantingut), T xat de text, P ajustos, ESC pausa.
+
+QUE HI HA DINS
+  jugar.cmd         arrenca el servidor local i obre el navegador (mode sense xarxa)
+  node\node.exe     Node.js 22.23.2 portable per a Windows (no cal instal.lar res)
+  joc\              el joc: server\, public\, prompts\, eines-3d\planta.json i el README
+  CODI-VERMELL-Dossier-de-disseny.pdf, CODI-VERMELL-Fitxa-comercial.pdf, GUIO-DEFENSA.md
+  CREDITS.txt       atribucions CC0 i CC-BY dels models 3D
+
+REQUISITS: Windows 10/11 de 64 bits i un navegador modern (Chrome o Edge). Cap connexio a internet.
+Sense internet el joc va en mode local (textos fixos en lloc del model de llenguatge).
+Si no hi ha targeta grafica, el 3D va a poques imatges per segon: ajustos (P) > Grafics > qualitat baixa.
+
+A LINUX O MAC: instal.la Node 18+ i, dins de la carpeta joc\, executa:  CV_MODE=local node server/index.js
+Aixo no es un .exe: es un paquet amb Node portable. Vegeu joc\README.md.

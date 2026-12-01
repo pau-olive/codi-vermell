@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sortida de l'agent PNJ (Central de Coordinació)",
+  "type": "object",
+  "required": ["resposta", "to"],
+  "additionalProperties": false,
+  "properties": {
+    "resposta": { "type": "string", "minLength": 60, "maxLength": 500 },
+    "dada_revelada": { "type": ["string", "null"], "maxLength": 140 },
+    "to": { "type": "string", "enum": ["collaborador", "cautelos", "defensiu", "urgent"] }
+  }
+}

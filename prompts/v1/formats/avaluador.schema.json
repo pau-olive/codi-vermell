@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sortida de l'agent Avaluador Final",
+  "type": "object",
+  "required": ["veredicte", "moment_clau", "consequencies", "per_rol", "llico", "si_tornessiu"],
+  "additionalProperties": false,
+  "properties": {
+    "veredicte": { "type": "string", "minLength": 180, "maxLength": 700 },
+    "moment_clau": { "type": "string", "minLength": 30, "maxLength": 320 },
+    "consequencies": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["fet", "causa"],
+        "additionalProperties": false,
+        "properties": {
+          "fet": { "type": "string", "minLength": 10, "maxLength": 240 },
+          "causa": { "type": "string", "minLength": 10, "maxLength": 240 }
+        }
+      }
+    },
+    "per_rol": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 10, "maxLength": 300 }
+    },
+    "llico": { "type": "string", "minLength": 20, "maxLength": 260 },
+    "si_tornessiu": { "type": "string", "minLength": 20, "maxLength": 260 }
+  }
+}

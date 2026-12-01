@@ -1,0 +1,392 @@
+/* ==========================================================================
+   CODI VERMELL — EL MENÚ, LA SALA D'ESPERA, ELS AJUSTOS I LA PAUSA
+   --------------------------------------------------------------------------
+   Aquest full NO reinventa l'estètica: les tipografies, els colors i les
+   peces (`.boto`, `.camp`, `.fitxa-rol`, `.etiqueta`, `.portada`) són les de
+   `estil.css`, i aquí només hi ha el que el menú necessita de més.
+
+   Tres decisions que semblen rares i no ho són:
+
+   · `.cv-menu` va a `z-index: 50`, just PER SOTA de la trama de línies de
+     `body::before` (59 i 60). Volem que el menú quedi sota la mateixa trama
+     de monitor que la resta del lloc; si hi anés a sobre, el menú semblaria
+     una pàgina diferent enganxada al joc.
+   · `.cv-pausa`, al contrari, va molt amunt (300): ha de tapar la reunió i
+     la pantalla de final, que ja viuen a 60.
+   · Tot és GROS. Es llegeix de nit, de pressa, i sovint projectat; les
+     mides van en `clamp()` amb `vw` perquè una demostració en una finestra
+     petita i un portàtil de 15 polzades es llegeixin igual de bé.
+   ========================================================================== */
+
+.cv-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  background: var(--nit-0, #070b0a);
+}
+.cv-menu[hidden] { display: none !important; }
+
+/* El node de pas de la pel·lícula: la cinemàtica es pinta a pantalla sencera
+   i no ha de compartir espai amb res. */
+.cv-cine { position: fixed; inset: 0; z-index: 55; }
+
+.cv-menu kbd,
+.cv-pausa kbd {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 0.86em;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 2px 6px 3px;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------- portada */
+
+.menu-portada { min-height: 100vh; }
+
+/* Els botons i les xifres van junts en un sol bloc: `.portada-esq` reparteix
+   l'alçada entre els seus fills amb `space-between`, i tres fills deixaven un
+   forat al mig que no era de ningú. */
+.menu-baix { position: relative; z-index: 1; }
+
+.menu-opcions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 34px;
+}
+.menu-opcions .fila { gap: 8px; }
+
+/* JUGAR és el botó més gros de la pàgina a posta: és el 95 % del que la gent
+   vol fer en obrir això. */
+.menu-gros {
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  padding: 18px 44px;
+  letter-spacing: 0.16em;
+}
+
+.menu-bloc { display: flex; flex-direction: column; gap: 10px; }
+.menu-nota {
+  margin: 0;
+  color: var(--tinta-3);
+  font-size: 0.82rem;
+  max-width: 54ch;
+}
+.menu-avis {
+  margin: 4px 0 0;
+  color: var(--groc);
+  font-size: 0.86rem;
+  border-left: 2px solid var(--groc);
+  padding-left: 12px;
+}
+
+/* La descripció del càrrec en monoespaiada i no en condensada: són dues
+   línies de text corrent que s'han de llegir, no un titular. */
+.cv-menu .fitxa-rol p {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.fitxa-rol h3 kbd { color: var(--tinta-3); margin-right: 6px; }
+.fitxa-rol .estat-rol.persona { color: var(--tinta-2); }
+.fitxa-rol.triat .estat-rol { color: var(--fosfor); }
+
+/* ----------------------------------------- pantalles centrades (full/caixa) */
+
+.menu-full {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 48px);
+}
+.menu-caixa,
+.pausa-caixa {
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--nit-1, #0b1211);
+  border: 1px solid var(--linia, #22332f);
+  box-shadow: var(--ombra, 0 18px 50px -24px #000);
+  padding: clamp(22px, 3.4vw, 38px);
+}
+.menu-caixa.ampla,
+.pausa-caixa.ampla { width: min(100%, 720px); }
+
+.menu-titol {
+  font-family: var(--cond);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 0.9;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.menu-titol.alerta { color: var(--vermell); }
+
+.menu-peu { margin-top: 6px; }
+
+/* «Començar la nit» ocupa una fila sencera: és l'única cosa que es vol fer en
+   aquesta pantalla, i compartir línia amb «sortir» el feia semblar una opció
+   més de tres. */
+.menu-sortides { display: grid; gap: 10px; }
+.menu-sortides .menu-gros { width: 100%; }
+
+/* ------------------------------------------------------- entrar amb un codi */
+
+/* El codi s'escriu gros i espaiat: són quatre lletres dictades per telèfon o
+   llegides d'una pantalla aliena, i la diferència entre una I i una L a cos
+   15 és precisament l'error que fa que no entris. */
+.menu-codi-camp {
+  background: var(--nit-0);
+  border: 1px solid var(--linia-forta);
+  color: var(--fosfor);
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 4.4rem);
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 10px 0 10px 0.3em;
+  width: 100%;
+}
+.menu-codi-camp:focus { outline: 1px solid var(--fosfor); }
+
+/* -------------------------------------------------------- sala d'espera */
+
+/* El codi de la sala és el que s'ha de passar a algú altre: és l'element més
+   gran de la pantalla perquè es pugui llegir d'una fotografia de mòbil. */
+.menu-codi-gros {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(4rem, 16vw, 8rem);
+  line-height: 0.84;
+  letter-spacing: 0.14em;
+  color: var(--fosfor);
+  text-shadow: 0 0 40px rgba(61, 220, 151, 0.22);
+}
+
+.menu-enllac { gap: 8px; flex-wrap: nowrap; }
+.menu-enllac input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--nit-0);
+  border: 1px solid var(--linia);
+  color: var(--tinta-3);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 10px 12px;
+}
+.menu-enllac .boto { padding: 10px 16px; white-space: nowrap; }
+
+.menu-qui { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.menu-qui li {
+  display: grid;
+  grid-template-columns: 6px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--nit-0);
+  border: 1px solid var(--linia);
+  padding: 11px 14px 11px 0;
+}
+.menu-qui li .barra { align-self: stretch; background: var(--tinta-3); }
+.menu-qui li[data-triatge='vermell'] .barra { background: var(--vermell); }
+.menu-qui li[data-triatge='taronja'] .barra { background: var(--taronja); }
+.menu-qui li[data-triatge='groc'] .barra { background: var(--groc); }
+.menu-qui li[data-triatge='verd'] .barra { background: var(--verd); }
+.menu-qui li.jo { border-color: var(--fosfor-fosc); background: var(--nit-2); }
+.menu-qui b { font-weight: 400; font-size: 1rem; }
+.menu-qui small { display: block; color: var(--tinta-3); font-size: 0.74rem; }
+.menu-qui span {
+  font-family: var(--cond);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.menu-qui .es-persona { color: var(--fosfor); }
+.menu-qui .es-maquina { color: var(--blau); }
+
+/* ------------------------------------------------------------ com es juga */
+
+.menu-premissa {
+  margin: 0;
+  border-left: 2px solid var(--vermell);
+  padding-left: 16px;
+  font-size: 1rem;
+}
+.menu-regles { margin: 0; padding-left: 20px; display: grid; gap: 9px; }
+.menu-regles li { color: var(--tinta-2); font-size: 0.9rem; }
+.menu-regles b { color: var(--tinta); }
+.menu-regles em.roig { color: var(--vermell); font-style: normal; font-weight: 700; }
+.menu-regles kbd { color: var(--tinta); }
+
+/* ---------------------------------------------------------------- ajustos */
+
+.menu-ajustos { display: grid; gap: 22px; }
+.menu-grup { display: grid; gap: 8px; }
+
+.menu-ajust {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 180px) 62px;
+  gap: 14px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--linia);
+}
+.menu-ajust-nom { font-size: 0.92rem; }
+.menu-ajust-nom small {
+  display: block;
+  color: var(--tinta-3);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+.menu-ajust output {
+  font-family: var(--cond);
+  font-size: 0.92rem;
+  color: var(--fosfor);
+  text-align: right;
+  letter-spacing: 0.06em;
+}
+
+/* Els lliscants: carril fi i agafador quadrat, que és el llenguatge de la
+   resta del lloc (res de rodones de sistema operatiu). */
+.menu-ajust input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.menu-ajust input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--linia-forta);
+}
+.menu-ajust input[type='range']::-moz-range-track {
+  height: 3px;
+  background: var(--linia-forta);
+}
+.menu-ajust input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 20px;
+  margin-top: -9px;
+  background: var(--fosfor);
+  border: none;
+  border-radius: 0;
+}
+.menu-ajust input[type='range']::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  background: var(--fosfor);
+  border: none;
+  border-radius: 0;
+}
+.menu-ajust input[type='range']:focus-visible { outline: 1px solid var(--fosfor); outline-offset: 4px; }
+
+/* L'interruptor: una casella gran de debò, no una de sistema de 13 px. */
+.menu-interruptor input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 54px;
+  height: 24px;
+  margin: 0;
+  background: var(--nit-0);
+  border: 1px solid var(--linia-forta);
+  position: relative;
+  cursor: pointer;
+}
+.menu-interruptor input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 20px;
+  background: var(--tinta-3);
+  transition: transform 0.14s, background 0.14s;
+}
+.menu-interruptor input[type='checkbox']:checked { border-color: var(--fosfor-fosc); }
+.menu-interruptor input[type='checkbox']:checked::after {
+  transform: translateX(26px);
+  background: var(--fosfor);
+}
+.menu-interruptor input[type='checkbox']:focus-visible { outline: 1px solid var(--fosfor); outline-offset: 3px; }
+
+/* ------------------------------------------------------------------ pausa */
+
+.cv-pausa {
+  position: fixed;
+  inset: 0;
+  z-index: 300; /* per damunt de la reunió i del final, que són a 60 */
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 48px);
+  background: rgba(4, 7, 6, 0.86);
+  backdrop-filter: blur(3px);
+  overflow: auto;
+}
+.cv-pausa[hidden] { display: none !important; }
+
+.pausa-opcions { display: grid; gap: 9px; }
+.pausa-opcions .boto { width: 100%; text-align: left; }
+
+/* L'ajuda dins de la pausa reaprofita el mateix HTML que la pantalla del
+   menú; aquí només se li treu el centrat a pantalla sencera. */
+.menu-dins { display: block; min-height: 0; padding: 0; }
+.menu-dins .menu-caixa { width: 100%; background: none; border: none; box-shadow: none; padding: 0; }
+
+/* ------------------------------- la sortida al menú des del final de partida */
+
+/* Viu en aquest full i no a `joc-nit.css` perquè el botó és del menú: el joc
+   només l'ensenya si algú li ha donat un menú on tornar. Copia la forma de
+   `.nit-torna`, que és el seu veí, amb la vora apagada: «una altra nit» és
+   el que vol la majoria i ha de seguir essent el botó que crida l'ull. */
+.nit-final-sortides { display: flex; gap: 10px; flex-wrap: wrap; }
+.nit-al-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  border: 1px solid var(--linia, #22332f);
+  border-bottom: 2px solid var(--tinta-3, #647872);
+  color: var(--tinta-2, #9db0ab);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.nit-al-menu:hover { color: var(--tinta, #dde8e4); border-bottom-color: var(--fosfor, #3ddc97); }
+.nit-al-menu kbd {
+  font-family: var(--cond);
+  font-size: 0.86em;
+  padding: 2px 6px 3px;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+}
+
+/* ----------------------------------------- subtítols de la pel·lícula, avall */
+
+/* L'ajust viu aquí i no a `cinematica.js`: la pel·lícula es munta sola i no
+   té ajustos, i una classe al document val igual per a la que s'està veient
+   ara com per a la que es vegi d'aquí a deu minuts. */
+html.cv-sense-subtitols #cine-diu { display: none !important; }
+
+/* ------------------------------------------------------------------ mòbil */
+
+@media (max-width: 920px) {
+  .menu-opcions { margin-top: 26px; }
+  /* El control passa a una segona fila sencera: a 400 px d'ample, un
+     lliscant de 90 px no es pot moure amb el dit. */
+  .menu-ajust { grid-template-columns: minmax(0, 1fr) 62px; }
+  .menu-ajust input[type='range'],
+  .menu-interruptor input[type='checkbox'] { grid-row: 2; grid-column: 1 / -1; }
+}

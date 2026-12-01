@@ -1,0 +1,21 @@
+# configuracio per personatge (landmarks de la foto de cap en pixels: ulls, linia de la boca, barbeta)
+CFG = {
+ 'infermera': dict(photo='h-infermera.png', lm=dict(eyeL=(518, 490), eyeR=(772, 490), mouth=762, chin=925)),
+ 'metge': dict(photo='h-metge.png', lm=dict(eyeL=(539, 477), eyeR=(768, 477), mouth=747, chin=930)),
+ 'seguretat': dict(photo='h-seguretat.png', lm=dict(eyeL=(524, 469), eyeR=(773, 467), mouth=730, chin=896)),
+ 'pacient': dict(photo='h-pacient.png', hair_photo=False, lm=dict(eyeL=(535, 480), eyeR=(779, 483), mouth=741, chin=904)),
+ 'zombi': dict(photo='h-zombi1.png', lm=dict(eyeL=(440, 513), eyeR=(720, 517), mouth=800, chin=1150), jaw='auto', hair_photo=False, tint=(0.93, 1.02, 0.90),
+               swatch='s-pell-verda.png', normal=6.0, rough=0.5,
+               cloth={'elvs_crude_t-shirt_male': dict(swatch='s-bata.png', normal=4.0),
+                      'cortu_cargo_pants': dict(swatch='s-bata.png', normal=4.0, cut=0.55, rag=0.04)}),
+ 'zombi2': dict(photo='h-zombi2.png', lm=dict(eyeL=(540, 440), eyeR=(773, 433), mouth=700, chin=887), jaw='auto', hair_photo=False, tint=(0.93, 1.02, 0.90),
+               swatch='s-pell-verda.png', normal=6.0, rough=0.5,
+               cloth={'joepal_crude_t-shirt_female': dict(swatch='s-escrub.png', normal=4.0),
+                      'toigo_wool_pants': dict(swatch='s-escrub.png', normal=4.0, cut=0.5, rag=0.04)}),
+ 'corredor': dict(photo='h-corredor.png', lm=dict(eyeL=(539, 440), eyeR=(772, 440), mouth=665, chin=953), jaw='auto', hair_photo=False, tint=(0.93, 1.02, 0.90),
+               swatch='s-pell-lila.png', normal=6.0, rough=0.5,
+               cloth={'cortu_cargo_pants': dict(swatch='s-bata.png', normal=4.0, cut=0.6, rag=0.05)}),
+ 'boss': dict(photo='h-boss.png', top=0.14, jaw_gain=0.55, lm=dict(eyeL=(527, 360), eyeR=(780, 363), mouth=585, chin=940), jaw='auto', hair_photo=False,
+               swatch='s-pell-boss.png', normal=3.5, rough=0.55, tint=(0.80, 0.95, 0.80), swatch_gain=0.85,
+               cloth={'cortu_cargo_pants': dict(swatch='s-parracs.png', normal=3.0, cut=0.5, rag=0.05, gain=0.55)}),
+}

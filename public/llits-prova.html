@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CODI VERMELL — prova de llits i fitxes</title>
+    <meta name="color-scheme" content="dark" />
+    <style>
+      /* La tipografia dels cartells es dibuixa en un canvas, i el canvas no
+         en fa servir cap que el document no hagi declarat: sense aquests
+         @font-face les fitxes sortirien amb la lletra de reserva, que és
+         justament el que s'està provant. */
+      @font-face {
+        font-family: 'Barlow Condensed';
+        src: url('fonts/barlow-condensed-700.woff2') format('woff2');
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        src: url('fonts/plex-mono-600.woff2') format('woff2');
+        font-weight: 600;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #070b0f; overflow: hidden; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      #dades {
+        position: fixed; left: 12px; top: 12px; z-index: 5;
+        font: 600 13px/1.5 'IBM Plex Mono', monospace;
+        color: #cfe6e0; background: rgba(7, 11, 15, 0.78);
+        border: 1px solid rgba(207, 230, 224, 0.2);
+        padding: 8px 12px; white-space: pre; pointer-events: none;
+      }
+      #ajuda {
+        position: fixed; right: 12px; bottom: 12px; z-index: 5;
+        font: 600 12px/1.6 'IBM Plex Mono', monospace;
+        color: #8fa6a2; text-align: right; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="llenc"></canvas>
+    <div id="dades">carregant…</div>
+    <div id="ajuda">1–6 distància · ←→ gira · ↑↓ alçada · A-D passos laterals</div>
+
+    <script type="module">
+      /* ====================================================================
+         Banc de proves de `llits.js`.
+
+         No és el joc: és una sala buida amb el MATEIX llum, la MATEIXA boira
+         i la MATEIXA càmera que `motor3d.js`, perquè la pregunta que s'ha de
+         poder respondre aquí («a quinze metres es distingeix un roig d'un
+         verd?») només val si la il·luminació és la de la partida.
+
+         La càmera es mou amb `window.prova`, no amb el ratolí: les captures
+         s'han de poder repetir exactament igual des de Playwright.
+         ==================================================================== */
+      import * as THREE from './vendor/three.module.min.js';
+      import { Llits } from './llits.js';
+
+      const ALCADA = 3.6;
+      const ALCADA_ULLS = 1.66;
+
+      const llenc = document.getElementById('llenc');
+      const escena = new THREE.Scene();
+      escena.background = new THREE.Color(0x070b0f);
+      escena.fog = new THREE.Fog(0x070b0f, 18, 74);
+
+      const camera = new THREE.PerspectiveCamera(74, 1, 0.1, 160);
+      const render = new THREE.WebGLRenderer({ canvas: llenc, antialias: true });
+      render.setPixelRatio(1); // les captures han de ser comparables entre màquines
+
+      /* --- llum: la mateixa recepta que `Motor3D.illumina()` */
+      escena.add(new THREE.AmbientLight(0x6e8aa2, 0.34));
+      escena.add(new THREE.HemisphereLight(0x8fabc0, 0x141b1f, 0.3));
+      const lluna = new THREE.DirectionalLight(0xa6c4dc, 0.22);
+      lluna.position.set(-30, 50, -20);
+      escena.add(lluna);
+      // Una sala llarga: un fluorescent cada vint metres, com a l'hospital.
+      for (let i = 0; i < 3; i++) {
+        const l = new THREE.PointLight(0xdcf0ff, 9, 26, 1);
+        l.position.set(0, ALCADA - 0.45, -6 + i * 14);
+        escena.add(l);
+      }
+
+      /* --- la sala: terra, sostre i dues parets, per tenir fons i no buit */
+      const terra = new THREE.Mesh(
+        new THREE.PlaneGeometry(48, 70),
+        new THREE.MeshLambertMaterial({ color: 0xb9c6c4, emissive: 0xb9c6c4, emissiveIntensity: 0.06 }),
+      );
+      terra.rotation.x = -Math.PI / 2;
+      terra.position.z = 10;
+      escena.add(terra);
+      const sostre = terra.clone();
+      sostre.rotation.x = Math.PI / 2;
+      sostre.position.y = ALCADA;
+      escena.add(sostre);
+      const paret = new THREE.MeshLambertMaterial({ color: 0xa8b8bc, emissive: 0xa8b8bc, emissiveIntensity: 0.05 });
+      for (const x of [-13, 13]) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(0.2, ALCADA, 70), paret);
+        m.position.set(x, ALCADA / 2, 10);
+        escena.add(m);
+      }
+
+      /* --- els quatre llits de la prova ------------------------------------
+         Van en filera i separats 3,2 m, que és la distància real entre llits
+         d'una sala d'urgències. El quart té la fitxa VERDA i el color real
+         ROIG: és el cas que ha de delatar el xip de la mentida. */
+      const llits = new Llits(escena);
+      const FERITS = [
+        { id: 'f1', nom: 'Home, 71 anys', sala: 'urgencies', x: -4.8, z: 0, fitxa: 'roig', real: null, mirat: false },
+        { id: 'f2', nom: 'Dona, 34 anys', sala: 'urgencies', x: -1.6, z: 0, fitxa: 'groc', real: null, mirat: false },
+        { id: 'f3', nom: 'Noi, 19 anys', sala: 'urgencies', x: 1.6, z: 0, fitxa: 'verd', real: null, mirat: false },
+        { id: 'f4', nom: 'Dona, 58 anys', sala: 'urgencies', x: 4.8, z: 0, fitxa: 'verd', real: 'roig', mirat: true },
+      ];
+      llits.actualitza(FERITS);
+
+      // Les tres animacions a la vista alhora: ajupit al primer (el gest que
+      // delata), mirant al segon i curant al tercer.
+      llits.marca('f1', 'fitxa');
+      llits.marca('f2', 'mirant');
+      llits.marca('f3', 'curant');
+
+      /* --- els companys: un caminant i un ajupit al quart llit */
+      const COMPANYS = [
+        // Els tres que caminen van per carrils laterals: pel mig tapaven la
+        // càmera just a la distància que s'està provant.
+        { rol: 'direccio', x: -9, z: 17, fent: null, cap: [-9, 3], tornada: [-9, 17] },
+        { rol: 'infermeria', x: 9, z: 14, fent: null, cap: [9, 2], tornada: [9, 14] },
+        { rol: 'logistica', x: 4.8, z: 1.9, fent: 'fitxa', cap: null },
+        { rol: 'comunicacio', x: 11.5, z: 6, fent: null, cap: [11.5, 20], tornada: [11.5, 6] },
+      ];
+      for (const c of COMPANYS) llits.company(c.rol, c.x, c.z, c.fent);
+
+      /* --- càmera governable des de fora -------------------------------- */
+      const vista = { dist: 15, gir: 0, alt: ALCADA_ULLS, lateral: 0 };
+      function situa() {
+        // El jugador mira cap al nord (−Z) amb el conveni del motor, de manera
+        // que els llits (a z = 0) es veuen des de z positiu.
+        camera.position.set(vista.lateral, vista.alt, vista.dist);
+        camera.rotation.set(0, vista.gir, 0, 'YXZ');
+        document.getElementById('dades').textContent =
+          `distància ${vista.dist.toFixed(1)} m   lateral ${vista.lateral.toFixed(1)} m   gir ${(vista.gir * 180 / Math.PI).toFixed(0)}°`;
+      }
+
+      function mida() {
+        const a = innerWidth;
+        const h = innerHeight;
+        render.setSize(a, h, false);
+        camera.aspect = a / h;
+        camera.updateProjectionMatrix();
+      }
+      addEventListener('resize', mida);
+      mida();
+      situa();
+
+      addEventListener('keydown', (e) => {
+        const m = { Digit1: 2, Digit2: 5, Digit3: 10, Digit4: 15, Digit5: 25, Digit6: 40 };
+        if (m[e.code]) vista.dist = m[e.code];
+        if (e.code === 'ArrowLeft') vista.gir += 0.12;
+        if (e.code === 'ArrowRight') vista.gir -= 0.12;
+        if (e.code === 'ArrowUp') vista.alt += 0.25;
+        if (e.code === 'ArrowDown') vista.alt -= 0.25;
+        if (e.code === 'KeyA') vista.lateral -= 0.6;
+        if (e.code === 'KeyD') vista.lateral += 0.6;
+        situa();
+      });
+
+      /* --- bucle ---------------------------------------------------------- */
+      const rellotge = new THREE.Clock();
+      let t = 0;
+      function fotograma() {
+        const dt = Math.min(rellotge.getDelta(), 0.1);
+        t += dt;
+        // Els companys continuen caminant cap al seu destí: es torna a avisar
+        // cada fotograma perquè és així com ho farà el joc (ve del servidor).
+        for (const c of COMPANYS) {
+          if (!c.cap) continue;
+          const viu = llits.company(c.rol, c.cap[0], c.cap[1], null);
+          // Vaivé: en arribar es canvia el destí per la tornada, i així els
+          // companys caminen sempre i es poden mirar de qualsevol distància.
+          if (Math.hypot(viu.x - c.cap[0], viu.z - c.cap[1]) < 0.25) {
+            const anar = c.cap;
+            c.cap = c.tornada;
+            c.tornada = anar;
+          }
+        }
+        llits.elDeDavant(camera.position, vista.gir);
+        llits.anima(t, dt);
+        render.render(escena, camera);
+        requestAnimationFrame(fotograma);
+      }
+      fotograma();
+
+      /* --- comandament per a Playwright ---------------------------------- */
+      window.prova = {
+        /** Posa la càmera i dibuixa un fotograma amb el rellotge aturat. */
+        mira({ dist = 15, gir = 0, alt = ALCADA_ULLS, lateral = 0, temps = null } = {}) {
+          Object.assign(vista, { dist, gir, alt, lateral });
+          situa();
+          if (temps !== null) {
+            t = temps;
+            llits.anima(t, 0.016);
+          }
+          render.render(escena, camera);
+        },
+        /**
+         * Gira els quatre llits alhora. Serveix per a la prova que importa de
+         * debò de l'ajupit: que es reconegui des de qualsevol angle, no només
+         * des dels peus del llit.
+         */
+        orienta(gir) {
+          llits.actualitza(FERITS.map((f) => ({ ...f, gir })));
+        },
+        /**
+         * Buida un llit, que és l'única manera de veure els dos comiats.
+         *
+         * `llits.js` no sap per què plega un ferit: ho dedueix de si algú hi
+         * estava curant (vegeu-hi `comiat`). Per això aquí hi ha les dues
+         * portes: `plega('f1')` deixa que ho dedueixi —i surt una MORT— i
+         * `plega('f1', 'alta')` fa abans el gest de curar, que és el que el
+         * joc de debò haurà fet un segon abans.
+         */
+        plega(id, com) {
+          if (com === 'alta') llits.marca(id, 'curant');
+          llits.actualitza(FERITS.filter((f) => f.id !== id));
+        },
+        /** Torna a posar-los tots, per repetir la prova sense recarregar. */
+        reposa() {
+          llits.buida();
+          llits.actualitza(FERITS);
+          llits.marca('f1', 'fitxa');
+          llits.marca('f2', 'mirant');
+          llits.marca('f3', 'curant');
+        },
+        /** Quins comiats hi ha en marxa i per quin tram van. */
+        comiats: () => llits.sortints.map((s) => ({ id: s.l.id, mena: s.mena, q: (t - s.t0) / 1 })),
+        /** Quin llit es té al davant ara mateix. */
+        davant: () => llits.elDeDavant(camera.position, vista.gir),
+        llits,
+        vista,
+      };
+      // Senyal per a les proves: tot muntat i la tipografia carregada.
+      document.fonts.ready.then(() => { window.llestos = true; });
+    </script>
+  </body>
+</html>

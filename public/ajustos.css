@@ -1,0 +1,38 @@
+/* Panell d'ajustos: només el imprescindible. */
+.cv-aj { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: rgba(4,7,7,.97); color: #f2f6f4; }
+.cv-aj[hidden] { display: none; }
+.cv-aj-caixa { width: min(520px, 94vw); max-height: 92vh; display: flex; flex-direction: column; gap: 12px; }
+.cv-aj-etiqueta { font-size: .7rem; letter-spacing: .18em; color: #9db0ab; text-transform: uppercase; }
+.cv-aj-titol { margin: 2px 0 0; font-size: 1.6rem; letter-spacing: .14em; }
+.cv-aj-cos { overflow: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 6px; }
+.cv-aj-grup { display: grid; gap: 8px; }
+.cv-aj-grup-nom { margin: 0; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #9db0ab; font-weight: 400; }
+.cv-aj-fila { display: grid; grid-template-columns: 1fr minmax(120px, 200px) 4.6rem; align-items: center; gap: 12px; }
+.cv-aj-nom small { display: block; color: #9db0ab; font-size: .75rem; }
+.cv-aj-valor { white-space: nowrap; text-align: right; color: #9db0ab; font-variant-numeric: tabular-nums; }
+.cv-aj select, .cv-aj input[type=range] { width: 100%; font: inherit; }
+.cv-aj select { background: #0b1110; color: inherit; border: 1px solid #3a4743; padding: 4px; }
+.cv-aj-peu { display: flex; gap: 10px; justify-content: flex-end; }
+.cv-aj-boto { font: inherit; padding: 8px 16px; border-radius: 4px; border: 1px solid #ff4d5e; background: #ff4d5e; color: #120707; cursor: pointer; }
+.cv-aj-boto.fantasma { background: transparent; color: #f2f6f4; border-color: #3a4743; }
+.cv-aj :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Subtítols de la pel·lícula, amb la mida i el fons triats. */
+.cn-diu { font-size: var(--cv-sub-mida, inherit); }
+
+/* Pestanyes i controls */
+.cv-aj-pestanyes { display: flex; gap: 6px; margin-top: 10px; }
+.cv-aj-pestanya { font: inherit; background: transparent; color: #9db0ab; border: 0; border-bottom: 2px solid transparent; padding: 4px 10px; cursor: pointer; letter-spacing: .08em; }
+.cv-aj-pestanya.actiu { color: #f2f6f4; border-bottom-color: #ff4d5e; }
+.cv-aj-cos[hidden] { display: none; }
+.cv-aj-tecles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+.cv-aj-tecla { display: grid; grid-template-columns: 1fr 7.5rem; align-items: center; gap: 8px; }
+.cv-aj-boto.tecla { padding: 3px 8px; background: #0b1110; color: #f2f6f4; border-color: #3a4743; text-align: center; font-size: .85rem; }
+.cv-aj-boto.tecla.canviada { border-color: #ffd23f; }
+.cv-aj-boto.tecla.esperant { border-color: #ff4d5e; color: #ff4d5e; }
+.cv-aj-avis { margin: 0; min-height: 1.3em; color: #ffd23f; font-size: .85rem; }
+.cv-aj-avis:empty { min-height: 0; }
+.cv-aj-caixa { height: min(640px, 92vh); }
+.cv-aj-cos { flex: 1; min-height: 0; }
+html.cv-filtre canvas { filter: brightness(var(--cv-brillo, 1)) contrast(var(--cv-contrast, 1)); }
+.cv-aj-pestanyes { flex-wrap: wrap; }
+.cv-aj-caixa { width: min(600px, 94vw); }

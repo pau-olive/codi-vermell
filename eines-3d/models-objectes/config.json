@@ -1,0 +1,336 @@
+[
+ {
+  "id": "farmaciola",
+  "cat": "objectes",
+  "src": "ph/medical_box",
+  "long": 0.3
+ },
+ {
+  "id": "adrenalina",
+  "cat": "objectes",
+  "src": "e42ed0",
+  "long": 0.16
+ },
+ {
+  "id": "sedant",
+  "cat": "objectes",
+  "src": "78cd0d",
+  "long": 0.14
+ },
+ {
+  "id": "llanterna",
+  "cat": "objectes",
+  "src": "ph/pastic_torch_6v",
+  "long": 0.24
+ },
+ {
+  "id": "clau",
+  "cat": "objectes",
+  "src": "4db442",
+  "long": 0.18
+ },
+ {
+  "id": "municio",
+  "cat": "objectes",
+  "src": "d6f426",
+  "long": 0.12
+ },
+ {
+  "id": "municio-caixa-metal",
+  "cat": "objectes",
+  "src": "ph/ammo_box",
+  "long": 0.26
+ },
+ {
+  "id": "armilla",
+  "cat": "objectes",
+  "src": "ce92c0",
+  "h": 0.5,
+  "tris": 9000,
+  "img": "JPEG"
+ },
+ {
+  "id": "radio",
+  "cat": "objectes",
+  "src": "0b44c0",
+  "h": 0.2,
+  "rot": [
+   90,
+   0,
+   0
+  ]
+ },
+ {
+  "id": "desfibril·lador",
+  "cat": "objectes",
+  "src": "faff5c",
+  "long": 0.3
+ },
+ {
+  "id": "antidot",
+  "cat": "objectes",
+  "src": "90d4be",
+  "h": 0.14
+ },
+ {
+  "id": "llit-hospital",
+  "cat": "mobiliari",
+  "src": "0e974e",
+  "long": 2.1,
+  "max_kb": 2500
+ },
+ {
+  "id": "llit-vell",
+  "cat": "mobiliari",
+  "src": "f8c13a",
+  "long": 1.95
+ },
+ {
+  "id": "camilla",
+  "cat": "mobiliari",
+  "src": "41c148",
+  "long": 1.9
+ },
+ {
+  "id": "cadira-rodes",
+  "cat": "mobiliari",
+  "src": "ph/wheelchair_01",
+  "h": 0.95,
+  "tris": 14000
+ },
+ {
+  "id": "cadira-rodes-b",
+  "cat": "mobiliari",
+  "src": "54911b",
+  "h": 0.95
+ },
+ {
+  "id": "gotero",
+  "cat": "mobiliari",
+  "src": "b503f5",
+  "h": 1.9,
+  "tris": 8000
+ },
+ {
+  "id": "monitor-ecg",
+  "cat": "mobiliari",
+  "src": "84aa2c",
+  "h": 1.5
+ },
+ {
+  "id": "carro-medicacio",
+  "cat": "mobiliari",
+  "src": "fc17f6",
+  "h": 0.9
+ },
+ {
+  "id": "carro-industrial",
+  "cat": "mobiliari",
+  "src": "ph/industrial_storage_cart",
+  "long": 1.0,
+  "tris": 10000
+ },
+ {
+  "id": "taula-llit",
+  "cat": "mobiliari",
+  "src": "e3ef6f",
+  "h": 0.95
+ },
+ {
+  "id": "mesita",
+  "cat": "mobiliari",
+  "src": "ph/painted_wooden_nightstand",
+  "h": 0.6
+ },
+ {
+  "id": "armari-medicines",
+  "cat": "mobiliari",
+  "src": "41f55a",
+  "h": 1.9,
+  "retalla": {
+   "eix": "x",
+   "lo": 0.73,
+   "hi": 1.0
+  }
+ },
+ {
+  "id": "armari-paret",
+  "cat": "mobiliari",
+  "src": "eb03b6",
+  "h": 0.65
+ },
+ {
+  "id": "armari-paret-b",
+  "cat": "mobiliari",
+  "src": "3251d7",
+  "h": 0.6
+ },
+ {
+  "id": "prestatge",
+  "cat": "mobiliari",
+  "src": "ph/steel_frame_shelves_01",
+  "h": 1.9
+ },
+ {
+  "id": "cortina-llit",
+  "cat": "mobiliari",
+  "src": "521e1c",
+  "h": 1.65
+ },
+ {
+  "id": "fluorescent",
+  "cat": "mobiliari",
+  "src": "07c280",
+  "long": 1.2
+ },
+ {
+  "id": "porta-doble",
+  "cat": "mobiliari",
+  "src": "80b953",
+  "h": 2.1,
+  "tris": 9000
+ },
+ {
+  "id": "taula-oficina",
+  "cat": "mobiliari",
+  "src": "ph/metal_office_desk",
+  "long": 1.5
+ },
+ {
+  "id": "cadira-oficina",
+  "cat": "mobiliari",
+  "src": "b228a2",
+  "h": 0.95
+ },
+ {
+  "id": "cadira-plastic",
+  "cat": "mobiliari",
+  "src": "ph/plastic_monobloc_chair_01",
+  "h": 0.85
+ },
+ {
+  "id": "extintor",
+  "cat": "mobiliari",
+  "src": "ph/korean_fire_extinguisher_01",
+  "h": 0.6
+ },
+ {
+  "id": "generador",
+  "cat": "mobiliari",
+  "src": "ph/portable_generator",
+  "long": 0.8,
+  "tris": 12000,
+  "img": "JPEG"
+ },
+ {
+  "id": "caixa-fusibles",
+  "cat": "mobiliari",
+  "src": "ph/power_box_01",
+  "long": 0.5,
+  "tris": 9000
+ },
+ {
+  "id": "megafon",
+  "cat": "mobiliari",
+  "src": "ph/Megaphone_01",
+  "long": 0.37,
+  "tris": 8000
+ },
+ {
+  "id": "taquilla",
+  "cat": "mobiliari",
+  "src": "41f55a",
+  "h": 1.8,
+  "retalla": {
+   "eix": "x",
+   "lo": 0.0,
+   "hi": 0.7
+  }
+ },
+ {
+  "id": "nevera",
+  "cat": "mobiliari",
+  "src": "6b2862",
+  "h": 1.6,
+  "rot": [
+   0,
+   0,
+   270
+  ]
+ },
+ {
+  "id": "camilla-quirofan",
+  "cat": "mobiliari",
+  "src": "f92ebb",
+  "long": 2.0
+ },
+ {
+  "id": "desfibril·lador-mural",
+  "cat": "mobiliari",
+  "src": "997cdb",
+  "h": 0.5,
+  "rot": [
+   0,
+   0,
+   -90
+  ]
+ },
+ {
+  "id": "cubell-escombraries",
+  "cat": "mobiliari",
+  "src": "ph/metal_trash_can",
+  "h": 0.7,
+  "tris": 9000,
+  "retalla": {
+   "eix": "x",
+   "lo": 0.0,
+   "hi": 0.48
+  }
+ },
+ {
+  "id": "cos-cobert",
+  "cat": "mobiliari",
+  "src": "b29baa",
+  "long": 1.9,
+  "img": "JPEG"
+ },
+ {
+  "id": "bossa-escombraries",
+  "cat": "mobiliari",
+  "src": "ph/trashbag",
+  "h": 0.6
+ },
+ {
+  "id": "crosses",
+  "cat": "mobiliari",
+  "src": "ph/vintage_crutches_01",
+  "h": 1.2,
+  "tris": 6000
+ },
+ {
+  "id": "llanterna-ma",
+  "cat": "objectes",
+  "src": "ph/small_plastic_torch",
+  "long": 0.22,
+  "tris": 6000
+ },
+ {
+  "id": "alarma-incendis",
+  "cat": "mobiliari",
+  "src": "ph/fire_alarm",
+  "long": 0.15
+ },
+ {
+  "id": "camera-seguretat",
+  "cat": "mobiliari",
+  "src": "ph/security_camera_01",
+  "long": 0.4,
+  "tris": 6000
+ },
+ {
+  "id": "televisor",
+  "cat": "mobiliari",
+  "src": "ph/television_02",
+  "h": 0.4
+ }
+]

@@ -1,0 +1,256 @@
+CODI VERMELL - CRÈDITS DELS MODELS 3D (public/model/)
+=====================================================
+Tots els models d'aquesta carpeta són CC0 / domini públic (no cal atribució, però es dona igualment).
+Generats amb Blender 4.5 + l'extensió MPFB 2.0.18 (MakeHuman community), amb eines pròpies a eines-3d/models-realistes/.
+
+[zombi.glb, zombi_lod1.glb, zombi_lod2.glb, zombi-boss*.glb, personas/*.glb]
+  Cos base, esquelet "game_engine", pesos i objectius morfològics:
+    MakeHuman base mesh i targets (CC0), MakeHuman Community / Data Collection AB / Joel Palmius / Jonas Hauquier.
+    https://static.makehumancommunity.org/mpfb/index.html  (MPFB 2.0.18, https://extensions.blender.org/add-ons/mpfb/)
+  Assets (pack "makehuman_system_assets", llicència CC0, publicats com a CC0 el setembre del 2020):
+    https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+    - Pells (textures de color base): middleage_caucasian_male, young_caucasian_female, young_caucasian_male2, old_caucasian_male
+    - Ulls "high-poly", dents "teeth_base", celles eyebrow001/002/003, pestanyes eyelashes01/02
+    - Cabells short01, short02, short03, short04, ponytail01
+    - Roba: male_elegantsuit01, female_casualsuit02, male_worksuit01, shoes02, shoes03, shoes04
+  Pack "shirts01" (CC0): elvs_crude_t-shirt_male - Makehuman edited by Elvaerwyn
+    https://static.makehumancommunity.org/assets/assetpacks/shirts01.html
+  Pack "pants01" (CC0): cortu_cargo_pants, cortu_jeans_shorts - Cortu Johnstone
+    https://static.makehumancommunity.org/assets/assetpacks/pants01.html
+  Modificacions pròpies (CC0): textures de pell putrefacta, ferides, sang i brutícia (generades per codi), tints de roba,
+    ulls tèrbols del zombi, escala del boss, animacions procedurals (eines-3d/models-realistes/build.py i anims_lib.py).
+
+[pistola.glb]
+  Modelada a mà amb Blender per a aquest projecte (eines-3d/models-realistes/pistola.py). CC0, obra pròpia.
+
+Nota: es van baixar també models Quaternius de Poly Pizza (Zombie https://poly.pizza/m/JoBvxIUpZP, CC0) i es van
+descartar per l'estil cartoon; no formen part del joc.
+
+[public/model/v3/*  (zombi*.glb, zombi-boss*.glb, zombi-corredor*.glb, personas/*.glb)  - 22/10/2026]
+  Malla, esquelet, pesos, cabells, ulls, dents i roba base: els mateixos assets CC0 de MakeHuman/MPFB indicats dalt.
+  Textures de cap frontal (cares), mostres de pell descomposta i mostres de tela (bata d'hospital, escrub, sac):
+    generades amb la generació d'imatges d'OpenAI (ChatGPT/Codex, compte de Pau, 22/10/2026). Imatges sintètiques,
+    no són fotos de persones reals. Segons els termes d'OpenAI el contingut generat és de l'usuari i es pot usar
+    comercialment. Prompts i originals a eines-3d/ia-3d/ (JPG) - concept/, tex/.
+  Eines i scripts propis (CC0, obra pròpia): eines-3d/models-v3/ (build_v3.py, v3.py, v3cfg.py).
+  Provat i NO inclòs al joc: TripoSR (stabilityai/TripoSR, MIT, https://github.com/VAST-AI-Research/TripoSR).
+  Descartat per llicència: Hunyuan3D-2 (Tencent Hunyuan Community License, exclou UE/UK/Corea).
+
+[public/model/v4/*  (zombi*.glb, zombi-boss*.glb, zombi-corredor*.glb, personas/*.glb)  - 22/10/2026]
+  v4 NO conte cap imatge generada amb IA. Malla/esquelet/pesos/cabells/ulls/dents: assets CC0 de MakeHuman/MPFB (vegeu dalt).
+  Textures (originals reduïts a <=1600 px a eines-3d/tex-reals/lib/):
+  -- Skins MakeHuman Community (CC0; https://static.makehumancommunity.org/assets/assetpacks/skinsNN.html):
+     sohh_female_zombie_skin (autor sohh, skins03, CC0), bobby_03_grey_skinned_person (bobby_03, skins03, CC0),
+     onlytheghosts_old_eurasian_female / onlytheghosts_old_eurasian_male (OnlyTheGhosts, skins01/02, CC0),
+     toigo_light_skin_female_bronze / toigo_light_skin_male_bronze (MargaretToigo, skins01/02, CC0),
+     jartur69_middleage_slavic_male_with_genitals_and_beard (jartur69, skins02, CC0).
+  -- Roba MakeHuman: mindfront_cardigan_long_open_front (Mindfront, shirts02, CC-BY, usada com a bata blanca),
+     punkduck_stethoscope (punkduck, equipment03, CC-BY), elvs_emt_uniform_jacket_male / elvs_emt_uniform_pants_male
+     (Elvaerwyn, suits03, CC-BY; recolorada a blau marí), elvs_crude_t-shirt_male (Elvaerwyn, CC0), joepal_crude_t-shirt_female
+     (Joel Palmius, CC0), toigo_wool_pants / male_casualsuit01 / cortu_cargo_pants (CC0, vegeu dalt).
+     Atribució CC-BY: Mindfront, punkduck, Elvaerwyn (makehumancommunity.org).
+  -- ambientCG (CC0, https://ambientcg.com, Struffel Productions / Lennart Demes): Fabric017, Fabric019, Fabric081A, Fabric081B,
+     Fabric005, Fabric075, Fabric041, Fabric029, Leather029, Leather033A, Leather005, Ivory001A, SurfaceImperfections013
+     (https://ambientcg.com/view?id=<Nom>; descarregats del servei public get?file=<Nom>_2K-JPG.zip).
+  -- Wikimedia Commons (fotos reals):
+     Cloth strips with blood - Public Domain.jpg, autor Lisafern, CC0 (https://commons.wikimedia.org/wiki/File:Cloth_strips_with_blood_-_Public_Domain.jpg)
+     Drawn blood from wet cupping 01.jpg, autor Armin (آرمین), CC0 (https://commons.wikimedia.org/wiki/File:Drawn_blood_from_wet_cupping_01.jpg)
+     Fake blood.jpg, U.S. Air Force photo / Staff Sgt. Kristin Ruleau, domini public (https://commons.wikimedia.org/wiki/File:Fake_blood.jpg)
+     Human skin close-up.jpg, Montavius Howard (TongCreator) via Pixabay, CC0 (https://commons.wikimedia.org/wiki/File:Human_skin_close-up.jpg)
+     Image skin texture.jpg, autor desconegut, CC0 (https://commons.wikimedia.org/wiki/File:Image_skin_texture.jpg)
+     OldSkin.jpg, usuari Fæ, CC0 (https://commons.wikimedia.org/wiki/File:OldSkin.jpg)
+     Vampire watermelon closeup.jpg, Ke4roh (en.wikipedia), domini public (https://commons.wikimedia.org/wiki/File:Vampire_watermelon_closeup.jpg)
+  Ús: detall de porus, venes, sang (color/forma de les fotos), carn exposada, os, bruticia i tela; les mascares es calculen
+  per codi a partir del color de les fotos (eines-3d/models-v4/v4.py). Poly Haven revisat: no te textures de pell/sang/ferides.
+  Eines pròpies (CC0): eines-3d/models-v4/ (build_v4.py, v4.py).
+
+[public/model/v5/objectes/* i public/model/v5/mobiliari/*  - objectes i mobiliari realistes d'Internet - 22/10/2026]
+  Models 3D descarregats de Sketchfab (API oficial, compte de Pau, només models marcats «downloadable» amb llicència
+  CC Attribution 4.0 -> cal citar l'autor) i de Poly Haven (CC0, https://polyhaven.com). Reconvertits amb Blender 4.5
+  (eines-3d/models-objectes/converteix.py): escala real en metres, origen a la base, malla decimada a <=20k triangles,
+  textures <=1024 px en WebP/JPEG. Els models són obra dels autors citats; les modificacions (escala, orientació, decimat,
+  retall d'un tros de la malla, textures reduïdes) són nostres. Cap model amb llicència NC/ND/SA.
+  Atribució CC-BY (mostrar a crèdits del joc): Mark Peters, KrylatovKim (oblivionhero), Ansh_Singla, Medical Modeller (pistonstone),
+  Sousinho, neverfollow81, PolyDavid, Tiago Lopes (drobluda), Mehdi Shahsavan (ahmagh2e), Maxence Rouillet, sergeilihandristov,
+  azizcharfeddine1997, brodys_arts, Warcub (jacobwarrenlee), Doctor_Fastoss87, Red Fox / nokillnando, AaronJC, saba.nazir,
+  csheffield, VladIG_CG, Ethan Cragun (EDIIIC), Rex (rex_7), Andersta Studios, loxfear, INGSOC1984, R3D Reality, cig3d.
+  Poly Haven (CC0, sense obligació d'atribució): Ulan Cabanilla i altres autors citats a cada línia.
+  public/model/v5/objectes/farmaciola.glb
+    Poly Haven «Medical Box», autor: Ulan Cabanilla, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/medical_box  (id: medical_box)
+  public/model/v5/objectes/adrenalina.glb
+    Sketchfab «PUBG Mobile Adrenaline Syringe», autor: Rex (@rex_7), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/pubg-mobile-adrenaline-syringe-e42ed0c19eab40f4a39b4bad046b03a7  (UID: e42ed0c19eab40f4a39b4bad046b03a7)
+  public/model/v5/objectes/sedant.glb
+    Sketchfab «Pill Bottle_Morphine medicine bottle_3_MB», autor: Mehdi Shahsavan (@ahmagh2e), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/pill-bottle-morphine-medicine-bottle-3-mb-78cd0ddf66654467b4aef48e0634f1b5  (UID: 78cd0ddf66654467b4aef48e0634f1b5)
+  public/model/v5/objectes/llanterna.glb
+    Poly Haven «Plastic Torch 6V», autor: James Cocks, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/pastic_torch_6v  (id: pastic_torch_6v)
+  public/model/v5/objectes/clau.glb
+    Sketchfab «Old Lock and Key», autor: Tiago Lopes (@drobluda), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/old-lock-and-key-4db4428ca1944142a5185b0223474631  (UID: 4db4428ca1944142a5185b0223474631)
+  public/model/v5/objectes/municio.glb
+    Sketchfab «10mm Ammo Box», autor: VladIG_CG (@VladIG), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/10mm-ammo-box-d6f4264eb14b4ee88c1ecd0252129fd1  (UID: d6f4264eb14b4ee88c1ecd0252129fd1)
+  public/model/v5/objectes/municio-caixa-metal.glb
+    Poly Haven «Ammo Box», autor: DanKit, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/ammo_box  (id: ammo_box)
+  public/model/v5/objectes/armilla.glb
+    Sketchfab «Combat Vest», autor: csheffield (@csheffield), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/combat-vest-ce92c014efd140deb6e918b3c59bf539  (UID: ce92c014efd140deb6e918b3c59bf539)
+  public/model/v5/objectes/radio.glb
+    Sketchfab «Portable Radio – Walkie Talkie (Dual Band)», autor: KrylatovKim (@oblivionhero), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/portable-radio-walkie-talkie-dual-band-0b44c0e7c01c4ba883d748640c022d8e  (UID: 0b44c0e7c01c4ba883d748640c022d8e)
+  public/model/v5/objectes/desfibril·lador.glb
+    Sketchfab «IPAD SP1 Automated External Defibrillator – AED», autor: R3D Reality (@redonemart), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/ipad-sp1-automated-external-defibrillator-aed-faff5cbba8734373bed35e00291bf9a1  (UID: faff5cbba8734373bed35e00291bf9a1)
+  public/model/v5/objectes/antidot.glb
+    Sketchfab «Lab/medicine bottle», autor: Sousinho (@sousinho), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/labmedicine-bottle-90d4bead93af4c69897d39688164d567  (UID: 90d4bead93af4c69897d39688164d567)
+  public/model/v5/mobiliari/llit-hospital.glb
+    Sketchfab «Hospital Bed», autor: Ansh_Singla (@ansh_artis), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/hospital-bed-0e974ea6eb9a4c069c56f152ae5162a4  (UID: 0e974ea6eb9a4c069c56f152ae5162a4)
+  public/model/v5/mobiliari/llit-vell.glb
+    Sketchfab «Hospital Bed», autor: loxfear (@loxfear), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/hospital-bed-f8c13a19e84343e7b644c19f7b9488d3  (UID: f8c13a19e84343e7b644c19f7b9488d3)
+  public/model/v5/mobiliari/camilla.glb
+    Sketchfab «Post apocalyptic examination table», autor: Sousinho (@sousinho), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/post-apocalyptic-examination-table-41c14888e60b4910bd5edddf5d0d16c6  (UID: 41c14888e60b4910bd5edddf5d0d16c6)
+  public/model/v5/mobiliari/cadira-rodes.glb
+    Poly Haven «Wheelchair 01», autor: Garreth Dean, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/wheelchair_01  (id: wheelchair_01)
+  public/model/v5/mobiliari/cadira-rodes-b.glb
+    Sketchfab «Wheelchair», autor: Maxence Rouillet (@maxencerouillet), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/wheelchair-54911b7d81a44991804c87c6fc58c4df  (UID: 54911b7d81a44991804c87c6fc58c4df)
+  public/model/v5/mobiliari/gotero.glb
+    Sketchfab «Iv drip stand», autor: saba.nazir (@saba.nazir), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/iv-drip-stand-b503f5749e5841139f3bdd0bec20a7a6  (UID: b503f5749e5841139f3bdd0bec20a7a6)
+  public/model/v5/mobiliari/monitor-ecg.glb
+    Sketchfab «medical monitor», autor: brodys_arts (@golem.troll228), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/medical-monitor-84aa2c97829b4557bc077e8006d97e58  (UID: 84aa2c97829b4557bc077e8006d97e58)
+  public/model/v5/mobiliari/carro-medicacio.glb
+    Sketchfab «Cabinet on wheels», autor: cig3d (@cig3d), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/cabinet-on-wheels-fc17f6f762dc42a09deb8e6b4c6d517f  (UID: fc17f6f762dc42a09deb8e6b4c6d517f)
+  public/model/v5/mobiliari/carro-industrial.glb
+    Poly Haven «Industrial Storage Cart», autor: Jule Bielitz, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/industrial_storage_cart  (id: industrial_storage_cart)
+  public/model/v5/mobiliari/taula-llit.glb
+    Sketchfab «Adjustable Bedside Table», autor: Ethan Cragun (@EDIIIC), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/adjustable-bedside-table-e3ef6fd54af440efa31984214dd6f11d  (UID: e3ef6fd54af440efa31984214dd6f11d)
+  public/model/v5/mobiliari/mesita.glb
+    Poly Haven «Painted Wooden Nightstand», autor: Kirill Sannikov, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/painted_wooden_nightstand  (id: painted_wooden_nightstand)
+  public/model/v5/mobiliari/armari-medicines.glb
+    Sketchfab «Locker», autor: neverfollow81 (@neverfollow81), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/locker-41f55ae53fca41c3b861cebe5244b5dd  (UID: 41f55ae53fca41c3b861cebe5244b5dd)
+  public/model/v5/mobiliari/armari-paret.glb
+    Sketchfab «Metal Wall Cabinet», autor: Andersta Studios (@andersta), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/metal-wall-cabinet-eb03b64d99494f0d8985a03f5fd8df16  (UID: eb03b64d99494f0d8985a03f5fd8df16)
+  public/model/v5/mobiliari/armari-paret-b.glb
+    Sketchfab «Medicine Wall Cupboard, Hospital», autor: Medical Modeller (@pistonstone), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/medicine-wall-cupboard-hospital-3251d73995f54398b118d1aa0bb34489  (UID: 3251d73995f54398b118d1aa0bb34489)
+  public/model/v5/mobiliari/prestatge.glb
+    Poly Haven «Steel Frame Shelves 01», autor: James Ray Cock, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/steel_frame_shelves_01  (id: steel_frame_shelves_01)
+  public/model/v5/mobiliari/cortina-llit.glb
+    Sketchfab «Curtain -Emergency -Injection -Hospital - 14MB», autor: Mehdi Shahsavan (@ahmagh2e), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/curtain-emergency-injection-hospital-14mb-521e1c0def86420886c56842d9ae0f90  (UID: 521e1c0def86420886c56842d9ae0f90)
+  public/model/v5/mobiliari/fluorescent.glb
+    Sketchfab «Weathered Fluorescent Light/Lamp», autor: Mark Peters (@mark-peters), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/weathered-fluorescent-lightlamp-07c2805b50b6476f8e0ad467fae00b82  (UID: 07c2805b50b6476f8e0ad467fae00b82)
+  public/model/v5/mobiliari/porta-doble.glb
+    Sketchfab «hospitalDoor Double swing», autor: azizcharfeddine1997 (@azizcharfeddine1997), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/hospitaldoor-double-swing-80b9534a7d364bafbf12152833fc026e  (UID: 80b9534a7d364bafbf12152833fc026e)
+  public/model/v5/mobiliari/taula-oficina.glb
+    Poly Haven «Metal Office Desk», autor: Ulan Cabanilla, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/metal_office_desk  (id: metal_office_desk)
+  public/model/v5/mobiliari/cadira-oficina.glb
+    Sketchfab «Office Chair», autor: Red Fox / nokillnando (@nokillnando), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/office-chair-b228a29fa84544c2be501c295653ffe7  (UID: b228a29fa84544c2be501c295653ffe7)
+  public/model/v5/mobiliari/cadira-plastic.glb
+    Poly Haven «Plastic Monobloc Chair 01», autor: Kuutti Siitonen, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/plastic_monobloc_chair_01  (id: plastic_monobloc_chair_01)
+  public/model/v5/mobiliari/extintor.glb
+    Poly Haven «Korean Fire Extinguisher 01», autor: UM JOORIN, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/korean_fire_extinguisher_01  (id: korean_fire_extinguisher_01)
+  public/model/v5/mobiliari/generador.glb
+    Poly Haven «Portable Generator», autor: James Ray Cock, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/portable_generator  (id: portable_generator)
+  public/model/v5/mobiliari/caixa-fusibles.glb
+    Poly Haven «Power Box 01», autor: Rico Cilliers, Yann Kervran, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/power_box_01  (id: power_box_01)
+  public/model/v5/mobiliari/megafon.glb
+    Poly Haven «Megaphone 01», autor: Ethan Simon-Law, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/Megaphone_01  (id: Megaphone_01)
+  public/model/v5/mobiliari/taquilla.glb
+    Sketchfab «Locker», autor: neverfollow81 (@neverfollow81), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/locker-41f55ae53fca41c3b861cebe5244b5dd  (UID: 41f55ae53fca41c3b861cebe5244b5dd)
+  public/model/v5/mobiliari/nevera.glb
+    Sketchfab «Old Fridge», autor: sergeilihandristov (@sergeilihandristov), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/old-fridge-6b2862c241754f5d81690e8664e41091  (UID: 6b2862c241754f5d81690e8664e41091)
+  public/model/v5/mobiliari/camilla-quirofan.glb
+    Sketchfab «C Arm Neurosurgery Operating Table», autor: INGSOC1984 (@INGSOC1984), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/c-arm-neurosurgery-operating-table-f92ebb77ec8249f8bb53cb9f256f55cc  (UID: f92ebb77ec8249f8bb53cb9f256f55cc)
+  public/model/v5/mobiliari/desfibril·lador-mural.glb
+    Sketchfab «UK Automated External Defibrillator», autor: Warcub (@jacobwarrenlee), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/uk-automated-external-defibrillator-997cdb42217f4ef78b65e18e7e506e78  (UID: 997cdb42217f4ef78b65e18e7e506e78)
+  public/model/v5/mobiliari/cubell-escombraries.glb
+    Poly Haven «Metal Trash Can», autor: GurJas Studios, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/metal_trash_can  (id: metal_trash_can)
+  public/model/v5/mobiliari/cos-cobert.glb
+    Sketchfab «Body Bag01», autor: AaronJC (@AaronJC), llicència CC-BY 4.0 (CC Attribution)
+    URL: https://sketchfab.com/3d-models/body-bag01-b29baa9d4ef54b5c96a32c6ce0584ea0  (UID: b29baa9d4ef54b5c96a32c6ce0584ea0)
+  public/model/v5/mobiliari/bossa-escombraries.glb
+    Poly Haven «Trashbag», autor: Benny Weimer, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/trashbag  (id: trashbag)
+  public/model/v5/mobiliari/crosses.glb
+    Poly Haven «Vintage Crutches 01», autor: James Ray Cock, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/vintage_crutches_01  (id: vintage_crutches_01)
+  public/model/v5/objectes/llanterna-ma.glb
+    Poly Haven «Small Plastic Torch», autor: Abiyyu Panggalih (Abiyyu_xyz), llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/small_plastic_torch  (id: small_plastic_torch)
+  public/model/v5/mobiliari/alarma-incendis.glb
+    Poly Haven «Fire Alarm», autor: Slinc, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/fire_alarm  (id: fire_alarm)
+  public/model/v5/mobiliari/camera-seguretat.glb
+    Poly Haven «Security Camera 01», autor: Alexander Otterbeck, Yann Kervran, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/security_camera_01  (id: security_camera_01)
+  public/model/v5/mobiliari/televisor.glb
+    Poly Haven «Television 02», autor: Benny Weimer, llicència CC0 (domini públic)
+    URL: https://polyhaven.com/a/television_02  (id: television_02)
+
+[public/model/v5/*  - models de Sketchfab (CC Attribution 4.0) retargetejats al nostre esquelet - 22/10/2026]
+  Tots els models d'aquesta carpeta provenen de Sketchfab amb llicencia "CC Attribution" (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/): es poden usar (tambe comercialment) donant credit a l'autor.
+  Modificacions nostres: escala a 1,8 m, peus a l'origen, esquelet reconstruit/enllacat als noms del contracte (game_engine),
+  animacions del contracte retargetejades des de v3 (procedurals), decimacio (LOD0 <=60k, LOD1 ~15k, LOD2 ~4k tris),
+  textures reduides a WebP <=2048 px, i, on s'indica, brutícia/sang/tint a la textura de roba.
+
+  zombi.glb          "Realistic Zombie Hitman" - Jungle Jim
+                     https://sketchfab.com/3d-models/realistic-zombie-hitman-8293bad9869e4a4d8a5f864c58b25a40
+                     UID 8293bad9869e4a4d8a5f864c58b25a40 - CC Attribution (camisa, pantalo i guants: color pla fosc en lloc de la textura blanca original)
+  zombi2.glb         ".fuse female zombie 1" - Leonardo Carvalho
+                     https://sketchfab.com/3d-models/fuse-female-zombie-1-98415df5d3124381a46ccef5c2e02b71
+                     UID 98415df5d3124381a46ccef5c2e02b71 - CC Attribution
+  zombi-corredor.glb "ZOMBIE 3D MODEL FREE BY Oscar Creativo" - OSCAR CREATIVO
+                     https://sketchfab.com/3d-models/zombie-3d-model-free-by-oscar-creativo-91acad22f1454b108d585782242f0314
+                     UID 91acad22f1454b108d585782242f0314 - CC Attribution
+  zombi-boss.glb     "Zombie Mutant" - Regulator (rig automatic nostre)
+                     https://sketchfab.com/3d-models/zombie-mutant-795f6432ebcb4c39a2aa5039752be92a
+                     UID 795f6432ebcb4c39a2aa5039752be92a - CC Attribution
+  pistola.glb        "9mm Pistol" - TORI106
+                     https://sketchfab.com/3d-models/9mm-pistol-43bc09f5aace4346a8a2b6e1580fc03f
+                     UID 43bc09f5aace4346a8a2b6e1580fc03f - CC Attribution
+  personas/metge.glb     "Doctor - Sketchfab Weekly - 13 Mar'23" - BrushDip
+                     https://sketchfab.com/3d-models/doctor-sketchfab-weekly-13-mar23-9c89a438a5e940e59a0f9a07c22d6ade
+                     UID 9c89a438a5e940e59a0f9a07c22d6ade - CC Attribution
+  personas/infermera.glb "Nurse Surgical Rigged" - bachelorgkv
+                     https://sketchfab.com/3d-models/nurse-surgical-rigged-0abc982946cf445fa6c0b68a20e1514f
+                     UID 0abc982946cf445fa6c0b68a20e1514f - CC Attribution
+  personas/seguretat.glb "Security Guard - Rigged 3D Model" - Q.SARDOR
+                     https://sketchfab.com/3d-models/security-guard-rigged-3d-model-1e3307732bbf4453b30f021bfec5bcaf
+                     UID 1e3307732bbf4453b30f021bfec5bcaf - CC Attribution
+  personas/pacient.glb   "Alina Ip, realistic Asian woman (Animated)" - Jungle Jim
+                     https://sketchfab.com/3d-models/alina-ip-realistic-asian-woman-animated-600d4d4aa71c4181b2567a3605ce8c57
+                     UID 600d4d4aa71c4181b2567a3605ce8c57 - CC Attribution (samarreta i pantalo canviats a color pla blau-gris de pijama d hospital per nosaltres)

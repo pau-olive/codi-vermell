@@ -1,0 +1,34 @@
+{
+  "name": "codi-vermell",
+  "version": "1.0.0",
+  "description": "Joc 3D cooperatiu de navegador: quatre de guàrdia en un hospital, quatre nits de zombis, agents d'IA i informació asimètrica",
+  "main": "server/index.js",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "CV_SEGONS_FASE=60 node server/index.js",
+    "local": "CV_MODE=local node server/index.js",
+    "prova": "node --test tests/*.test.js",
+    "prova:robustesa": "node tests/robustesa.prova.js",
+    "prova:prompts": "node tests/prompts.prova.js",
+    "prova:partida": "CV_MODE=local node tests/partida-completa.prova.js",
+    "prova:partida:4": "CV_MODE=local CV_HUMANS=4 node tests/partida-completa.prova.js",
+    "prova:e2e": "playwright test --config tests/e2e/playwright.config.js",
+    "prova:so": "node tests/so.prova.js",
+    "prova:banda": "node tests/banda.prova.js",
+    "proves": "npm run prova && npm run prova:robustesa && npm run prova:partida && npm run prova:partida:4 && npm run prova:bot && npm run prova:e2e",
+    "documents": "bash docs/generar-pdf.sh",
+    "prova:bot": "node tests/bot-partida.prova.js",
+    "estatic": "node estatic/construeix.mjs _site",
+    "demo-estatica": "node estatic/construeix.mjs _site && python3 -m http.server 4311 -d _site"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "esbuild": "^0.24.2"
+  },
+  "license": "MIT",
+  "author": "Pau Olivé"
+}

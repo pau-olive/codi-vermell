@@ -1,0 +1,1632 @@
+{
+ "data": "2026-10-21T15:22:39.637Z",
+ "fases": [
+  {
+   "fase": "menu",
+   "rmsDb": -29.2,
+   "pic": 0.112,
+   "salt": 0.006,
+   "nan": 0,
+   "centroideHz": 459
+  },
+  {
+   "fase": "cinematica-1",
+   "rmsDb": -28.9,
+   "pic": 0.118,
+   "salt": 0.005,
+   "nan": 0,
+   "centroideHz": 1076
+  },
+  {
+   "fase": "cinematica-2",
+   "rmsDb": -27.8,
+   "pic": 0.194,
+   "salt": 0.011,
+   "nan": 0,
+   "centroideHz": 1821
+  },
+  {
+   "fase": "cinematica-3",
+   "rmsDb": -26,
+   "pic": 0.245,
+   "salt": 0.024,
+   "nan": 0,
+   "centroideHz": 2337
+  },
+  {
+   "fase": "cinematica-4",
+   "rmsDb": -24.7,
+   "pic": 0.3,
+   "salt": 0.041,
+   "nan": 0,
+   "centroideHz": 2788
+  },
+  {
+   "fase": "nit-1",
+   "rmsDb": -29.9,
+   "pic": 0.107,
+   "salt": 0.003,
+   "nan": 0,
+   "centroideHz": 432
+  },
+  {
+   "fase": "nit-2",
+   "rmsDb": -29.6,
+   "pic": 0.11,
+   "salt": 0.004,
+   "nan": 0,
+   "centroideHz": 676
+  },
+  {
+   "fase": "nit-3",
+   "rmsDb": -26.9,
+   "pic": 0.239,
+   "salt": 0.013,
+   "nan": 0,
+   "centroideHz": 1235
+  },
+  {
+   "fase": "nit-4",
+   "rmsDb": -25.2,
+   "pic": 0.301,
+   "salt": 0.032,
+   "nan": 0,
+   "centroideHz": 2045
+  },
+  {
+   "fase": "resultats-0-morts",
+   "rmsDb": -26,
+   "pic": 0.225,
+   "salt": 0.021,
+   "nan": 0,
+   "centroideHz": 808
+  },
+  {
+   "fase": "resultats-3-morts",
+   "rmsDb": -26.9,
+   "pic": 0.155,
+   "salt": 0.006,
+   "nan": 0,
+   "centroideHz": 387
+  },
+  {
+   "fase": "final-victoria",
+   "rmsDb": -25.5,
+   "pic": 0.199,
+   "salt": 0.026,
+   "nan": 0,
+   "centroideHz": 1044
+  },
+  {
+   "fase": "final-derrota",
+   "rmsDb": -26.4,
+   "pic": 0.229,
+   "salt": 0.015,
+   "nan": 0,
+   "centroideHz": 1393
+  }
+ ],
+ "situacions": [
+  {
+   "id": "apagon",
+   "tipus": "foscor",
+   "via": "id",
+   "rmsDb": -24.7,
+   "pic": 0.306,
+   "salt": 0.017,
+   "nan": 0,
+   "centroideHz": 1999,
+   "distBase": 0.3137
+  },
+  {
+   "id": "apagada",
+   "tipus": "foscor",
+   "via": "id",
+   "rmsDb": -26.4,
+   "pic": 0.256,
+   "salt": 0.014,
+   "nan": 0,
+   "centroideHz": 2147,
+   "distBase": 0.2704
+  },
+  {
+   "id": "foscor",
+   "tipus": "foscor",
+   "via": "id",
+   "rmsDb": -24.9,
+   "pic": 0.319,
+   "salt": 0.015,
+   "nan": 0,
+   "centroideHz": 2063,
+   "distBase": 0.3512
+  },
+  {
+   "id": "llums_fora",
+   "tipus": "foscor",
+   "via": "id",
+   "rmsDb": -25.2,
+   "pic": 0.303,
+   "salt": 0.014,
+   "nan": 0,
+   "centroideHz": 2076,
+   "distBase": 0.3493
+  },
+  {
+   "id": "ferit_critic",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.5,
+   "pic": 0.309,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1229,
+   "distBase": 0.3116
+  },
+  {
+   "id": "ferit_critico",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.3,
+   "pic": 0.276,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1135,
+   "distBase": 0.33
+  },
+  {
+   "id": "alarma",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.4,
+   "pic": 0.271,
+   "salt": 0.048,
+   "nan": 0,
+   "centroideHz": 1123,
+   "distBase": 0.286
+  },
+  {
+   "id": "alarma_incendi",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.8,
+   "pic": 0.275,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1187,
+   "distBase": 0.3159
+  },
+  {
+   "id": "codi_vermell",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.1,
+   "pic": 0.271,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1314,
+   "distBase": 0.3234
+  },
+  {
+   "id": "hemorragia",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.1,
+   "pic": 0.306,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1227,
+   "distBase": 0.3326
+  },
+  {
+   "id": "parada_cardiaca",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.4,
+   "pic": 0.275,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1200,
+   "distBase": 0.3206
+  },
+  {
+   "id": "sala_infectada",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.1,
+   "pic": 0.256,
+   "salt": 0.02,
+   "nan": 0,
+   "centroideHz": 2132,
+   "distBase": 0.1035
+  },
+  {
+   "id": "infectat",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -25.9,
+   "pic": 0.243,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 2075,
+   "distBase": 0.1231
+  },
+  {
+   "id": "infectats",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.6,
+   "pic": 0.246,
+   "salt": 0.024,
+   "nan": 0,
+   "centroideHz": 2136,
+   "distBase": 0.1377
+  },
+  {
+   "id": "quarantena",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.4,
+   "pic": 0.221,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 2152,
+   "distBase": 0.126
+  },
+  {
+   "id": "mossegada",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.3,
+   "pic": 0.293,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 2138,
+   "distBase": 0.1389
+  },
+  {
+   "id": "contagi",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.2,
+   "pic": 0.27,
+   "salt": 0.024,
+   "nan": 0,
+   "centroideHz": 2144,
+   "distBase": 0.1185
+  },
+  {
+   "id": "generador",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -25.8,
+   "pic": 0.325,
+   "salt": 0.019,
+   "nan": 0,
+   "centroideHz": 1073,
+   "distBase": 0.0964
+  },
+  {
+   "id": "averia",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -25.9,
+   "pic": 0.318,
+   "salt": 0.019,
+   "nan": 0,
+   "centroideHz": 1121,
+   "distBase": 0.1973
+  },
+  {
+   "id": "ascensor",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.3,
+   "pic": 0.339,
+   "salt": 0.015,
+   "nan": 0,
+   "centroideHz": 1209,
+   "distBase": 0.091
+  },
+  {
+   "id": "porta_encallada",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -25.7,
+   "pic": 0.325,
+   "salt": 0.019,
+   "nan": 0,
+   "centroideHz": 1160,
+   "distBase": 0.1349
+  },
+  {
+   "id": "aigua",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.5,
+   "pic": 0.329,
+   "salt": 0.02,
+   "nan": 0,
+   "centroideHz": 1172,
+   "distBase": 0.1638
+  },
+  {
+   "id": "gas",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.2,
+   "pic": 0.331,
+   "salt": 0.019,
+   "nan": 0,
+   "centroideHz": 1118,
+   "distBase": 0.0953
+  },
+  {
+   "id": "curar",
+   "tipus": "ajuda",
+   "via": "id",
+   "rmsDb": -24.2,
+   "pic": 0.327,
+   "salt": 0.031,
+   "nan": 0,
+   "centroideHz": 417,
+   "distBase": 0.3059
+  },
+  {
+   "id": "medicacio",
+   "tipus": "ajuda",
+   "via": "id",
+   "rmsDb": -24.9,
+   "pic": 0.326,
+   "salt": 0.03,
+   "nan": 0,
+   "centroideHz": 395,
+   "distBase": 0.2669
+  },
+  {
+   "id": "descans",
+   "tipus": "ajuda",
+   "via": "id",
+   "rmsDb": -24,
+   "pic": 0.338,
+   "salt": 0.03,
+   "nan": 0,
+   "centroideHz": 350,
+   "distBase": 0.31
+  },
+  {
+   "id": "ajuda",
+   "tipus": "ajuda",
+   "via": "id",
+   "rmsDb": -24.8,
+   "pic": 0.333,
+   "salt": 0.031,
+   "nan": 0,
+   "centroideHz": 321,
+   "distBase": 0.2877
+  },
+  {
+   "id": "rescat",
+   "tipus": "ajuda",
+   "via": "id",
+   "rmsDb": -24.2,
+   "pic": 0.334,
+   "salt": 0.03,
+   "nan": 0,
+   "centroideHz": 386,
+   "distBase": 0.2979
+  },
+  {
+   "id": "telefon",
+   "tipus": "comunicacio",
+   "via": "id",
+   "rmsDb": -27.9,
+   "pic": 0.265,
+   "salt": 0.035,
+   "nan": 0,
+   "centroideHz": 1010,
+   "distBase": 0.1497
+  },
+  {
+   "id": "radio",
+   "tipus": "comunicacio",
+   "via": "id",
+   "rmsDb": -28.1,
+   "pic": 0.285,
+   "salt": 0.037,
+   "nan": 0,
+   "centroideHz": 1009,
+   "distBase": 0.1606
+  },
+  {
+   "id": "trucada",
+   "tipus": "comunicacio",
+   "via": "id",
+   "rmsDb": -28.3,
+   "pic": 0.236,
+   "salt": 0.035,
+   "nan": 0,
+   "centroideHz": 1006,
+   "distBase": 0.1294
+  },
+  {
+   "id": "missatge",
+   "tipus": "comunicacio",
+   "via": "id",
+   "rmsDb": -27.9,
+   "pic": 0.242,
+   "salt": 0.035,
+   "nan": 0,
+   "centroideHz": 1046,
+   "distBase": 0.1879
+  },
+  {
+   "id": "familiar",
+   "tipus": "comunicacio",
+   "via": "id",
+   "rmsDb": -27.7,
+   "pic": 0.26,
+   "salt": 0.035,
+   "nan": 0,
+   "centroideHz": 1011,
+   "distBase": 0.1788
+  },
+  {
+   "id": "falta_oxigen",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -28.7,
+   "pic": 0.245,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 729,
+   "distBase": 0.0979
+  },
+  {
+   "id": "subministrament",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -29,
+   "pic": 0.244,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 714,
+   "distBase": 0.0136
+  },
+  {
+   "id": "farmacia",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -28.9,
+   "pic": 0.234,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 759,
+   "distBase": 0.11
+  },
+  {
+   "id": "magatzem",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -29,
+   "pic": 0.253,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 704,
+   "distBase": 0.1205
+  },
+  {
+   "id": "falta_material",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -29.3,
+   "pic": 0.212,
+   "salt": 0.049,
+   "nan": 0,
+   "centroideHz": 760,
+   "distBase": 0.0604
+  },
+  {
+   "id": "sang",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -29,
+   "pic": 0.205,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 773,
+   "distBase": 0.1063
+  },
+  {
+   "id": "persecucio",
+   "tipus": "persecucio",
+   "via": "id",
+   "rmsDb": -25.5,
+   "pic": 0.293,
+   "salt": 0.027,
+   "nan": 0,
+   "centroideHz": 1729,
+   "distBase": 0.1227
+  },
+  {
+   "id": "perseguit",
+   "tipus": "persecucio",
+   "via": "id",
+   "rmsDb": -25.4,
+   "pic": 0.309,
+   "salt": 0.024,
+   "nan": 0,
+   "centroideHz": 1669,
+   "distBase": 0.2234
+  },
+  {
+   "id": "boss",
+   "tipus": "boss",
+   "via": "id",
+   "rmsDb": -20.7,
+   "pic": 0.336,
+   "salt": 0.028,
+   "nan": 0,
+   "centroideHz": 1593,
+   "distBase": 0.3234
+  },
+  {
+   "id": "zombi_zero",
+   "tipus": "boss",
+   "via": "id",
+   "rmsDb": -20.7,
+   "pic": 0.36,
+   "salt": 0.03,
+   "nan": 0,
+   "centroideHz": 1575,
+   "distBase": 0.318
+  },
+  {
+   "id": "zombi_boss",
+   "tipus": "boss",
+   "via": "id",
+   "rmsDb": -20.5,
+   "pic": 0.357,
+   "salt": 0.018,
+   "nan": 0,
+   "centroideHz": 1583,
+   "distBase": 0.3502
+  },
+  {
+   "id": "pistola",
+   "tipus": "arma",
+   "via": "id",
+   "rmsDb": -28.8,
+   "pic": 0.317,
+   "salt": 0.455,
+   "nan": 0,
+   "centroideHz": 1185,
+   "distBase": 0.0123
+  },
+  {
+   "id": "dispar",
+   "tipus": "arma",
+   "via": "id",
+   "rmsDb": -29.5,
+   "pic": 0.337,
+   "salt": 0.423,
+   "nan": 0,
+   "centroideHz": 1352,
+   "distBase": 0.0124
+  },
+  {
+   "id": "arma",
+   "tipus": "arma",
+   "via": "id",
+   "rmsDb": -29.4,
+   "pic": 0.334,
+   "salt": 0.333,
+   "nan": 0,
+   "centroideHz": 1257,
+   "distBase": 0.0193
+  },
+  {
+   "id": "mort",
+   "tipus": "mort",
+   "via": "id",
+   "rmsDb": -25.8,
+   "pic": 0.209,
+   "salt": 0.016,
+   "nan": 0,
+   "centroideHz": 446,
+   "distBase": 0.0943
+  },
+  {
+   "id": "mor",
+   "tipus": "mort",
+   "via": "id",
+   "rmsDb": -25.8,
+   "pic": 0.25,
+   "salt": 0.014,
+   "nan": 0,
+   "centroideHz": 459,
+   "distBase": 0.083
+  },
+  {
+   "id": "generador_baix",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.7,
+   "pic": 0.328,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 1125,
+   "distBase": 0.1302
+  },
+  {
+   "id": "ambulancia_ferit",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.7,
+   "pic": 0.314,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1320,
+   "distBase": 0.3235
+  },
+  {
+   "id": "falta_medicina",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -28.6,
+   "pic": 0.2,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 696,
+   "distBase": 0.1015
+  },
+  {
+   "id": "alarma_intrusos",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.9,
+   "pic": 0.286,
+   "salt": 0.045,
+   "nan": 0,
+   "centroideHz": 1206,
+   "distBase": 0.3402
+  },
+  {
+   "id": "radio_avis",
+   "tipus": "comunicacio",
+   "via": "id",
+   "rmsDb": -28,
+   "pic": 0.277,
+   "salt": 0.036,
+   "nan": 0,
+   "centroideHz": 1019,
+   "distBase": 0.1755
+  },
+  {
+   "id": "finestra_trencada",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.4,
+   "pic": 0.232,
+   "salt": 0.023,
+   "nan": 0,
+   "centroideHz": 2109,
+   "distBase": 0.117
+  },
+  {
+   "id": "barricada_urgencies",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25,
+   "pic": 0.271,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1186,
+   "distBase": 0.3271
+  },
+  {
+   "id": "fragments",
+   "tipus": "ajuda",
+   "via": "id",
+   "rmsDb": -24,
+   "pic": 0.342,
+   "salt": 0.029,
+   "nan": 0,
+   "centroideHz": 361,
+   "distBase": 0.3072
+  },
+  {
+   "id": "triatge_massiu",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25,
+   "pic": 0.281,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1221,
+   "distBase": 0.3499
+  },
+  {
+   "id": "armari_bloquejat",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.5,
+   "pic": 0.314,
+   "salt": 0.02,
+   "nan": 0,
+   "centroideHz": 1145,
+   "distBase": 0.1364
+  },
+  {
+   "id": "bomba_gas",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.4,
+   "pic": 0.327,
+   "salt": 0.02,
+   "nan": 0,
+   "centroideHz": 1141,
+   "distBase": 0.1345
+  },
+  {
+   "id": "infectat_ocult",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -25.9,
+   "pic": 0.296,
+   "salt": 0.023,
+   "nan": 0,
+   "centroideHz": 2043,
+   "distBase": 0.127
+  },
+  {
+   "id": "quadre_oxigen",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -28.9,
+   "pic": 0.183,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 712,
+   "distBase": 0.1146
+  },
+  {
+   "id": "camilla_evacuacio",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.9,
+   "pic": 0.324,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1193,
+   "distBase": 0.3492
+  },
+  {
+   "id": "doble_front",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.3,
+   "pic": 0.279,
+   "salt": 0.045,
+   "nan": 0,
+   "centroideHz": 1196,
+   "distBase": 0.3376
+  },
+  {
+   "id": "ona_final",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25,
+   "pic": 0.34,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1158,
+   "distBase": 0.2867
+  },
+  {
+   "id": "ferida_cap",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.9,
+   "pic": 0.283,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1173,
+   "distBase": 0.3156
+  },
+  {
+   "id": "torn_silenci",
+   "tipus": "silenci",
+   "via": "id",
+   "rmsDb": -32.1,
+   "pic": 0.194,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1907,
+   "distBase": 0.156
+  },
+  {
+   "id": "refugiats",
+   "tipus": "ajuda",
+   "via": "id",
+   "rmsDb": -24.2,
+   "pic": 0.329,
+   "salt": 0.031,
+   "nan": 0,
+   "centroideHz": 425,
+   "distBase": 0.3014
+  },
+  {
+   "id": "reneix",
+   "tipus": "reneix",
+   "via": "id",
+   "rmsDb": -23.1,
+   "pic": 0.323,
+   "salt": 0.05,
+   "nan": 0,
+   "centroideHz": 732,
+   "distBase": 0.3321
+  },
+  {
+   "id": "reapareix",
+   "tipus": "reneix",
+   "via": "id",
+   "rmsDb": -22.8,
+   "pic": 0.334,
+   "salt": 0.075,
+   "nan": 0,
+   "centroideHz": 813,
+   "distBase": 0.3006
+  },
+  {
+   "id": "generador-baix",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.4,
+   "pic": 0.322,
+   "salt": 0.024,
+   "nan": 0,
+   "centroideHz": 1126,
+   "distBase": 0.1451
+  },
+  {
+   "id": "ferit-critic",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.9,
+   "pic": 0.281,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1154,
+   "distBase": 0.3372
+  },
+  {
+   "id": "sala-infectada",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.1,
+   "pic": 0.244,
+   "salt": 0.021,
+   "nan": 0,
+   "centroideHz": 2076,
+   "distBase": 0.1438
+  },
+  {
+   "id": "ambulancia-ferit",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.1,
+   "pic": 0.258,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1175,
+   "distBase": 0.3471
+  },
+  {
+   "id": "porta-encallada",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.8,
+   "pic": 0.32,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 1116,
+   "distBase": 0.1212
+  },
+  {
+   "id": "falta-medicina",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -28.8,
+   "pic": 0.229,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 773,
+   "distBase": 0.098
+  },
+  {
+   "id": "alarma-intrusos",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.8,
+   "pic": 0.266,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1158,
+   "distBase": 0.3703
+  },
+  {
+   "id": "radio-avis",
+   "tipus": "comunicacio",
+   "via": "id",
+   "rmsDb": -28,
+   "pic": 0.24,
+   "salt": 0.036,
+   "nan": 0,
+   "centroideHz": 987,
+   "distBase": 0.1157
+  },
+  {
+   "id": "finestra-trencada",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.2,
+   "pic": 0.226,
+   "salt": 0.02,
+   "nan": 0,
+   "centroideHz": 2077,
+   "distBase": 0.1263
+  },
+  {
+   "id": "barricada-urgencies",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.2,
+   "pic": 0.326,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1183,
+   "distBase": 0.3024
+  },
+  {
+   "id": "triatge-massiu",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.2,
+   "pic": 0.299,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1233,
+   "distBase": 0.3277
+  },
+  {
+   "id": "armari-bloquejat",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.5,
+   "pic": 0.318,
+   "salt": 0.02,
+   "nan": 0,
+   "centroideHz": 1139,
+   "distBase": 0.1344
+  },
+  {
+   "id": "bomba-gas",
+   "tipus": "mecanic",
+   "via": "id",
+   "rmsDb": -26.7,
+   "pic": 0.303,
+   "salt": 0.021,
+   "nan": 0,
+   "centroideHz": 1163,
+   "distBase": 0.1511
+  },
+  {
+   "id": "infectat-ocult",
+   "tipus": "infeccio",
+   "via": "id",
+   "rmsDb": -26.1,
+   "pic": 0.264,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 2141,
+   "distBase": 0.1154
+  },
+  {
+   "id": "quadre-oxigen",
+   "tipus": "logistica",
+   "via": "id",
+   "rmsDb": -28.9,
+   "pic": 0.223,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 700,
+   "distBase": 0.1212
+  },
+  {
+   "id": "camilla-evacuacio",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.6,
+   "pic": 0.264,
+   "salt": 0.048,
+   "nan": 0,
+   "centroideHz": 1213,
+   "distBase": 0.2693
+  },
+  {
+   "id": "doble-front",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -24.6,
+   "pic": 0.273,
+   "salt": 0.048,
+   "nan": 0,
+   "centroideHz": 1154,
+   "distBase": 0.3234
+  },
+  {
+   "id": "ona-final",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.4,
+   "pic": 0.316,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1280,
+   "distBase": 0.3046
+  },
+  {
+   "id": "ferida-cap",
+   "tipus": "emergencia",
+   "via": "id",
+   "rmsDb": -25.6,
+   "pic": 0.348,
+   "salt": 0.048,
+   "nan": 0,
+   "centroideHz": 1252,
+   "distBase": 0.3195
+  },
+  {
+   "id": "torn-silenci",
+   "tipus": "silenci",
+   "via": "id",
+   "rmsDb": -31.4,
+   "pic": 0.215,
+   "salt": 0.048,
+   "nan": 0,
+   "centroideHz": 1903,
+   "distBase": 0.241
+  }
+ ],
+ "rols": {
+  "direccio": {
+   "solo": {
+    "rmsDb": -36.4,
+    "pic": 0.149,
+    "salt": 0.014,
+    "nan": 0,
+    "centroideHz": 1178
+   },
+   "mesclat": {
+    "rmsDb": -28.7,
+    "pic": 0.18,
+    "salt": 0.015,
+    "nan": 0,
+    "centroideHz": 517
+   },
+   "targeta": {
+    "rmsDb": -26.5,
+    "pic": 0.347,
+    "salt": 0.036,
+    "nan": 0,
+    "centroideHz": 554
+   },
+   "empremta": [
+    0,
+    0,
+    0,
+    0,
+    0.0003,
+    0.1573,
+    0.0415,
+    0.3516,
+    0.1987,
+    0.0061,
+    0.0962,
+    0.0619,
+    0.0218,
+    0.0319,
+    0.0125,
+    0.0118,
+    0.0048,
+    0.0024,
+    0.0008,
+    0.0002,
+    0.0001,
+    0,
+    0,
+    0
+   ]
+  },
+  "infermeria": {
+   "solo": {
+    "rmsDb": -35.3,
+    "pic": 0.144,
+    "salt": 0.014,
+    "nan": 0,
+    "centroideHz": 599
+   },
+   "mesclat": {
+    "rmsDb": -28.9,
+    "pic": 0.156,
+    "salt": 0.005,
+    "nan": 0,
+    "centroideHz": 456
+   },
+   "targeta": {
+    "rmsDb": -27,
+    "pic": 0.294,
+    "salt": 0.015,
+    "nan": 0,
+    "centroideHz": 409
+   },
+   "empremta": [
+    0,
+    0,
+    0,
+    0,
+    0.0001,
+    0.0004,
+    0.0224,
+    0.1718,
+    0.171,
+    0.3581,
+    0.0214,
+    0.2064,
+    0.024,
+    0.0038,
+    0.0164,
+    0.003,
+    0.0006,
+    0.0005,
+    0.0002,
+    0.0001,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "logistica": {
+   "solo": {
+    "rmsDb": -36.8,
+    "pic": 0.106,
+    "salt": 0.032,
+    "nan": 0,
+    "centroideHz": 851
+   },
+   "mesclat": {
+    "rmsDb": -28.9,
+    "pic": 0.159,
+    "salt": 0.033,
+    "nan": 0,
+    "centroideHz": 683
+   },
+   "targeta": {
+    "rmsDb": -27.4,
+    "pic": 0.312,
+    "salt": 0.092,
+    "nan": 0,
+    "centroideHz": 664
+   },
+   "empremta": [
+    0.0005,
+    0.0007,
+    0.0014,
+    0.0032,
+    0.0108,
+    0.1651,
+    0.1895,
+    0.1492,
+    0.0679,
+    0.2396,
+    0.0341,
+    0.0135,
+    0.0511,
+    0.0063,
+    0.0211,
+    0.0139,
+    0.0163,
+    0.0099,
+    0.0043,
+    0.0012,
+    0.0003,
+    0.0001,
+    0,
+    0
+   ]
+  },
+  "comunicacio": {
+   "solo": {
+    "rmsDb": -34.7,
+    "pic": 0.099,
+    "salt": 0.03,
+    "nan": 0,
+    "centroideHz": 689
+   },
+   "mesclat": {
+    "rmsDb": -28.7,
+    "pic": 0.147,
+    "salt": 0.02,
+    "nan": 0,
+    "centroideHz": 513
+   },
+   "targeta": {
+    "rmsDb": -22.8,
+    "pic": 0.293,
+    "salt": 0.067,
+    "nan": 0,
+    "centroideHz": 610
+   },
+   "empremta": [
+    0.0001,
+    0.0001,
+    0.0002,
+    0.0004,
+    0.001,
+    0.041,
+    0.0938,
+    0.0867,
+    0.0389,
+    0.0656,
+    0.1519,
+    0.1582,
+    0.0682,
+    0.0866,
+    0.0888,
+    0.0942,
+    0.0117,
+    0.0115,
+    0.0009,
+    0.0002,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "amenaca": [
+  {
+   "distancia": null,
+   "rmsDb": -27.5,
+   "pic": 0.216,
+   "salt": 0.016,
+   "nan": 0,
+   "centroideHz": 1265,
+   "pols": 0.45,
+   "tempo": 100
+  },
+  {
+   "distancia": 25,
+   "rmsDb": -26.3,
+   "pic": 0.266,
+   "salt": 0.017,
+   "nan": 0,
+   "centroideHz": 1466,
+   "pols": 0.51,
+   "tempo": 105
+  },
+  {
+   "distancia": 15,
+   "rmsDb": -24.2,
+   "pic": 0.313,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 1980,
+   "pols": 0.74,
+   "tempo": 125
+  },
+  {
+   "distancia": 8,
+   "rmsDb": -22.1,
+   "pic": 0.339,
+   "salt": 0.039,
+   "nan": 0,
+   "centroideHz": 2269,
+   "pols": 0.96,
+   "tempo": 144
+  },
+  {
+   "distancia": 4,
+   "rmsDb": -21.9,
+   "pic": 0.342,
+   "salt": 0.042,
+   "nan": 0,
+   "centroideHz": 2536,
+   "pols": 1,
+   "tempo": 157
+  },
+  {
+   "distancia": 2,
+   "rmsDb": -22,
+   "pic": 0.349,
+   "salt": 0.05,
+   "nan": 0,
+   "centroideHz": 2624,
+   "pols": 1,
+   "tempo": 160
+  },
+  {
+   "distancia": 3,
+   "persegueix": true,
+   "rmsDb": -22,
+   "pic": 0.356,
+   "salt": 0.041,
+   "nan": 0,
+   "centroideHz": 2582
+  }
+ ],
+ "stingers": [
+  {
+   "stinger": "incident",
+   "rmsDb": -21.1,
+   "pic": 0.387,
+   "salt": 0.008,
+   "nan": 0,
+   "centroideHz": 282
+  },
+  {
+   "stinger": "alarma",
+   "rmsDb": -29,
+   "pic": 0.23,
+   "salt": 0.046,
+   "nan": 0,
+   "centroideHz": 1235
+  },
+  {
+   "stinger": "apagon",
+   "rmsDb": -23.5,
+   "pic": 0.352,
+   "salt": 0.012,
+   "nan": 0,
+   "centroideHz": 410
+  },
+  {
+   "stinger": "infectat",
+   "rmsDb": -31,
+   "pic": 0.253,
+   "salt": 0.022,
+   "nan": 0,
+   "centroideHz": 756
+  },
+  {
+   "stinger": "mecanic",
+   "rmsDb": -29.3,
+   "pic": 0.334,
+   "salt": 0.024,
+   "nan": 0,
+   "centroideHz": 562
+  },
+  {
+   "stinger": "confirma",
+   "rmsDb": -25.4,
+   "pic": 0.327,
+   "salt": 0.031,
+   "nan": 0,
+   "centroideHz": 810
+  },
+  {
+   "stinger": "telefon",
+   "rmsDb": -33.1,
+   "pic": 0.211,
+   "salt": 0.036,
+   "nan": 0,
+   "centroideHz": 2108
+  },
+  {
+   "stinger": "avis",
+   "rmsDb": -37.9,
+   "pic": 0.18,
+   "salt": 0.047,
+   "nan": 0,
+   "centroideHz": 1798
+  },
+  {
+   "stinger": "boss",
+   "rmsDb": -22.3,
+   "pic": 0.387,
+   "salt": 0.01,
+   "nan": 0,
+   "centroideHz": 217
+  },
+  {
+   "stinger": "persegueix",
+   "rmsDb": -35.1,
+   "pic": 0.314,
+   "salt": 0.083,
+   "nan": 0,
+   "centroideHz": 1209
+  },
+  {
+   "stinger": "zombi",
+   "rmsDb": -32.2,
+   "pic": 0.272,
+   "salt": 0.028,
+   "nan": 0,
+   "centroideHz": 1458
+  },
+  {
+   "stinger": "pistola",
+   "rmsDb": -39.4,
+   "pic": 0.341,
+   "salt": 0.48,
+   "nan": 0,
+   "centroideHz": 6614
+  },
+  {
+   "stinger": "dispar",
+   "rmsDb": -31.4,
+   "pic": 0.402,
+   "salt": 0.065,
+   "nan": 0,
+   "centroideHz": 2521
+  },
+  {
+   "stinger": "mort",
+   "rmsDb": -30.5,
+   "pic": 0.161,
+   "salt": 0.014,
+   "nan": 0,
+   "centroideHz": 643
+  },
+  {
+   "stinger": "reapareix",
+   "rmsDb": -24.6,
+   "pic": 0.323,
+   "salt": 0.21,
+   "nan": 0,
+   "centroideHz": 1413
+  },
+  {
+   "stinger": "victoria",
+   "rmsDb": -26.9,
+   "pic": 0.267,
+   "salt": 0.061,
+   "nan": 0,
+   "centroideHz": 1416
+  },
+  {
+   "stinger": "derrota",
+   "rmsDb": -29.2,
+   "pic": 0.15,
+   "salt": 0.011,
+   "nan": 0,
+   "centroideHz": 507
+  }
+ ],
+ "crossfade": {
+  "tensioIni": 0.016,
+  "tensioFi": 0.1099,
+  "mostresIntermitges": 13,
+  "mostresTotals": 45,
+  "passMaxRelatiu": 0.145,
+  "monotona": true,
+  "saltMaxAudio": 0.031
+ },
+ "mute": {
+  "normalDb": -27.2,
+  "mutDb": -116.1,
+  "tornatDb": -27.3,
+  "volum02Db": -36.1
+ },
+ "autoplay": {
+  "abans": {
+   "motor": false,
+   "ctx": false
+  },
+  "despres": {
+   "motor": true,
+   "estat": "running",
+   "fase": "cinematica-2",
+   "capaPad": 0
+  }
+ },
+ "errors": [],
+ "resum": {
+  "mesures": 132,
+  "falles": 0,
+  "llistaFalles": [],
+  "durada_s": 335,
+  "picMaxim": 0.402,
+  "saltMaxim": 0.48,
+  "nanTotal": 0,
+  "rmsMinimDb": -39.4,
+  "rmsMaximDb": -20.5
+ },
+ "catalegReal": 25,
+ "tipusSituacio": {
+  "foscor": {
+   "n": 4,
+   "distMax": 0.3512
+  },
+  "emergencia": {
+   "n": 24,
+   "distMax": 0.3703
+  },
+  "infeccio": {
+   "n": 11,
+   "distMax": 0.1438
+  },
+  "mecanic": {
+   "n": 13,
+   "distMax": 0.1973
+  },
+  "ajuda": {
+   "n": 7,
+   "distMax": 0.31
+  },
+  "comunicacio": {
+   "n": 7,
+   "distMax": 0.1879
+  },
+  "logistica": {
+   "n": 10,
+   "distMax": 0.1212
+  },
+  "persecucio": {
+   "n": 2,
+   "distMax": 0.2234
+  },
+  "boss": {
+   "n": 3,
+   "distMax": 0.3502
+  },
+  "arma": {
+   "n": 3,
+   "distMax": 0.0193
+  },
+  "mort": {
+   "n": 2,
+   "distMax": 0.0943
+  },
+  "silenci": {
+   "n": 2,
+   "distMax": 0.241
+  },
+  "reneix": {
+   "n": 2,
+   "distMax": 0.3321
+  }
+ },
+ "parellsRols": {
+  "direccio / infermeria": {
+   "distSolo": 0.2692,
+   "distMescla": 0.0346
+  },
+  "direccio / logistica": {
+   "distSolo": 0.1856,
+   "distMescla": 0.0245
+  },
+  "direccio / comunicacio": {
+   "distSolo": 0.1826,
+   "distMescla": 0.0324
+  },
+  "infermeria / logistica": {
+   "distSolo": 0.2135,
+   "distMescla": 0.0403
+  },
+  "infermeria / comunicacio": {
+   "distSolo": 0.2363,
+   "distMescla": 0.0782
+  },
+  "logistica / comunicacio": {
+   "distSolo": 0.1814,
+   "distMescla": 0.0398
+  }
+ },
+ "vius": {
+  "a": 10,
+  "b": 12
+ }
+}

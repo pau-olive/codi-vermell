@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CODI VERMELL — banc de proves dels minijocs</title>
+    <meta name="color-scheme" content="dark" />
+    <link rel="stylesheet" href="estil.css" />
+    <link rel="stylesheet" href="minijocs.css" />
+    <style>
+      /* Només per a la pàgina de proves: un fals llit per veure els minijocs
+         on aniran, a sobre d'alguna cosa fosca, i no sobre blanc. */
+      body { min-height: 100vh; display: grid; place-items: center; }
+      .banc { width: min(760px, 92vw); padding: 26px 0 40px; }
+      .banc h1 {
+        font-family: var(--cond); font-weight: 700; letter-spacing: .1em;
+        text-transform: uppercase; font-size: 1.5rem; margin: 0 0 2px;
+      }
+      .banc p.ajut { margin: 0 0 20px; color: var(--tinta-3); font-size: .8rem; }
+      .botons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .botons button {
+        background: var(--nit-2); border: 1px solid var(--linia-forta);
+        border-bottom: 2px solid var(--fosfor); color: var(--tinta);
+        padding: 13px 12px; text-align: left; cursor: pointer; font: inherit;
+        display: flex; flex-direction: column; gap: 2px;
+      }
+      .botons button:hover { background: var(--nit-3); }
+      .botons b { font-family: var(--cond); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .botons i { font-style: normal; font-size: .72rem; color: var(--tinta-3); }
+      .registre {
+        margin-top: 18px; border: 1px solid var(--linia); background: var(--nit-1);
+        padding: 11px 13px; min-height: 92px; font-size: .8rem;
+      }
+      .registre h2 {
+        margin: 0 0 7px; font-family: var(--cond); font-size: .7rem; letter-spacing: .2em;
+        text-transform: uppercase; color: var(--tinta-3); font-weight: 600;
+      }
+      .registre ol { margin: 0; padding-left: 20px; color: var(--tinta-2); }
+      .registre .ok b { color: var(--fosfor); }
+      .registre .no b { color: var(--vermell); }
+      #pacient { position: fixed; inset: 0; z-index: -1; opacity: .5;
+        background:
+          radial-gradient(60% 40% at 50% 70%, rgba(61,220,151,.07), transparent 70%),
+          repeating-linear-gradient(to bottom, rgba(255,255,255,.012) 0 2px, transparent 2px 4px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pacient"></div>
+    <div class="banc">
+      <h1>Banc de proves — minijocs del peu del llit</h1>
+      <p class="ajut">
+        La primera fila obre l'acció tal com la cridarà el joc —la variant la
+        tria ell, i mai dues vegades seguides la mateixa—. Les de sota obren una
+        variant concreta. ESC el deixa a mitges; el resultat de la promesa surt
+        al final.
+      </p>
+      <div class="botons" id="botons"></div>
+      <div class="registre">
+        <h2>Resultats</h2>
+        <ol id="log"></ol>
+      </div>
+    </div>
+
+    <script type="module">
+      import { mirar, curar, intern, minijoc, CATALEG } from './minijocs.js';
+      window.__mj = { minijoc, CATALEG };
+
+      const log = document.getElementById('log');
+      const diu = (quin, valor, ms) => {
+        const li = document.createElement('li');
+        const be = valor === true || typeof valor === 'string';
+        li.className = be ? 'ok' : 'no';
+        li.innerHTML = `${quin} → <b>${JSON.stringify(valor)}</b> en ${(ms / 1000).toFixed(2)} s`;
+        log.appendChild(li);
+        // Els dos ganxos que fa servir la prova de Playwright.
+        document.body.dataset.ultim = String(valor);
+        document.body.dataset.quants = String(log.children.length);
+      };
+      const corre = async (quin, fn) => {
+        const t = performance.now();
+        const v = await fn();
+        diu(quin, v, performance.now() - t);
+      };
+
+      const malalt = { nom: 'HOME, 40 ANYS', sala: 'URGÈNCIES · LLIT 3' };
+      const portes = { mirar, curar };
+      const extra = { curar: { color: 'roig' } };
+      const SEGONS = { mirar: 2, curar: 3 };
+
+      /* Els botons es fan amb el catàleg de variants del mòdul i no a mà: una
+         variant nova surt aquí tota sola, i així el banc no pot quedar
+         endarrerit respecte del joc. */
+      const graella = document.getElementById('botons');
+      const posa = (id, titol, sota, obre) => {
+        const b = document.createElement('button');
+        b.id = id;
+        b.innerHTML = `<b></b><i></i>`;
+        b.querySelector('b').textContent = titol;
+        b.querySelector('i').textContent = sota;
+        b.onclick = obre;
+        graella.appendChild(b);
+      };
+
+      for (const mena of ['mirar', 'curar']) {
+        posa(`b-${mena}`, mena,
+          `variant a l’atzar · ~${SEGONS[mena]} s`,
+          () => corre(mena, () => portes[mena](document.body, { ...malalt, ...extra[mena] })));
+      }
+      for (const mena of ['mirar', 'curar']) {
+        for (const v of intern.VARIANTS[mena]) {
+          posa(`b-${v.clau}`, `${mena} · ${v.nom}`,
+            `variant «${v.clau}» · ~${Math.round(v.esperat / 100) / 10} s ben fet`,
+            () => corre(`${mena}/${v.clau}`, () => portes[mena](document.body, { ...malalt, ...extra[mena], variant: v.clau })));
+        }
+      }
+
+      /* Els minijocs nous (catàleg CATALEG). Els cooperatius surten dues
+         vegades: com a rol A i com a rol B contra el company simulat. */
+      for (const m of CATALEG) {
+        const rols = m.cooperatiu ? 'ABCD'.slice(0, m.jugadors.max).split('') : [null];
+        for (const rol of rols) {
+          posa(`b-n-${m.id}${rol ? '-' + rol : ''}`, `${m.titol}${rol ? ' · rol ' + rol : ''}`,
+            `${m.cooperatiu ? 'COOP ' : ''}${m.id} · ~${Math.round(m.duradaMs / 1000)} s`,
+            () => corre(`nou/${m.id}${rol || ''}`, async () => (await minijoc(m.id, document.body, { ...malalt, rol, rolEquip: new URLSearchParams(location.search).get('rolEquip') })).ok));
+        }
+      }
+      /* Per a la prova de dos navegadors: el canal el pinta el guió de Playwright. */
+      window.obreBots = (id, rol, jugadors, rolEquip) => minijoc(id, document.body, { ...malalt, rol, jugadors, rolEquip }).then((r) => { document.body.dataset.bots = JSON.stringify(r); return r; });
+      window.obreParella = (id, rol, seed, extra = {}) => minijoc(id, document.body, { ...malalt, rolEquip: extra.rolEquip, coop: {
+        rol, seed, jugadors: extra.jugadors, bots: extra.bots, envia: (m) => window.cvEnvia?.(JSON.stringify(m)),
+        escolta: (fn) => { window.cvRep = (s) => fn(JSON.parse(s)); return () => { window.cvRep = null; }; },
+      } }).then((r) => { document.body.dataset.parella = JSON.stringify(r); return r; });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+/* ==========================================================================
+   CODI VERMELL — el tutorial de la nit
+   --------------------------------------------------------------------------
+   Dues coses i prou: el rètol del pas que toca, i el HUD de la nit tapat per
+   trossos fins que cada tros s'ha explicat.
+
+   El rètol va A SOTA, just a sobre d'on el joc escriu què pots fer. L'ull va
+   del punt de mira a les tecles i de les tecles a la frase sense travessar la
+   pantalla; posant-lo a dalt, la frase competia amb la fletxa —que és
+   justament el que ha de mirar al primer pas— i es llegien les dues malament.
+
+   Els colors i les tipografies no es tornen a definir: són les variables que
+   `.joc-nit` ja porta (`joc-nit.css`). Un tutorial que no s'assembla al joc
+   que explica ensenya dues interfícies en comptes d'una.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- el rètol */
+
+.tut-nit {
+  position: absolute;
+  inset: 0;
+  /* Per damunt del HUD i del cartell de «clica la imatge», i per sota dels
+     minijocs (que van a 60): mentre es juga un minijoc, la frase del pas no
+     ha de sortir damunt de la cartolina. */
+  z-index: 20;
+  /* No intercepta res. Amb el punter capturat un clic no arriba enlloc, i
+     interceptant-lo tapàvem el clic que torna a agafar el ratolí. */
+  pointer-events: none;
+}
+
+.tut-retol {
+  position: absolute;
+  left: 50%;
+  bottom: 16vh;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(90vw, 620px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 24px 11px;
+  /* PLACA, I NO NOMÉS OMBRA. És el mateix motiu que el compte de morts del
+     joc: hi ha sales de parets blanques i passadissos negres, i un text clar
+     amb ombra es perd a les unes i un de fosc, als altres. */
+  background: linear-gradient(180deg, rgba(5, 8, 8, .82), rgba(5, 8, 8, .94));
+  border-bottom: 2px solid var(--nit-verd);
+  text-align: center;
+  animation: tut-entra .34s ease-out;
+}
+
+@keyframes tut-entra {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+.tut-diu {
+  margin: 0;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--nit-tinta);
+  text-shadow: var(--ombra-text);
+}
+
+/* La tecla, allà on surti: és la unitat d'interfície d'aquest joc, i aquí és
+   l'única cosa que el jugador ha de fer. Va en verd perquè es llegeixi com
+   una ordre i no com una etiqueta més. */
+.tut-tecla {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(.82rem, 1.3vw, 1rem);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--nit-verd);
+  padding: 3px 11px 4px;
+  border: 1px solid var(--nit-verd);
+  border-bottom-width: 2px;
+  text-shadow: none;
+}
+
+/* El fil de sota només surt als passos que s'acaben sols: diu «això va
+   avançant, no s'espera res de tu». Als passos amb una cosa a fer no hi ha
+   cap compte enrere, perquè aquí no hi ha pressa. */
+.tut-temps {
+  width: 100%;
+  height: 2px;
+  margin-top: 2px;
+  background: rgba(221, 232, 228, .12);
+  display: none;
+}
+.tut-retol.esperant .tut-temps { display: block; }
+.tut-temps i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--nit-verd);
+}
+
+/* ------------------------------------------------------- la tecla de sortida
+   Es pot saltar, i la tecla surt escrita. Discreta i a la cantonada: ha de
+   poder-se trobar quan es busca i no cridar mentre s'està aprenent. */
+.tut-saltar {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  /* Placa, com la resta. Anava en gris fosc sense fons i damunt del terra
+     clar d'una sala no es llegia: una sortida que no es veu és com no
+     tenir-la, i justament la busca qui ja s'està atabalant. */
+  background: rgba(5, 8, 8, .72);
+  font-size: .66rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--nit-tinta-2);
+  text-shadow: var(--ombra-text);
+}
+.tut-saltar kbd { color: var(--nit-tinta); }
+
+/* ====================================================== el HUD, per trossos
+   «Res més apareix a la pantalla fins que no toca» no és una manera de parlar:
+   el joc pinta el seu HUD igualment, i és aquí on es tapa el que encara no
+   s'ha explicat. Es fa amb classes i no tocant `joc-nit.js` perquè el joc no
+   ha de tenir un mode tutorial: ha de ser el mateix joc. */
+
+/* El compte de morts no hi és: al tutorial no es mor ningú, i una xifra
+   «0 / 3» sense context és la primera pregunta que no toca. */
+.joc-nit.tut .nit-compte { display: none; }
+
+/* El xat i el recordatori del sabotejador, tampoc: aquí no hi ha ningú amb
+   qui parlar i no la lia ningú. */
+.joc-nit.tut .nit-xat,
+.joc-nit.tut .nit-secret { display: none; }
+
+/* El quadre de «què pots fer» surt amb la primera tecla que s'ensenya. Abans
+   d'això l'única cosa a la pantalla és la fletxa cap al llit. */
+.joc-nit.tut:not(.tut-mirar) .nit-pots { display: none; }
+
+/* I de les tres accions del llit, només la que ja s'ha dit. Les posicions són
+   les del HUD del joc: 1 mirar, 2 curar, 3 la fitxa. Quan ets massa lluny el
+   joc hi posa un sol rètol (`.lluny`), que és el primer fill i no es toca. */
+.joc-nit.tut:not(.tut-curar) .nit-pots-tecles span:nth-child(2) { display: none; }
+.joc-nit.tut:not(.tut-fitxa) .nit-pots-tecles span:nth-child(3) { display: none; }
+
+/* Amb el rètol a 16vh i les tecles del joc a 7vh es tocaven en pantalles
+   baixes. Al tutorial el quadre del llit puja un pèl: són dues coses que es
+   llegeixen juntes, no una damunt de l'altra. */
+.joc-nit.tut .nit-pots { bottom: 5vh; }
+
+@media (max-height: 700px) {
+  .tut-retol { bottom: 19vh; padding: 10px 18px 9px; }
+}

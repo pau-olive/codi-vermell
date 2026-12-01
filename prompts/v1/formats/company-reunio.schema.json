@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "El que diu un company a la reunió",
+  "type": "object",
+  "required": ["frase", "to"],
+  "additionalProperties": false,
+  "properties": {
+    "frase": { "type": "string", "minLength": 12, "maxLength": 180 },
+    "assenyala": {
+      "type": ["string", "null"],
+      "enum": ["direccio", "infermeria", "logistica", "comunicacio", null]
+    },
+    "to": { "type": "string", "enum": ["tranquil", "a_la_defensiva", "acusador", "cansat"] }
+  }
+}

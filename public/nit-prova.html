@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CODI VERMELL — prova de la nit (sense servidor)</title>
+    <link rel="stylesheet" href="estil.css" />
+    <link rel="stylesheet" href="estil-joc.css" />
+    <link rel="stylesheet" href="minijocs.css" />
+    <link rel="stylesheet" href="joc-nit.css" />
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body>
+    <!-- Pàgina de proves: el client contra la partida falsa de `nit-falsa.js`.
+         ?cine=3&nit=6 posa els segons de cinemàtica i de nit. -->
+    <main id="app"></main>
+    <script type="module" src="./hospital3d.js"></script>
+    <script type="module" src="./ajustos.js"></script>
+    <script type="module">
+      import { arrencaNit } from './joc-nit.js';
+      import { NitFalsa } from './nit-falsa.js';
+      const q = new URLSearchParams(location.search);
+      const arrel = document.querySelector('#app');
+      if (q.get('codi')) {
+        // ?codi=ABCD: el client contra el servidor de debò (amb ?rol=).
+        window.__NIT = await arrencaNit(arrel, { codi: q.get('codi'), rol: q.get('rol') || 'direccio', nom: 'Prova', comenca: q.get('auto') !== '0' });
+      } else {
+        const falsa = new NitFalsa({
+          rol: q.get('rol') || 'direccio',
+          segons_cine: Number(q.get('cine') || 12),
+          segons_nit: Number(q.get('nit') || 150),
+          reneix4: Number(q.get('reneix') || 20),
+        });
+        window.__FALSA = falsa;
+        window.__NIT = await arrencaNit(arrel, { nitPropia: falsa, rol: falsa.rol, nom: 'Prova' });
+        if (q.get('menu')) {
+          // ?menu=1: amb el menú de debò al darrere, per provar la pausa (ESC) i abandonar.
+          const { arrencaMenu } = await import('./menu.js');
+          const menu = await arrencaMenu(document.body.appendChild(document.createElement('div')));
+          menu.joc = window.__NIT;
+          menu.codi = 'PROVA';
+          menu.node.hidden = true;
+          window.__MENU = menu;
+        }
+      }
+    </script>
+  </body>
+</html>

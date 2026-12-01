@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Codi Vermell — prova dels efectes de so</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { background:#12151c; color:#dfe6f0; font:14px/1.4 system-ui,sans-serif; margin:0; padding:16px; max-width:1040px; margin:auto }
+  h1 { font-size:18px } h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:#8fa3bf; margin:18px 0 6px }
+  button { background:#232a38; color:#dfe6f0; border:1px solid #34405a; border-radius:6px; padding:5px 9px; margin:2px; cursor:pointer; font:inherit }
+  button:hover { background:#2f3a52 } button.on { background:#a62b2b; border-color:#d44 }
+  canvas { width:100%; height:90px; background:#0a0c10; border-radius:6px; display:block }
+  .fila { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 } input[type=range] { width:200px }
+  pre { background:#0a0c10; padding:8px; border-radius:6px; max-height:150px; overflow:auto; font-size:12px }
+  #estat { color:#9fd; font-family:monospace; font-size:12px }
+  small { color:#8fa3bf }
+  #mapa { background:#0a0c10; border-radius:6px; width:100%; max-width:520px; height:200px; display:block; cursor:crosshair }
+</style>
+</head>
+<body>
+<h1>Efectes de so 3D — prova a mà</h1>
+<p>Fes clic a qualsevol botó per començar (el navegador no deixa sonar abans del primer gest). <b>Posa uns auriculars</b>: el 3D (HRTF)
+  només es nota bé amb ells. Tecla <b>M</b>: silencia la música; <b>N</b>: tot. Aquí tot és sintetitzat; només s'ha provat amb mesures, no amb orelles.</p>
+<canvas id="espectre" width="1000" height="90"></canvas>
+<div id="estat"></div>
+
+<h2>Oient i font (3D)</h2>
+<div class="fila">
+  <canvas id="mapa" width="520" height="200"></canvas>
+</div>
+<div class="fila">
+  <label>Distància <input id="dist" type="range" min="1" max="40" step="0.5" value="6"> <span id="distT">6 m</span></label>
+  <label>Angle <input id="ang" type="range" min="-180" max="180" step="5" value="90"> <span id="angT">90° (dreta)</span></label>
+  <label>Gir de l'oient <input id="gir" type="range" min="-180" max="180" step="5" value="0"> <span id="girT">0°</span></label>
+</div>
+<div class="fila"><small>Clic al mapa de dalt: posa la font allà. Línia verda = gir de l'oient. Les sales surten en gris; les parets que hi ha entre tu i la font posen el filtre d'oclusió (<span id="par">0</span> parets).</small></div>
+<div class="fila">
+  <label>Sala de l'oient <select id="sala"></select></label>
+  <label>Volum efectes <input id="vef" type="range" min="0" max="1" step="0.01" value="0.85"></label>
+  <label>General <input id="vge" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+  <button id="mus">Música de fons (ducking)</button>
+  <button id="mutN">Silenci total (N)</button>
+</div>
+
+<h2>Passos (superfície × manera)</h2><div id="pasos"></div>
+<h2>Cos del jugador</h2>
+<div class="fila">
+  <label>Vida <input id="vida" type="range" min="0" max="100" value="100"> <span id="vidaT">100</span></label>
+  <label>Susto <input id="susto" type="range" min="0" max="100" value="0"></label>
+  <button id="corre">Córrer (passes)</button>
+  <button id="mort">Mort / reaparició</button>
+</div>
+<h2>Ambient (emissors continus)</h2><div id="amb"></div>
+<h2>Zombis</h2><div id="zom"></div>
+<h2>Tots els esdeveniments (clic = sona a la posició del mapa)</h2><div id="tots"></div>
+<h2>Tecles</h2><small>1-9: dispar · 0: esdeveniment aleatori. Espai: dispar. R: recarrega.</small>
+<h2>Registre</h2><pre id="log"></pre>
+
+<script type="module">
+import { so } from './so.js';
+import { BandaSonora as B } from './banda-sonora.js';
+import { sfx as S, EVENTS, SUPERFICIES, MODES_PAS, perfilEn, perfilZona } from './sfx.js';
+import { SALES, PASSADISSOS, LIMITS } from './mon.js';
+window.S = S; window.B = B; window.so = so;
+B.init({ tecla: true });
+S.init();
+const $ = (id) => document.getElementById(id);
+const log = (t) => { $('log').textContent = `${new Date().toLocaleTimeString()} ${t}\n` + $('log').textContent.slice(0, 2500); };
+const desperta = () => { so.desperta(); };
+addEventListener('pointerdown', desperta, true); addEventListener('keydown', desperta, true);
+
+/* ------------------------------------------------ oient, font i mapa */
+const est = { x: -20, z: 0, gir: 0, fx: -20, fz: -6 };
+const rad = (d) => (d * Math.PI) / 180;
+function fontPerAngle() {
+  const d = +$('dist').value; const a = rad(+$('ang').value);
+  // angle 0 = davant, +90 = dreta (segons el gir de l'oient)
+  const fx = -Math.sin(est.gir), fz = -Math.cos(est.gir); const rx = Math.cos(est.gir), rz = -Math.sin(est.gir);
+  est.fx = est.x + (fx * Math.cos(a) + rx * Math.sin(a)) * d;
+  est.fz = est.z + (fz * Math.cos(a) + rz * Math.sin(a)) * d;
+}
+function aplicaOient() {
+  est.gir = rad(+$('gir').value);
+  S.escolta(est.x, est.z, est.gir);
+  so.escolta(est.x, est.z, est.gir);
+  $('girT').textContent = `${$('gir').value}°`; $('distT').textContent = `${$('dist').value} m`;
+  $('angT').textContent = `${$('ang').value}°`;
+  $('par').textContent = S.oclusio(est.fx, est.fz);
+  pintaMapa();
+}
+const cv = $('mapa'); const g2 = cv.getContext('2d');
+const X = (x) => ((x - LIMITS.x[0]) / (LIMITS.x[1] - LIMITS.x[0])) * cv.width;
+const Z = (z) => ((z - LIMITS.z[0]) / (LIMITS.z[1] - LIMITS.z[0])) * cv.height;
+function pintaMapa() {
+  g2.clearRect(0, 0, cv.width, cv.height);
+  g2.strokeStyle = '#3a4258'; g2.fillStyle = '#171c27';
+  for (const s of [...SALES, ...PASSADISSOS]) { g2.fillRect(X(s.x[0]), Z(s.z[0]), X(s.x[1]) - X(s.x[0]), Z(s.z[1]) - Z(s.z[0])); g2.strokeRect(X(s.x[0]), Z(s.z[0]), X(s.x[1]) - X(s.x[0]), Z(s.z[1]) - Z(s.z[0])); }
+  g2.fillStyle = '#556'; g2.font = '10px sans-serif';
+  for (const s of SALES) g2.fillText(s.curt, X(s.x[0]) + 4, Z(s.z[0]) + 12);
+  g2.strokeStyle = '#d44'; g2.lineWidth = 2; g2.beginPath(); g2.moveTo(X(est.x), Z(est.z)); g2.lineTo(X(est.fx), Z(est.fz)); g2.stroke();
+  g2.strokeStyle = '#4d8'; g2.beginPath(); g2.moveTo(X(est.x), Z(est.z)); g2.lineTo(X(est.x - Math.sin(est.gir) * 4), Z(est.z - Math.cos(est.gir) * 4)); g2.stroke();
+  g2.fillStyle = '#4d8'; g2.beginPath(); g2.arc(X(est.x), Z(est.z), 5, 0, 7); g2.fill();
+  g2.fillStyle = '#f66'; g2.beginPath(); g2.arc(X(est.fx), Z(est.fz), 5, 0, 7); g2.fill();
+}
+cv.onclick = (e) => {
+  const r = cv.getBoundingClientRect();
+  est.fx = LIMITS.x[0] + ((e.clientX - r.left) / r.width) * (LIMITS.x[1] - LIMITS.x[0]);
+  est.fz = LIMITS.z[0] + ((e.clientY - r.top) / r.height) * (LIMITS.z[1] - LIMITS.z[0]);
+  aplicaOient();
+};
+for (const id of ['dist', 'ang']) $(id).oninput = () => { fontPerAngle(); aplicaOient(); };
+$('gir').oninput = () => { fontPerAngle(); aplicaOient(); };
+for (const s of [...SALES, ...PASSADISSOS]) { const o = document.createElement('option'); o.value = s.id; o.textContent = `${s.nom || s.id} (${perfilZona(s).classe}, ${perfilZona(s).superficie})`; o.dataset.x = (s.x[0] + s.x[1]) / 2; o.dataset.z = (s.z[0] + s.z[1]) / 2; $('sala').append(o); }
+$('sala').onchange = () => { const o = $('sala').selectedOptions[0]; est.x = +o.dataset.x; est.z = +o.dataset.z; fontPerAngle(); aplicaOient(); log(`oient a ${o.textContent}`); };
+$('vef').oninput = () => { so.desperta(); so.posaVolum('efectes', +$('vef').value); };
+$('vge').oninput = () => { so.desperta(); so.posaVolum('general', +$('vge').value); };
+$('mutN').onclick = () => log(so.silencia() ? 'so activat' : 'TOT silenciat (N)');
+$('mus').onclick = () => { B.fase('nit', { nit: 3 }); log('música: nit 3 (dispara per sentir el ducking)'); };
+addEventListener('keydown', (e) => {
+  if (e.code === 'KeyN') $('mutN').click();
+  if (e.code === 'Space') { e.preventDefault(); S.dispar(); }
+  if (e.code === 'KeyR') S.sona('arma.recarrega');
+  if (/^Digit[1-9]$/.test(e.code)) S.sona('arma.dispar', { x: est.fx, z: est.fz, clau: 'k' + Math.random(), eco: undefined });
+});
+
+/* -------------------------------------------------- botons */
+const boto = (pare, text, fn, cls) => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => { desperta(); fn(b); log(text); }; if (cls) b.className = cls; $(pare).append(b); return b; };
+const pos = () => ({ x: est.fx, z: est.fz });
+for (const s of SUPERFICIES) for (const m of MODES_PAS) boto('pasos', `${s} · ${m}`, () => { for (let i = 0; i < 4; i++) setTimeout(() => S.passa({ ...pos(), superficie: s, correr: m === 'corre', agaxat: m === 'agaxat', propi: false, id: 'prova' + i }), i * (m === 'corre' ? 260 : 460)); });
+boto('pasos', 'passes pròpies (sala actual)', () => { for (let i = 0; i < 6; i++) setTimeout(() => S.passa({ propi: true }), i * 430); });
+
+let corre = null;
+$('corre').onclick = () => { desperta(); if (corre) { clearInterval(corre); corre = null; $('corre').classList.remove('on'); } else { corre = setInterval(() => S.passa({ propi: true, correr: true }), 300); $('corre').classList.add('on'); } };
+const cos = () => { $('vidaT').textContent = $('vida').value; S.estatCos({ vida: +$('vida').value, susto: +$('susto').value / 100, mort: false }); };
+$('vida').oninput = cos; $('susto').oninput = cos; cos();
+$('mort').onclick = () => { desperta(); S.sona('jugador.mor'); setTimeout(() => S.sona('jugador.reneix'), 3500); };
+
+const amb = {};
+const alterna = (id, tipus, o) => (b) => { if (amb[id]) { S.treuEmissor(id); delete amb[id]; b.classList.remove('on'); } else { amb[id] = S.emissor(id, tipus, { ...pos(), ...o }); b.classList.add('on'); } };
+S.llumsOn = true;
+boto('amb', 'Fluorescent', alterna('fl', 'fluorescent'));
+boto('amb', 'Generador', alterna('ge', 'generador'));
+boto('amb', 'Ràdio amb estàtica', alterna('ra', 'radio'));
+boto('amb', 'Alarma', alterna('al', 'alarma', { persistent: false }));
+boto('amb', 'Goteig', alterna('go', 'goteig'));
+boto('amb', 'Monitor ECG', alterna('mo', 'monitor', { bpm: 78 }));
+boto('amb', 'Monitor crític', alterna('mc', 'monitor', { critic: true }));
+boto('amb', 'El pacient mor (línia plana)', () => { const m = S.emissors.get('mo') || S.emissors.get('mc'); if (m) m.estat = 'mor'; });
+boto('amb', 'Nit sencera (ambientNit)', () => S.ambientNit());
+boto('amb', 'Apagada', () => S.llums(false)); boto('amb', 'Torna la llum', () => S.llums(true));
+boto('amb', 'Neteja emissors', () => { S.emissors.clear(); for (const v of [...S.vius]) S.treu(v); });
+
+for (const [t, txt] of [['grunyit', 'gruny'], ['rugit', 'rugit'], ['arrossega', 'arrossega'], ['mossegada', 'mossegada'], ['mor', 'mor']]) {
+  boto('zom', `zombi ${txt}`, () => S.zombi({ ...pos(), id: 'z' + Math.random() }, t));
+  boto('zom', `BOSS ${txt}`, () => S.zombi({ ...pos(), boss: true, id: 'b' + Math.random() }, t));
+}
+let apropa = null;
+boto('zom', 'Boss s\'acosta (40→2 m, 12 s)', () => { clearInterval(apropa); let d = 40; apropa = setInterval(() => { d -= 0.5; $('dist').value = Math.max(2, d); fontPerAngle(); aplicaOient(); S.zombi({ ...pos(), boss: true, id: 'bossap' }, 'grunyit'); if (d <= 2) clearInterval(apropa); }, 300); });
+
+const grups = {};
+for (const id of Object.keys(EVENTS)) {
+  const c = EVENTS[id].cat;
+  if (!grups[c]) { const h = document.createElement('div'); h.innerHTML = `<small>${c}</small> `; h.id = `g-${c}`; $('tots').append(h); grups[c] = h; }
+  const b = document.createElement('button'); b.textContent = id.replace(/^[a-z]+\./, ''); b.title = EVENTS[id].desc;
+  b.onclick = () => { desperta(); const v = S.sona(id, { ...pos(), clau: id + Math.random(), nivell: 1, eco: undefined }); log(`${id} → ${v ? `${v.hrtf ? 'HRTF' : 'pla'}, ${v.parets} parets` : 'descartat'}`); if (v?.llarga) setTimeout(() => S.treu(v), 3000); };
+  grups[c].append(b);
+}
+
+/* -------------------------------------------------- mesures (per a l'automàtica) */
+window.mesura = async (ms, { serie = false, pas = 30 } = {}) => {
+  const t = S.mesura(); const sr = t.sr;
+  const bL = new Float32Array(t.L.fftSize); const bR = new Float32Array(t.R.fftSize); const fd = new Float32Array(t.tot.frequencyBinCount);
+  let n = 0, sL = 0, sR = 0, pic = 0, nan = 0, rmsMax = 0, hf = 0, tot = 0, num = 0, den = 0, salt = 0;
+  let mPic = -Infinity, fPic = 0, numG = 0, denG = 0;
+  const sr_ = [];
+  const t0 = performance.now();
+  while (performance.now() - t0 < ms) {
+    t.L.getFloatTimeDomainData(bL); t.R.getFloatTimeDomainData(bR); t.tot.getFloatFrequencyData(fd);
+    let a = 0, b = 0;
+    for (let i = 0; i < bL.length; i++) {
+      const l = bL[i], r = bR[i];
+      if (!Number.isFinite(l) || !Number.isFinite(r)) { nan++; continue; }
+      a += l * l; b += r * r; pic = Math.max(pic, Math.abs(l), Math.abs(r));
+      if (i) salt = Math.max(salt, Math.abs(l - bL[i - 1]));
+    }
+    const rl = Math.sqrt(a / bL.length), rr = Math.sqrt(b / bR.length);
+    sL += rl * rl; sR += rr * rr; n++; rmsMax = Math.max(rmsMax, Math.hypot(rl, rr) / Math.SQRT2);
+    for (let k = 1; k < fd.length; k++) {
+      if (Number.isNaN(fd[k])) { nan++; continue; }
+      const f = (k * sr) / t.tot.fftSize; if (f > 16000) break;
+      const m = 10 ** (fd[k] / 20); const e = m * m;
+      tot += e; if (f >= 3000) hf += e; num += f * m; den += m;
+      if (f >= 30 && f <= 300 && fd[k] > mPic) { mPic = fd[k]; fPic = f; }
+      if (f >= 30 && f <= 600) { numG += f * e; denG += e; }
+    }
+    if (serie) sr_.push([Math.round(performance.now() - t0), Math.hypot(rl, rr) / Math.SQRT2]);
+    await new Promise((r) => setTimeout(r, pas));
+  }
+  return { rmsL: Math.sqrt(sL / Math.max(1, n)), rmsR: Math.sqrt(sR / Math.max(1, n)), rms: Math.sqrt((sL + sR) / 2 / Math.max(1, n)), rmsMax, pic, nan, salt, centroide: den ? num / den : 0, hfRatio: tot ? hf / tot : 0, picGreu: fPic, centroideGreu: denG ? numG / denG : 0, serie: sr_ };
+};
+window.pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* -------------------------------------------------- espectre i estat */
+const ec = $('espectre'); const g = ec.getContext('2d');
+function dibuixa() {
+  requestAnimationFrame(dibuixa);
+  if (!S.ctx) S.preparat();
+  if (!S.ctx) { $('estat').textContent = 'esperant un gest per crear l\'AudioContext…'; return; }
+  const t = S.mesura(); const fd = new Uint8Array(t.tot.frequencyBinCount); t.tot.getByteFrequencyData(fd);
+  g.clearRect(0, 0, ec.width, ec.height); g.fillStyle = '#d44';
+  const N = 160;
+  for (let i = 0; i < N; i++) { const k = Math.floor(Math.pow(fd.length * 0.6, i / N)); const h = (fd[k] / 255) * ec.height; g.fillRect((i / N) * ec.width, ec.height - h, ec.width / N - 1, h); }
+  const per = perfilEn(est.x, est.z);
+  $('estat').textContent = `veus ${S.vius.size}/${S.config.maxVeus} · HRTF ${S.stats.hrtfVius}/${S.config.maxHrtf} · iniciades ${S.stats.iniciades} · robades ${S.stats.robades} · descartades ${S.stats.descartades} · ducks ${S.stats.ducks} · sala ${per.id} (${per.classe}, ${per.superficie}) · estrès ${S.cos.estres.toFixed(2)} · música ${B.motor?.out.gain.value.toFixed(2) ?? '-'}`;
+}
+fontPerAngle(); aplicaOient(); dibuixa();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "$id": "avaluador-nits-v2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["veredicte", "global", "decisio_clau", "jugadors"],
+  "properties": {
+    "veredicte": { "type": "string", "minLength": 10, "maxLength": 160 },
+    "global": { "type": "string", "minLength": 60, "maxLength": 520 },
+    "decisio_clau": { "type": "string", "minLength": 20, "maxLength": 220 },
+    "jugadors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direccio", "infermeria", "logistica", "comunicacio"],
+      "properties": {
+        "direccio": { "type": "string", "minLength": 40, "maxLength": 260 },
+        "infermeria": { "type": "string", "minLength": 40, "maxLength": 260 },
+        "logistica": { "type": "string", "minLength": 40, "maxLength": 260 },
+        "comunicacio": { "type": "string", "minLength": 40, "maxLength": 260 }
+      }
+    }
+  }
+}

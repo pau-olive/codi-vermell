@@ -1,0 +1,29 @@
+/* Xat amb veu: res fix a la pantalla; tot apareix i s'esvaeix. */
+.xv-sub {
+  position: fixed; left: 50%; bottom: 17vh; transform: translateX(-50%);
+  width: min(70ch, 90vw); z-index: 40; pointer-events: none; text-align: center;
+  display: flex; flex-direction: column; gap: 6px; align-items: center;
+}
+.xv-sub p {
+  margin: 0; padding: 4px 12px; border-radius: 4px; color: #f2f6f4; line-height: 1.35;
+  font-size: var(--cv-sub-mida, 1.15rem); background: var(--cv-sub-fons, rgba(0,0,0,.55));
+  text-shadow: 0 1px 4px #000; opacity: 1; transition: opacity .5s;
+  animation: xv-entra .25s ease-out;
+}
+.xv-sub p b { color: var(--c, #fff); letter-spacing: .06em; margin-right: .4em; }
+.xv-sub p.se-va { opacity: 0; }
+.cv-sense-subtitols .xv-sub { display: none; }
+@keyframes xv-entra { from { opacity: 0; transform: translateY(6px); } }
+
+.xv-mic {
+  position: fixed; left: 50%; bottom: 8vh; transform: translateX(-50%); z-index: 41;
+  padding: 6px 16px; border-radius: 99px; background: rgba(8,12,11,.88); color: #f2f6f4;
+  font-size: .9rem; max-width: 80vw; pointer-events: none; border: 1px solid #3a4743;
+}
+.xv-mic[data-estat="escoltant"] { border-color: #ff4d5e; }
+.xv-mic[data-estat="escoltant"]::before {
+  content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  background: #ff4d5e; margin-right: 8px; animation: xv-bat 1s infinite;
+}
+@keyframes xv-bat { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .xv-sub p, .xv-mic::before { animation: none !important; } }

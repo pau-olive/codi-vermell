@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0; }
+  /* 295mm i no 297: a 96 ppp un full A4 fa 1122,5 px i un bloc de 297mm
+     n'ocupa 1123, mig píxel de més que fa sortir un full en blanc darrere de
+     cada secció. Amb 2mm de holgura, la paginació queda neta. */
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Calibri","Carlito","Segoe UI",Arial,sans-serif; color:#202020; font-size:9.0pt; line-height:1.33; }
+
+  /* `flex:0 0 auto` a capçalera i peu: sense això el contenidor els encongia
+     per encabir-hi el cos, la capçalera es menjava el seu propi claim i el
+     final del text quedava tallat per `overflow:hidden`, sense cap avís. */
+  .full { width:210mm; height:295mm; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+
+  /* Capçalera amb la mateixa identitat que la portada del dossier */
+  .cap { flex:0 0 auto; padding-bottom:14mm !important; background:linear-gradient(160deg,#4a90c7 0%,#2f6ea5 45%,#1f557f 100%);
+         padding:12mm 18mm 10mm 18mm; position:relative; overflow:hidden; }
+  .cap svg.lines { position:absolute; top:0; right:0; width:48%; height:100%; }
+  .cap h1 { color:#fff; font-weight:400; font-size:28pt; margin:0; letter-spacing:.5px; line-height:1.05; position:relative; }
+  .cap .clam { display:block; color:#cfe0ef; font-family:"Cambria","Caladea",Georgia,serif; font-size:12pt; margin-top:4mm; position:relative; max-width:135mm; }
+  .cap .autor { position:absolute; left:18mm; bottom:4mm; color:#bcd6ea; font-size:10pt; }
+
+  .cos { flex:1 1 auto; min-height:0; padding:7mm 18mm 0 18mm; }
+  h2 { color:#3a6ea5; font-weight:400; font-size:13pt; margin:0 0 4px 0; }
+  h2.n { margin-top:4mm; }
+  p { margin:4px 0; text-align:justify; }
+  .dues { display:flex; gap:12mm; }
+  .dues > div { flex:1; }
+  ul { margin:5px 0 5px 17px; padding:0; }
+  li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; font-size:8.3pt; margin-top:3px; }
+  th { text-align:left; color:#2f6ea5; font-weight:600; border-bottom:1px solid #9bbcd8; padding:3px 8px 3px 0; }
+  td { padding:3px 8px 3px 0; border-bottom:1px solid #e4e4e4; vertical-align:top; }
+  .xifres { display:flex; gap:9mm; margin:7px 0 0 0; }
+  .xifra { max-width:34mm; }
+  .xifra b { display:block; color:#2f6ea5; font-size:18pt; font-weight:400; line-height:1; }
+  .xifra span { font-size:8.8pt; color:#666; }
+  .peu { flex:0 0 auto; color:#666; font-size:8.8pt; border-top:1px solid #d8d8d8; margin:0 18mm 8mm 18mm; padding-top:3mm; }
+</style>
+</head>
+<body>
+<div class="full">
+
+  <div class="cap">
+    <svg class="lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="100" y1="300" x2="400" y2="20"  stroke="#fff" stroke-width="1" opacity="0.85"/>
+      <line x1="140" y1="300" x2="400" y2="50"  stroke="#fff" stroke-width="1" opacity="0.7"/>
+      <line x1="180" y1="300" x2="400" y2="80"  stroke="#fff" stroke-width="1" opacity="0.55"/>
+      <line x1="225" y1="300" x2="400" y2="115" stroke="#fff" stroke-width="1" opacity="0.4"/>
+    </svg>
+    <h1>CODI VERMELL</h1>
+    <div class="clam">Quatre nits, quatre onades.<br>
+    La darrera, el zombi zero.</div>
+    <div class="autor">Pau Olivé Moreno</div>
+  </div>
+
+  <div class="cos">
+    <h2>Què és</h2>
+    <p>Una simulació d’equip en 3D, en primera persona, que es juga al navegador. Sou quatre de guàrdia en un hospital
+    durant quatre nits: primer ferits, després infectats, després zombis, i la quarta nit el zombi zero. Cada càrrec té la
+    seva habilitat, veu una part de la informació i ha de parlar amb els altres per arribar a l’alba. No hi ha reunions ni
+    votacions: es juga caminant, curant, disparant i passant-se material. Dura uns 14 minuts.</p>
+
+    <div class="xifres">
+      <div class="xifra"><b>4</b><span>nits de 2 a 5 minuts, cada cop més dures</span></div>
+      <div class="xifra"><b>1-4</b><span>persones; la màquina juga els càrrecs buits</span></div>
+      <div class="xifra"><b>8</b><span>minijocs d’equip on cada seient veu una part</span></div>
+      <div class="xifra"><b>353</b><span>proves automàtiques passades</span></div>
+      <div class="xifra"><b>0 €</b><span>de cost per partida amb models gratuïts</span></div>
+    </div>
+
+    <h2 class="n">Client objectiu</h2>
+    <p>Qui forma equips que han de coordinar-se amb poca informació i poc temps. Escoles d’infermeria i d’emergències,
+    formació continuada d’hospitals i serveis d’urgències, empreses que fan activitats d’equip i sales d’oci. El comprador
+    és el responsable de formació o d’activitats, no el jugador.</p>
+
+    <h2 class="n">Problema que resol</h2>
+    <p>L’exercici de crisi en paper o la dinàmica de grup tenen dos forats. Tothom acaba veient tota la informació i
+    llavors ja no es treballa la comunicació. I no queda rastre de qui ha fet què. Aquí cada persona només rep el que li
+    toca, el servidor ho fa complir, i la pantalla de resultats mostra què ha fet cada càrrec (curats, zombis abatuts,
+    morts).</p>
+
+    <h2 class="n">Què el diferencia d’un joc convencional</h2>
+    <ul>
+      <li>La informació és privada de debò: el servidor no l’envia a qui no la pot veure. Per saber si un ferit és infectat l’has de mirar tu i dir-ho als altres.</li>
+      <li>Els minijocs d’equip tenen seients. El director veu les sortides amb zombis; els executors, no. S’han de parlar.</li>
+      <li>Funciona amb la gent que hi hagi. Els càrrecs buits els juguen agents propis que caminen, curen, fugen i disparen, sense model de llenguatge: no gasten quota.</li>
+      <li>Cada càrrec té un objectiu privat que no coincideix del tot amb el del grup (baixes zero, reserva crítica, sobrants, vies obertes) i només el veu ell. Al final es compara amb el resultat.</li>
+      <li>IA de llenguatge amb xarxa de seguretat: un director d’incidents escriu la cinemàtica de cada nit i un avaluador explica les conseqüències per càrrec. Les respostes es validen i, si el model falla o triga, el joc usa textos locals sense que ningú ho noti.</li>
+      <li>Es pot rejugar: cada partida surt diferent (infecció, situacions, ferits) però amb una llavor repetible per al debrief.</li>
+    </ul>
+
+    <h2 class="n">Model d’accés</h2>
+    <table>
+      <tr><th style="width:26%">Oferta</th><th style="width:44%">Què inclou</th><th>Per a qui</th></tr>
+      <tr><td><b>Llicència anual per centre</b></td><td>Joc complet i actualitzacions. S’instal·la al centre (un zip i un fitxer per arrencar) o s’allotja en un servidor.</td><td>Escoles i hospitals</td></tr>
+      <tr><td><b>Sessió per equip</b></td><td>Accés per sala amb codi de 4 lletres; el preu escala amb les sales simultànies.</td><td>Empreses i sales d’oci</td></tr>
+      <tr><td><b>Escenari a mida</b></td><td>Altre àmbit (planta, empresa, expedició) amb les mateixes regles: només canvia el contingut.</td><td>Formació corporativa</td></tr>
+    </table>
+    <p style="margin-top:4px">No s’han implementat pagaments. La demostració és estable: amb <code>CV_MODE=local</code> no depèn de cap servei extern. A Windows, doble clic a <b>jugar.cmd</b>.</p>
+
+    </div>
+
+  <div class="peu">
+    Hospital Comarcal de Sant Aurèol i tots els fets de la simulació són ficció. El producte no
+    conté dades reals de cap pacient ni de cap centre sanitari.
+  </div>
+
+</div>
+</body>
+</html>

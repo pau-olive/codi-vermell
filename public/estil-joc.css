@@ -1,0 +1,578 @@
+/* ==========================================================================
+   CODI VERMELL — llegibilitat del joc
+   --------------------------------------------------------------------------
+   Noms flotants a sobre de les coses i rètol de sala. Van en un full a part
+   perquè són la capa que fa que el joc S'ENTENGUI, i es puguin tocar sense
+   remenar la resta d'estils.
+   ========================================================================== */
+
+/* Noms flotants sobre els objectes ----------------------------------------- */
+#etiquetes { position: absolute; inset: 0; pointer-events: none; }
+.etiqueta-3d {
+  position: absolute; transform: translate(-50%, -100%);
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(7, 11, 10, .72); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-bottom: 2px solid var(--c);
+  padding: 3px 9px; white-space: nowrap;
+  transition: opacity .2s, transform .18s;
+}
+.etiqueta-3d i { font-style: normal; color: var(--c); font-size: .9rem; line-height: 1; }
+.etiqueta-3d b {
+  font-family: var(--cond); font-weight: 600; font-size: .78rem;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--tinta);
+}
+/* La que tens a tocar creix i s'encén: és la que agafaràs amb E. */
+.etiqueta-3d.a-prop { transform: translate(-50%, -100%) scale(1.14); background: rgba(7, 11, 10, .92); }
+.etiqueta-3d.a-prop b { color: var(--c); }
+/* El que ja has fet es queda enrere, però no desapareix: potser hi tornes. */
+.etiqueta-3d.feta { border-color: var(--linia); border-bottom-color: var(--linia-forta); }
+.etiqueta-3d.feta i { color: var(--fosfor); }
+.etiqueta-3d.feta i::after { content: ' ✓'; }
+.etiqueta-3d.feta b { color: var(--tinta-3); }
+
+/* Rètol en entrar en una sala ---------------------------------------------- */
+#retol-sala {
+  position: absolute; left: 50%; top: 16%; transform: translateX(-50%);
+  text-align: center; pointer-events: none;
+  animation: entra-retol .4s cubic-bezier(.2, .9, .2, 1) both;
+}
+#retol-sala.ocult { display: none; }
+#retol-sala b {
+  display: block; font-family: var(--cond); font-weight: 700;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem); letter-spacing: .1em;
+  color: var(--c); text-shadow: 0 3px 24px #000, 0 0 40px color-mix(in srgb, var(--c) 40%, transparent);
+}
+#retol-sala span {
+  font-family: var(--cond); font-size: .76rem; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--tinta-2); text-shadow: 0 2px 10px #000;
+}
+@keyframes entra-retol {
+  from { opacity: 0; transform: translate(-50%, -14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etiqueta-3d, #retol-sala { animation: none !important; transition: none !important; }
+}
+
+/* La brúixola puja: compartia lloc amb els noms flotants i es trepitjaven.
+   Ara va enganxada a dalt del centre, fora del camí de les etiquetes. */
+#brúixola { top: 86px !important; }
+#accio { top: calc(50% + 46px) !important; }
+
+/* Les cartes de càrrec no s'han d'estirar fins a baix: amb el contingut
+   just, es llegeixen d'un cop d'ull. */
+.graella-tria { align-items: start; }
+.carta { gap: 8px; }
+.carta dl { margin-top: 4px; }
+
+/* Els botons del tutorial han de ser clicables.
+   `#tutorial` és `pointer-events:none` perquè el ratolí no s'hi enganxi
+   mentre mires al voltant, però els fills ho heretaven i el botó «Saltar»
+   no es podia prémer: només funcionava la tecla H. Es va veure perquè una
+   prova d'interfície es quedava esperant el clic fins a esgotar el temps. */
+.tut-botons {
+  display: flex; gap: 8px; margin-top: 8px; pointer-events: auto;
+  /* Capa pròpia: sense `position` i `z-index`, el llenç del 3D (que ocupa
+     tota la finestra) es quedava el clic encara que el botó es veiés a
+     sobre. Es veia, s'assenyalava, i no es podia prémer. */
+  position: relative; z-index: 3;
+}
+.tut-botons button {
+  pointer-events: auto; cursor: pointer;
+  background: var(--nit-3); border: 1px solid var(--linia-forta); color: var(--tinta-2);
+  font-family: var(--cond); font-size: .72rem; letter-spacing: .14em;
+  text-transform: uppercase; padding: 5px 13px;
+}
+.tut-botons button:hover { border-color: var(--fosfor); color: var(--fosfor); }
+
+/* ==========================================================================
+   LA TARGETA DE MISSIÓ
+   --------------------------------------------------------------------------
+   El primer que es veu en entrar. Abans la partida començava amb un passadís
+   i prou: no se sabia ni qui eres ni per on començar. Quatre línies, el lloc
+   de cada una, i un botó.
+   ========================================================================== */
+#missio {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
+  background: rgba(5, 8, 10, .88); backdrop-filter: blur(4px);
+}
+.missio-caixa {
+  background: var(--nit-1); border: 1px solid var(--linia-forta);
+  border-top: 3px solid var(--fosfor); padding: 26px 32px 22px;
+  width: min(460px, 92vw); box-shadow: 0 30px 90px -20px #000;
+  animation: entra-missio .4s cubic-bezier(.2, .9, .2, 1) both;
+}
+@keyframes entra-missio { from { opacity: 0; transform: translateY(16px); } }
+.missio-caixa h2 { font-size: 1.7rem; margin: 2px 0 18px; }
+.missio-caixa ol { list-style: none; counter-reset: p; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; }
+.missio-caixa li {
+  counter-increment: p; display: grid; grid-template-columns: 26px 1fr auto;
+  gap: 12px; align-items: baseline;
+}
+.missio-caixa li::before {
+  content: counter(p); font-family: var(--cond); font-weight: 700;
+  color: var(--fosfor); font-size: 1.15rem;
+}
+.missio-caixa li b { font-weight: 400; font-size: .98rem; color: var(--tinta); }
+.missio-caixa li i {
+  font-style: normal; font-family: var(--cond); font-size: .66rem;
+  letter-spacing: .14em; color: var(--tinta-3); text-transform: uppercase;
+}
+#missio-ok {
+  width: 100%; background: var(--fosfor); color: #04120c; border: none;
+  padding: 13px; font-family: var(--cond); font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; cursor: pointer; font-size: .95rem;
+}
+#missio-ok:hover { filter: brightness(1.1); }
+.missio-caixa small { display: block; margin-top: 11px; text-align: center; font-size: .72rem; color: var(--tinta-3); }
+
+@media (prefers-reduced-motion: reduce) { .missio-caixa { animation: none; } }
+
+/* ==========================================================================
+   LA INTRO
+   --------------------------------------------------------------------------
+   Sis pantalles que expliquen DE QUÈ VA el joc abans de deixar-te entrar.
+   Un dibuix, un titular i dues frases: si cal llegir més que això per saber
+   a què jugues, el joc està mal explicat.
+   ========================================================================== */
+#intro {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+  background: radial-gradient(90% 70% at 50% 40%, #0d1518, #05080a 70%);
+  padding: 20px;
+}
+.intro-caixa {
+  width: min(540px, 94vw); text-align: center;
+  animation: entra-intro .4s cubic-bezier(.2, .9, .2, 1) both;
+}
+@keyframes entra-intro { from { opacity: 0; transform: translateY(14px); } }
+.intro-dibuix {
+  background: var(--nit-1); border: 1px solid var(--linia-forta);
+  border-bottom: 3px solid var(--c, #3ddc97); padding: 16px; margin-bottom: 22px;
+}
+.intro-dibuix svg { width: 100%; height: auto; max-height: 220px; display: block; }
+.intro-caixa h2 {
+  font-size: clamp(1.5rem, 4.4vw, 2.3rem); color: var(--c, #3ddc97);
+  letter-spacing: .06em; margin-bottom: 10px;
+}
+.intro-caixa p {
+  font-family: var(--serif); font-size: 1.08rem; line-height: 1.6;
+  color: var(--tinta); margin: 0 auto 22px; max-width: 42ch;
+}
+.intro-punts { display: flex; gap: 7px; justify-content: center; margin-bottom: 20px; }
+.intro-punts i { width: 26px; height: 3px; background: var(--linia-forta); display: block; }
+.intro-punts i.feta { background: var(--tinta-3); }
+.intro-punts i.ara { background: var(--c, #3ddc97); }
+.intro-botons { display: flex; gap: 10px; justify-content: center; }
+.intro-botons button {
+  font-family: var(--cond); font-weight: 700; letter-spacing: .13em;
+  text-transform: uppercase; padding: 12px 30px; cursor: pointer; font-size: .9rem;
+}
+#intro-salta { background: transparent; border: 1px solid var(--linia-forta); color: var(--tinta-3); }
+#intro-salta:hover { color: var(--tinta); border-color: var(--tinta-3); }
+#intro-seguent { background: var(--c, #3ddc97); border: none; color: #04120c; }
+#intro-seguent:hover { filter: brightness(1.12); }
+
+@media (prefers-reduced-motion: reduce) { .intro-caixa { animation: none; } }
+
+/* ==========================================================================
+   OBJECTIU I INDICADORS EN PARAULES
+   --------------------------------------------------------------------------
+   «equip 78» no vol dir res per a ningú. Un indicador ha de dir COM està, no
+   quant val: «cansat», «just», «s'acumulen». El número hi continua sent al
+   darrere (és el que mou el motor), però a la pantalla el que mana és la
+   paraula.
+   ========================================================================== */
+
+#objectiu-barra {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(7, 11, 10, .8); border: 1px solid var(--linia-forta);
+  border-left: 3px solid var(--fosfor); padding: 7px 18px; max-width: 46vw;
+}
+#objectiu-barra b {
+  font-family: var(--cond); font-size: .68rem; letter-spacing: .2em;
+  color: var(--fosfor); text-transform: uppercase;
+}
+#objectiu-barra span { font-size: .84rem; color: var(--tinta); white-space: nowrap; }
+
+#indicadors { display: grid; grid-template-columns: repeat(3, auto); gap: 7px 14px; margin-top: 12px; }
+#indicadors .ind { text-align: right; min-width: 104px; }
+#indicadors .ind .ind-nom {
+  display: block; font-family: var(--cond); font-size: .58rem;
+  letter-spacing: .15em; color: var(--tinta-3); text-transform: uppercase;
+}
+#indicadors .ind .ind-mot {
+  display: block; font-family: var(--cond); font-weight: 700; font-size: .96rem;
+  letter-spacing: .03em; color: var(--tinta); line-height: 1.15;
+  text-shadow: 0 2px 10px #000;
+}
+#indicadors .ind .ind-barra { display: block; height: 3px; background: var(--linia); margin-top: 4px; }
+#indicadors .ind .ind-barra i {
+  display: block; height: 100%; background: var(--fosfor);
+  transition: width .6s cubic-bezier(.2, .8, .2, 1);
+}
+#indicadors .ind.mal .ind-mot { color: var(--vermell); }
+#indicadors .ind.mal .ind-barra i { background: var(--vermell); }
+
+@media (max-width: 1100px) {
+  #objectiu-barra { display: none; }
+  #indicadors { grid-template-columns: repeat(2, auto); }
+}
+
+/* ==========================================================================
+   LA MESCLA DE SO
+   --------------------------------------------------------------------------
+   Va a baix a la dreta perquè és l'únic racó lliure del HUD: a l'esquerra hi
+   ha el minimapa, al centre les tasques i l'ajuda, a dalt el rellotge i els
+   indicadors. Plegat és un botó amb tres barretes i el tant per cent; qui no
+   el toqui no perd ni un píxel de pantalla.
+
+   És l'únic tros del HUD que vol el ratolí (tot `#hud` és
+   `pointer-events:none`), i per això s'ho posa ell mateix.
+   ========================================================================== */
+#so-control {
+  position: absolute; bottom: 20px; right: 20px;
+  display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 6px;
+  pointer-events: auto; font-family: var(--mono);
+}
+#so-boto {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  background: rgba(7, 11, 10, .72); border: 1px solid var(--linia-forta);
+  color: var(--tinta-3); padding: 5px 10px;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em;
+}
+#so-boto:hover, #so-boto:focus-visible { border-color: var(--fosfor); color: var(--fosfor); }
+#so-icona { font-style: normal; letter-spacing: -1px; color: var(--fosfor); }
+/* Silenciat, les barretes s'apaguen: l'estat es veu sense llegir. */
+#so-control.mut #so-icona { color: var(--tinta-3); }
+
+#so-mescla {
+  display: grid; gap: 6px; padding: 11px 13px;
+  background: rgba(7, 11, 10, .9); border: 1px solid var(--linia-forta);
+  border-bottom: 2px solid var(--fosfor);
+}
+#so-control.plegat #so-mescla { display: none; }
+#so-mescla label {
+  display: grid; grid-template-columns: 56px 116px; align-items: center; gap: 9px;
+  font-family: var(--cond); font-size: .66rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--tinta-3);
+}
+#so-mescla input[type="range"] {
+  width: 116px; height: 14px; cursor: pointer;
+  accent-color: var(--fosfor); background: transparent;
+}
+
+/* En pantalla petita el HUD ja va just: el control es fa més estret i s'enfila
+   una mica per no quedar sota els dits que caminen. */
+@media (max-width: 700px) {
+  #so-control { bottom: 14px; right: 12px; }
+  #so-mescla label { grid-template-columns: 46px 88px; }
+  #so-mescla input[type="range"] { width: 88px; }
+}
+
+/* ==========================================================================
+   EL XAT I EL TEU OBJECTIU
+   --------------------------------------------------------------------------
+   El xat no és un afegit: el joc ÉS parlar. Quatre persones amb informació
+   diferent que han de decidir juntes necessiten un lloc on dir-se les coses;
+   sense ell, l'asimetria deixa de ser una tensió i només és un impediment.
+   Per això és sempre a la pantalla, no amagat darrere d'una tecla.
+   ========================================================================== */
+
+#xat {
+  position: absolute; left: 20px; bottom: 228px; width: min(380px, 34vw);
+  pointer-events: none; display: flex; flex-direction: column; gap: 6px;
+}
+#xat-moment {
+  align-self: flex-start; font-family: var(--cond); font-weight: 700;
+  font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+  background: var(--fosfor); color: #04120c; padding: 4px 11px;
+  animation: batec-parlar 1.6s ease-in-out infinite;
+}
+@keyframes batec-parlar { 50% { opacity: .55; } }
+#xat-missatges { display: flex; flex-direction: column; gap: 3px; max-height: 142px; overflow: hidden; }
+.xat-linia {
+  background: rgba(7, 11, 10, .74); border-left: 2px solid var(--tinta-3);
+  padding: 4px 10px; font-size: .82rem; line-height: 1.35;
+  animation: entra-xat .25s ease-out both;
+}
+@keyframes entra-xat { from { opacity: 0; transform: translateX(-10px); } }
+.xat-linia[data-t='vermell'] { border-color: var(--vermell); }
+.xat-linia[data-t='taronja'] { border-color: var(--taronja); }
+.xat-linia[data-t='groc'] { border-color: var(--groc); }
+.xat-linia[data-t='verd'] { border-color: var(--verd); }
+.xat-linia b {
+  font-family: var(--cond); font-weight: 700; letter-spacing: .08em;
+  margin-right: 7px; text-transform: uppercase; font-size: .76rem;
+}
+.xat-linia[data-t='vermell'] b { color: var(--vermell); }
+.xat-linia[data-t='taronja'] b { color: var(--taronja); }
+.xat-linia[data-t='groc'] b { color: var(--groc); }
+.xat-linia[data-t='verd'] b { color: var(--verd); }
+.xat-linia span { color: var(--tinta); }
+
+/* El formulari es plega quan no escrius, però NO amb `opacity:0`: un camp
+   invisible però present confon, i qualsevol cosa que el vulgui tocar
+   (una persona o una prova) es queda esperant un element que no es pot
+   clicar. Es treu i es posa de debò. */
+#xat-form { display: none; pointer-events: auto; }
+#xat.actiu #xat-form { display: block; }
+#xat.actiu #xat-obre { display: none; }
+#xat-obre {
+  align-self: flex-start; pointer-events: auto; cursor: pointer;
+  background: rgba(7, 11, 10, .8); border: 1px solid var(--linia-forta);
+  color: var(--tinta-2); font-family: var(--cond); font-size: .74rem;
+  letter-spacing: .13em; text-transform: uppercase; padding: 6px 13px;
+  display: flex; align-items: center; gap: 8px;
+}
+#xat-obre:hover { border-color: var(--fosfor); color: var(--fosfor); }
+#xat-obre kbd {
+  font-family: var(--cond); background: var(--nit-3);
+  border: 1px solid var(--linia-forta); padding: 0 6px; color: var(--tinta);
+}
+#xat-text {
+  width: 100%; background: rgba(7, 11, 10, .94); border: 1px solid var(--fosfor);
+  color: var(--tinta); font-family: var(--mono); font-size: .9rem; padding: 9px 12px;
+}
+#xat-text:focus { outline: none; }
+#xat.nou #xat-missatges .xat-linia:last-child { animation: crida-xat .5s ease-out 3; }
+@keyframes crida-xat { 50% { background: rgba(61, 220, 151, .22); } }
+
+/* El teu objectiu privat, sempre a la vista ------------------------------- */
+#el-meu-objectiu {
+  position: absolute; right: 20px; bottom: 20px; width: min(290px, 26vw);
+  background: rgba(7, 11, 10, .8); border: 1px solid var(--linia-forta);
+  border-right: 3px solid var(--c, #fff); padding: 11px 14px; pointer-events: none;
+}
+#el-meu-objectiu .etiqueta { display: block; color: var(--c, #fff); margin-bottom: 5px; }
+#el-meu-objectiu p { margin: 0; font-size: .82rem; line-height: 1.4; color: var(--tinta); }
+#el-meu-objectiu small {
+  display: block; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--linia-forta);
+  font-size: .72rem; color: var(--tinta-3); line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #xat-moment, .xat-linia, #xat.nou #xat-missatges .xat-linia:last-child { animation: none !important; }
+}
+
+/* Tria de dificultat ------------------------------------------------------- */
+.tria-dificultat { display: grid; gap: 6px; }
+.tria-dificultat button {
+  display: flex; flex-direction: column; gap: 2px; align-items: flex-start;
+  background: var(--nit-1); border: 1px solid var(--linia); color: inherit;
+  padding: 9px 14px; text-align: left; cursor: pointer; font-family: var(--mono);
+}
+.tria-dificultat button:hover { border-color: var(--linia-forta); background: var(--nit-2); }
+.tria-dificultat button.triada { border-color: var(--fosfor); background: var(--nit-3); }
+.tria-dificultat b {
+  font-family: var(--cond); font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; font-size: .86rem;
+}
+.tria-dificultat button.triada b { color: var(--fosfor); }
+.tria-dificultat span { font-size: .76rem; color: var(--tinta-3); }
+
+/* El preu de callar ------------------------------------------------------- */
+.cost-callar {
+  border-left: 3px solid var(--alarma, #c6453c);
+  padding-left: 12px;
+}
+
+/* Avís curt al mig de la pantalla ----------------------------------------- */
+#flaix {
+  position: absolute; left: 50%; top: 24%; transform: translateX(-50%);
+  max-width: 520px; padding: 11px 18px; z-index: 12; pointer-events: none;
+  background: rgba(8, 14, 12, .93); border: 1px solid var(--fosfor);
+  color: var(--tinta-1); font-family: var(--mono); font-size: .86rem;
+  text-align: center; line-height: 1.45;
+}
+
+/* La teva habilitat ------------------------------------------------------- */
+#la-meva-habilitat {
+  display: inline-flex; align-items: baseline; gap: 8px; margin-bottom: 6px;
+  padding: 4px 11px; background: rgba(8, 14, 12, .82);
+  border-left: 3px solid var(--linia-forta); font-family: var(--mono); font-size: .72rem;
+  opacity: .8;
+}
+#la-meva-habilitat b {
+  font-family: var(--cond); letter-spacing: .12em; font-size: .68rem; color: var(--tinta-3);
+}
+#la-meva-habilitat span { color: var(--tinta-1); }
+#la-meva-habilitat i { color: var(--tinta-3); font-style: normal; font-size: .72rem; }
+#la-meva-habilitat.hab-llesta { border-left-color: var(--fosfor); }
+#la-meva-habilitat.hab-llesta span { color: var(--fosfor); }
+#la-meva-habilitat.hab-feta { opacity: .55; }
+#la-meva-habilitat u {
+  margin-left: auto; text-decoration: none; color: var(--tinta-3);
+  font-size: .7rem; letter-spacing: .04em;
+}
+
+/* ==========================================================================
+   LA CINEMÀTICA D'OBERTURA
+   ==========================================================================
+   Format de cinema: barres negres a dalt i a baix, el títol de l'acte a una
+   banda i el subtítol a sota, centrat. El canvas ocupa tota la finestra i les
+   barres hi van al damunt, perquè el pla es retalla i no s'encongeix. */
+#cine {
+  position: fixed; inset: 0; z-index: 60; background: #04070a;
+  animation: cine-entra .5s ease both;
+}
+#cine.surt { animation: cine-surt .4s ease both; }
+@keyframes cine-entra { from { opacity: 0; } }
+@keyframes cine-surt { to { opacity: 0; } }
+
+#cine-llenc { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.cine-barra {
+  position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 2;
+}
+.cine-barra.dalt { top: 0; }
+.cine-barra.baix { bottom: 0; }
+
+#cine-acte {
+  position: absolute; left: 5vw; top: calc(9vh + 26px); z-index: 3;
+  font-family: var(--cond); font-size: clamp(1.1rem, 2.4vw, 1.9rem);
+  letter-spacing: .26em; text-transform: uppercase; color: var(--fosfor);
+  text-shadow: 0 2px 22px #000, 0 0 36px rgba(61, 220, 151, .35);
+}
+#cine-acte.entra { animation: cine-acte .8s cubic-bezier(.2, .9, .2, 1) both; }
+@keyframes cine-acte { from { opacity: 0; transform: translateX(-18px); letter-spacing: .5em; } }
+
+#cine-diu {
+  position: absolute; left: 50%; bottom: calc(9vh + 30px); transform: translateX(-50%);
+  z-index: 3; width: min(900px, 86vw); text-align: center;
+  font-size: clamp(1rem, 1.7vw, 1.35rem); line-height: 1.5; color: #eaf3ef;
+  text-shadow: 0 2px 16px #000, 0 0 30px #000;
+}
+
+#cine-carrega, #cine-salta {
+  position: absolute; right: 4vw; bottom: calc(9vh + 26px); z-index: 3;
+  font-family: var(--mono); font-size: .76rem; color: var(--tinta-3); opacity: .8;
+}
+#cine-salta {
+  border: 1px solid var(--linia-forta); background: rgba(5, 12, 10, .78); cursor: pointer;
+  padding: 6px 9px; transition: opacity .2s ease, border-color .2s ease;
+}
+#cine-salta:hover { border-color: var(--fosfor); opacity: 1; }
+#cine-salta:disabled { display: none; }
+#cine-salta kbd {
+  font-family: var(--cond); border: 1px solid var(--linia-forta); padding: 1px 6px;
+  margin-right: 4px; color: var(--tinta-2);
+}
+
+#cine-progres {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: rgba(255, 255, 255, .08); z-index: 4;
+}
+#cine-progres i { display: block; height: 100%; width: 0; background: var(--fosfor); }
+
+/* Fosa a negre entre plans: sense això els talls semblen un error. */
+#cine-fosc {
+  position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0;
+  pointer-events: none; transition: opacity .5s ease;
+}
+#cine-fosc.fon { opacity: 1; transition: opacity .08s ease; }
+
+
+/* ==========================================================================
+   LA PANTALLA SIMPLE
+   ==========================================================================
+   Una cosa a fer i un sol número. Tot el que abans competia per l'atenció
+   (sis indicadors, tres caselles de feina, la barra d'habilitat) s'ha tret
+   o s'ha mogut a la pantalla de resolució, que és on un s'atura a llegir. */
+
+/* El que toca fer ARA --------------------------------------------------- */
+.ara {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding: 12px 20px; background: rgba(7, 11, 10, .9);
+  border-left: 4px solid var(--fosfor);
+}
+.ara b {
+  font-family: var(--cond); font-size: 1.5rem; letter-spacing: .04em;
+  color: var(--tinta-1); font-weight: 700;
+}
+.ara i {
+  font-style: normal; font-family: var(--mono); font-size: .9rem;
+  color: var(--fosfor); letter-spacing: .1em;
+  border: 1px solid var(--fosfor-fosc); padding: 2px 9px;
+}
+.ara u {
+  margin-left: auto; text-decoration: none; font-family: var(--mono);
+  font-size: .86rem; color: var(--tinta-3);
+}
+.ara.esperant { border-left-color: var(--linia-forta); }
+.ara.esperant b { color: var(--tinta-3); font-size: 1.15rem; }
+
+/* Com va la nit --------------------------------------------------------- */
+.nit {
+  display: grid; gap: 4px; min-width: 230px;
+  padding: 11px 16px; background: rgba(7, 11, 10, .9); border: 1px solid var(--linia);
+}
+.nit-nom {
+  font-family: var(--cond); font-size: .64rem; letter-spacing: .2em;
+  color: var(--tinta-3); text-transform: uppercase;
+}
+.nit-mot { font-family: var(--cond); font-size: 1.3rem; letter-spacing: .03em; }
+.nit-barra { display: block; height: 5px; background: rgba(255, 255, 255, .1); }
+.nit-barra i { display: block; height: 100%; transition: width .5s ease; }
+
+.nit.be .nit-mot { color: var(--fosfor); }
+.nit.be .nit-barra i { background: var(--fosfor); }
+.nit.regular .nit-mot { color: #ffd23f; }
+.nit.regular .nit-barra i { background: #ffd23f; }
+.nit.mal .nit-mot { color: #ff8a3d; }
+.nit.mal .nit-barra i { background: #ff8a3d; }
+.nit.molt-mal .nit-mot { color: #ff4d5e; }
+.nit.molt-mal .nit-barra i { background: #ff4d5e; }
+/* La fletxa: més discreta ara que la instrucció ja diu on vas. */
+#brúixola b { font-size: .74rem; opacity: .75; }
+#brúixola.a-prop { opacity: .35; }
+
+/* Com ha anat la fase, en una frase ------------------------------------- */
+.com-va {
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 22px; padding: 14px 20px;
+  background: var(--nit-1); border-left: 4px solid var(--linia-forta);
+}
+.com-va b { font-family: var(--cond); font-size: 1.6rem; letter-spacing: .03em; }
+.com-va span { font-family: var(--mono); font-size: .82rem; color: var(--tinta-3); }
+.com-va .boto { margin-left: auto; font-size: .74rem; padding: 5px 12px; }
+.com-va.puja { border-left-color: var(--fosfor); }
+.com-va.puja b { color: var(--fosfor); }
+.com-va.baixa { border-left-color: #ff4d5e; }
+.com-va.baixa b { color: #ff4d5e; }
+.com-va.igual b { color: var(--tinta-2); }
+#detall-xifres.ocult { display: none; }
+
+/* ==========================================================================
+   QUI TÉ EL RATOLÍ
+   --------------------------------------------------------------------------
+   Amb el punter capturat el navegador amaga el cursor i congela `clientX` i
+   `clientY` a zero: no es veu on apuntes i cap clic arriba a cap botó del
+   HUD. El jugador prova de clicar el xat, no passa res, i no té manera de
+   saber que el problema és que el joc té el ratolí. Això ho diu sempre, en
+   una línia, amb la tecla que ho canvia.
+
+   Va sota el rellotge perquè és l'únic racó del HUD que queda buit i és on la
+   vista ja hi passa en llegir la fase.
+   ========================================================================== */
+#estat-punter {
+  position: absolute; top: 152px; left: 20px;
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(7, 11, 10, .78); border: 1px solid var(--linia);
+  border-left: 3px solid var(--linia-forta); padding: 5px 12px;
+  font-family: var(--cond); font-size: .72rem; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--tinta-3); pointer-events: none;
+}
+#estat-punter i { font-style: normal; color: var(--tinta-3); font-size: .7rem; }
+#estat-punter b { font-weight: 600; color: var(--tinta-2); letter-spacing: .1em; }
+#estat-punter kbd {
+  font-family: var(--cond); background: var(--nit-3); border: 1px solid var(--linia-forta);
+  padding: 0 6px; color: var(--tinta-2);
+}
+/* Lliure és l'estat que demana una acció del jugador: s'encén. */
+#estat-punter.lliure {
+  border-left-color: var(--fosfor); color: var(--tinta-2);
+}
+#estat-punter.lliure i { color: var(--fosfor); }
+#estat-punter.lliure b { color: var(--fosfor); }

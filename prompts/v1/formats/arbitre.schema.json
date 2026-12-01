@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sortida de l'agent Àrbitre / Resolutor",
+  "type": "object",
+  "required": ["titular", "consequencia", "modificador", "justificacio"],
+  "additionalProperties": false,
+  "properties": {
+    "titular": { "type": "string", "minLength": 6, "maxLength": 70 },
+    "consequencia": { "type": "string", "minLength": 200, "maxLength": 800 },
+    "modificador": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "equip": { "type": "number", "minimum": -8, "maximum": 8 },
+        "estoc": { "type": "number", "minimum": -8, "maximum": 8 },
+        "reputacio": { "type": "number", "minimum": -8, "maximum": 8 },
+        "confianca": { "type": "number", "minimum": -8, "maximum": 8 },
+        "critics": { "type": "number", "minimum": -8, "maximum": 8 }
+      }
+    },
+    "justificacio": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["indicador", "motiu"],
+        "additionalProperties": false,
+        "properties": {
+          "indicador": { "type": "string" },
+          "motiu": { "type": "string", "minLength": 5, "maxLength": 200 }
+        }
+      }
+    }
+  }
+}

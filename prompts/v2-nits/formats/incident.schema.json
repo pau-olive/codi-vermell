@@ -1,0 +1,10 @@
+{
+  "$id": "incident-nits-v2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["titol", "text"],
+  "properties": {
+    "titol": { "type": "string", "minLength": 3, "maxLength": 60 },
+    "text": { "type": "string", "minLength": 120, "maxLength": 520 }
+  }
+}

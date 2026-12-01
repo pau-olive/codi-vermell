@@ -1,0 +1,151 @@
+{
+ "hitman": {
+  "dir": "8293bad9869e4a4d8a5f864c58b25a40",
+  "flavor": "cc",
+  "src": "zombi",
+  "drop": [
+   "lambert4sg_transparency"
+  ],
+  "hignore": [
+   "hair",
+   "hawk",
+   "transparen",
+   "lash"
+  ],
+  "tint": [
+   {
+    "m": "shirt",
+    "flat": [
+     0.4,
+     0.36,
+     0.31
+    ]
+   },
+   {
+    "m": "pants",
+    "flat": [
+     0.3,
+     0.28,
+     0.25
+    ]
+   },
+   {
+    "m": "gloves",
+    "flat": [
+     0.33,
+     0.28,
+     0.24
+    ]
+   }
+  ]
+ },
+ "fuse": {
+  "dir": "98415df5d3124381a46ccef5c2e02b71",
+  "flavor": "mixamo",
+  "src": "zombi",
+  "hignore": [
+   "hair",
+   "lash"
+  ]
+ },
+ "oscar": {
+  "dir": "91acad22f1454b108d585782242f0314",
+  "flavor": "cc",
+  "src": "zombi",
+  "hignore": [
+   "hair",
+   "lash"
+  ],
+  "drop": [
+   "lash"
+  ]
+ },
+ "boss": {
+  "dir": "5255e8c1c264450c94ff28676200bcbb",
+  "flavor": "mixamo",
+  "src": "zombi",
+  "height": 2.12
+ },
+ "nurse": {
+  "dir": "0abc982946cf445fa6c0b68a20e1514f",
+  "flavor": "mixamo_biped",
+  "src": "metge",
+  "height": 1.68,
+  "hignore": [
+   "hair"
+  ]
+ },
+ "guard": {
+  "dir": "1e3307732bbf4453b30f021bfec5bcaf",
+  "flavor": "mixamo",
+  "src": "metge",
+  "height": 1.82,
+  "hignore": [
+   "hair"
+  ]
+ },
+ "doctor": {
+  "dir": "9c89a438a5e940e59a0f9a07c22d6ade",
+  "flavor": "biped3ds",
+  "src": "metge",
+  "height": 1.8,
+  "hignore": [],
+  "drop": [
+   "pad_non",
+   "pen_non"
+  ]
+ },
+ "patient": {
+  "dir": "600d4d4aa71c4181b2567a3605ce8c57",
+  "flavor": "cc",
+  "src": "metge",
+  "height": 1.66,
+  "drop": [
+   "skullcap"
+  ],
+  "hignore": [
+   "hair",
+   "lash",
+   "transparen"
+  ],
+  "tint": [
+   {
+    "m": "camisole",
+    "flat": [
+     0.55,
+     0.68,
+     0.8
+    ],
+    "rough": 0.9
+   },
+   {
+    "m": "denim",
+    "flat": [
+     0.5,
+     0.63,
+     0.76
+    ],
+    "rough": 0.9
+   },
+   {
+    "m": "canvas",
+    "flat": [
+     0.18,
+     0.18,
+     0.2
+    ]
+   }
+  ]
+ },
+ "boss2": {
+  "dir": "795f6432ebcb4c39a2aa5039752be92a",
+  "flavor": "cc",
+  "src": "zombi",
+  "rig": "auto",
+  "height": 2.12,
+  "hignore": [
+   "hair",
+   "lash"
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+Addons de Three.js r160 (examples/jsm), copia literal de la distribucio oficial (npm three@0.160.0, MIT),
+amb UN sol canvi: "from \x27three\x27" apunta a ../../three.module.min.js (no hi ha mapa d imports ni CDN).
+Per pujar de versio: tornar a copiar els fitxers i repetir el sed.

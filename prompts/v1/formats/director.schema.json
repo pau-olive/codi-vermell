@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sortida de l'agent Director de Partida",
+  "type": "object",
+  "required": ["titular", "briefing_public", "indicador_destacat", "dossiers"],
+  "additionalProperties": false,
+  "properties": {
+    "titular": { "type": "string", "minLength": 6, "maxLength": 60 },
+    "briefing_public": { "type": "string", "minLength": 200, "maxLength": 900 },
+    "indicador_destacat": {
+      "type": "string",
+      "enum": ["equip", "estoc", "reputacio", "confianca", "critics", "morts"]
+    },
+    "dossiers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["text", "pressio"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string", "minLength": 150, "maxLength": 700 },
+          "pressio": { "type": "string", "minLength": 10, "maxLength": 200 }
+        }
+      }
+    }
+  }
+}

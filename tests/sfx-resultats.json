@@ -1,0 +1,1965 @@
+{
+  "data": "2026-10-21T16:43:14.482Z",
+  "nota": "Mesures amb AnalyserNode en Chromium headless; ningú no ho ha escoltat amb orelles.",
+  "esdeveniments": [
+    {
+      "id": "pas.vinil.camina",
+      "espacial": true,
+      "durMs": 160,
+      "picDb": -17.2,
+      "rmsMaxDb": -33.9,
+      "centroideHz": 3230,
+      "hfRatio": 0.053,
+      "nan": 0,
+      "salt": 0.032
+    },
+    {
+      "id": "pas.vinil.corre",
+      "espacial": true,
+      "durMs": 135,
+      "picDb": -9.2,
+      "rmsMaxDb": -28.7,
+      "centroideHz": 2612,
+      "hfRatio": 0.021,
+      "nan": 0,
+      "salt": 0.018
+    },
+    {
+      "id": "pas.vinil.agaxat",
+      "espacial": true,
+      "durMs": 200,
+      "picDb": -22.8,
+      "rmsMaxDb": -38.3,
+      "centroideHz": 1760,
+      "hfRatio": 0.004,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "pas.baldosa.camina",
+      "espacial": true,
+      "durMs": 180,
+      "picDb": -14.7,
+      "rmsMaxDb": -32.3,
+      "centroideHz": 2846,
+      "hfRatio": 0.031,
+      "nan": 0,
+      "salt": 0.012
+    },
+    {
+      "id": "pas.baldosa.corre",
+      "espacial": true,
+      "durMs": 150,
+      "picDb": -11.7,
+      "rmsMaxDb": -29.9,
+      "centroideHz": 3264,
+      "hfRatio": 0.045,
+      "nan": 0,
+      "salt": 0.014
+    },
+    {
+      "id": "pas.baldosa.agaxat",
+      "espacial": true,
+      "durMs": 228,
+      "picDb": -23.6,
+      "rmsMaxDb": -39.8,
+      "centroideHz": 2497,
+      "hfRatio": 0.016,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "pas.metall.camina",
+      "espacial": true,
+      "durMs": 280,
+      "picDb": -18,
+      "rmsMaxDb": -31.9,
+      "centroideHz": 1100,
+      "hfRatio": 0.001,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "pas.metall.corre",
+      "espacial": true,
+      "durMs": 280,
+      "picDb": -12.6,
+      "rmsMaxDb": -28.3,
+      "centroideHz": 1380,
+      "hfRatio": 0.003,
+      "nan": 0,
+      "salt": 0.015
+    },
+    {
+      "id": "pas.metall.agaxat",
+      "espacial": true,
+      "durMs": 280,
+      "picDb": -26.6,
+      "rmsMaxDb": -40.2,
+      "centroideHz": 917,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "pas.zombi",
+      "espacial": true,
+      "durMs": 220,
+      "picDb": -15.4,
+      "rmsMaxDb": -27,
+      "centroideHz": 1538,
+      "hfRatio": 0.003,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "cos.respira",
+      "espacial": false,
+      "durMs": 780,
+      "picDb": -23.8,
+      "rmsMaxDb": -35.3,
+      "centroideHz": 3662,
+      "hfRatio": 0.122,
+      "nan": 0,
+      "salt": 0.022
+    },
+    {
+      "id": "cos.batec",
+      "espacial": false,
+      "durMs": 340,
+      "picDb": -8,
+      "rmsMaxDb": -19.2,
+      "centroideHz": 128,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "jugador.ferit",
+      "espacial": false,
+      "durMs": 360,
+      "picDb": -6.9,
+      "rmsMaxDb": -19.3,
+      "centroideHz": 655,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.017
+    },
+    {
+      "id": "jugador.mor",
+      "espacial": false,
+      "durMs": 2510,
+      "picDb": -6.6,
+      "rmsMaxDb": -12.6,
+      "centroideHz": 1308,
+      "hfRatio": 0.001,
+      "nan": 0,
+      "salt": 0.023
+    },
+    {
+      "id": "jugador.reneix",
+      "espacial": false,
+      "durMs": 1860,
+      "picDb": -6.6,
+      "rmsMaxDb": -15.1,
+      "centroideHz": 2239,
+      "hfRatio": 0.007,
+      "nan": 0,
+      "salt": 0.076
+    },
+    {
+      "id": "porta.obre",
+      "espacial": true,
+      "durMs": 690,
+      "picDb": -24.9,
+      "rmsMaxDb": -34.8,
+      "centroideHz": 1000,
+      "hfRatio": 0.001,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "porta.tanca",
+      "espacial": true,
+      "durMs": 680,
+      "picDb": -7,
+      "rmsMaxDb": -16.8,
+      "centroideHz": 471,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "porta.cop",
+      "espacial": true,
+      "durMs": 460,
+      "picDb": -7.4,
+      "rmsMaxDb": -16.5,
+      "centroideHz": 382,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "porta.bloqueja",
+      "espacial": true,
+      "durMs": 420,
+      "picDb": -8.4,
+      "rmsMaxDb": -18.3,
+      "centroideHz": 422,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "cortina.mou",
+      "espacial": true,
+      "durMs": 610,
+      "picDb": -22.1,
+      "rmsMaxDb": -37.2,
+      "centroideHz": 5203,
+      "hfRatio": 0.645,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "llit.rodes",
+      "espacial": true,
+      "durMs": 1460,
+      "picDb": -16.3,
+      "rmsMaxDb": -30,
+      "centroideHz": 477,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "llit.fre",
+      "espacial": true,
+      "durMs": 360,
+      "picDb": -15.1,
+      "rmsMaxDb": -28.1,
+      "centroideHz": 406,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "monitor.pip",
+      "espacial": true,
+      "durMs": 160,
+      "picDb": -17.5,
+      "rmsMaxDb": -25.3,
+      "centroideHz": 1008,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.009
+    },
+    {
+      "id": "monitor.alarma",
+      "espacial": true,
+      "durMs": 490,
+      "picDb": -25.2,
+      "rmsMaxDb": -31.5,
+      "centroideHz": 2202,
+      "hfRatio": 0.034,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "monitor.plana",
+      "espacial": true,
+      "durMs": 3260,
+      "picDb": -18.9,
+      "rmsMaxDb": -24.3,
+      "centroideHz": 977,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "monitor.apaga",
+      "espacial": true,
+      "durMs": 290,
+      "picDb": -15.6,
+      "rmsMaxDb": -24.1,
+      "centroideHz": 1084,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.009
+    },
+    {
+      "id": "llum.brunzit",
+      "espacial": true,
+      "durMs": 50,
+      "picDb": -18,
+      "rmsMaxDb": -24.5,
+      "centroideHz": 2710,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "llum.parpelleig",
+      "espacial": true,
+      "durMs": 388,
+      "picDb": -18.7,
+      "rmsMaxDb": -37.4,
+      "centroideHz": 1694,
+      "hfRatio": 0.005,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "llum.apagon",
+      "espacial": false,
+      "durMs": 1600,
+      "picDb": -6.5,
+      "rmsMaxDb": -13.1,
+      "centroideHz": 1269,
+      "hfRatio": 0.002,
+      "nan": 0,
+      "salt": 0.104
+    },
+    {
+      "id": "llum.torna",
+      "espacial": false,
+      "durMs": 900,
+      "picDb": -16.2,
+      "rmsMaxDb": -24.9,
+      "centroideHz": 1661,
+      "hfRatio": 0.003,
+      "nan": 0,
+      "salt": 0.059
+    },
+    {
+      "id": "goteig",
+      "espacial": true,
+      "durMs": 200,
+      "picDb": -22,
+      "rmsMaxDb": -40.4,
+      "centroideHz": 2342,
+      "hfRatio": 0.009,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "generador",
+      "espacial": true,
+      "durMs": 50,
+      "picDb": -14.2,
+      "rmsMaxDb": -25.6,
+      "centroideHz": 211,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "generador.arrenca",
+      "espacial": true,
+      "durMs": 3410,
+      "picDb": -8.2,
+      "rmsMaxDb": -22.7,
+      "centroideHz": 225,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "alarma.puls",
+      "espacial": true,
+      "durMs": 980,
+      "picDb": -18.6,
+      "rmsMaxDb": -25.6,
+      "centroideHz": 1412,
+      "hfRatio": 0.008,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "radio.estatica",
+      "espacial": true,
+      "durMs": 50,
+      "picDb": -19.7,
+      "rmsMaxDb": -47.4,
+      "centroideHz": 5670,
+      "hfRatio": 0.502,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "radio.crida",
+      "espacial": true,
+      "durMs": 460,
+      "picDb": -22.1,
+      "rmsMaxDb": -39.3,
+      "centroideHz": 4921,
+      "hfRatio": 0.514,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "arma.dispar",
+      "espacial": true,
+      "durMs": 870,
+      "picDb": -6.8,
+      "rmsMaxDb": -18.1,
+      "centroideHz": 3499,
+      "hfRatio": 0.013,
+      "nan": 0,
+      "salt": 0.02
+    },
+    {
+      "id": "arma.buit",
+      "espacial": true,
+      "durMs": 110,
+      "picDb": -21.9,
+      "rmsMaxDb": -41.6,
+      "centroideHz": 2746,
+      "hfRatio": 0.094,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "arma.cerrojo",
+      "espacial": true,
+      "durMs": 270,
+      "picDb": -19.5,
+      "rmsMaxDb": -39.9,
+      "centroideHz": 3087,
+      "hfRatio": 0.139,
+      "nan": 0,
+      "salt": 0.011
+    },
+    {
+      "id": "arma.recarrega",
+      "espacial": true,
+      "durMs": 1035,
+      "picDb": -8.8,
+      "rmsMaxDb": -23.4,
+      "centroideHz": 1845,
+      "hfRatio": 0.002,
+      "nan": 0,
+      "salt": 0.011
+    },
+    {
+      "id": "arma.casquet",
+      "espacial": true,
+      "durMs": 390,
+      "picDb": -24.8,
+      "rmsMaxDb": -41.8,
+      "centroideHz": 3709,
+      "hfRatio": 0.992,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "arma.agafa",
+      "espacial": true,
+      "durMs": 185,
+      "picDb": -10.5,
+      "rmsMaxDb": -24.2,
+      "centroideHz": 1131,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "impacte.paret",
+      "espacial": true,
+      "durMs": 350,
+      "picDb": -9,
+      "rmsMaxDb": -23.7,
+      "centroideHz": 3614,
+      "hfRatio": 0.012,
+      "nan": 0,
+      "salt": 0.011
+    },
+    {
+      "id": "impacte.carn",
+      "espacial": true,
+      "durMs": 310,
+      "picDb": -7.4,
+      "rmsMaxDb": -19.1,
+      "centroideHz": 566,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.009
+    },
+    {
+      "id": "zombi.grunyit",
+      "espacial": true,
+      "durMs": 960,
+      "picDb": -12.4,
+      "rmsMaxDb": -23.8,
+      "centroideHz": 752,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "zombi.rugit",
+      "espacial": true,
+      "durMs": 1360,
+      "picDb": -7.8,
+      "rmsMaxDb": -17.6,
+      "centroideHz": 1477,
+      "hfRatio": 0.002,
+      "nan": 0,
+      "salt": 0.016
+    },
+    {
+      "id": "zombi.arrossega",
+      "espacial": true,
+      "durMs": 860,
+      "picDb": -18.9,
+      "rmsMaxDb": -33,
+      "centroideHz": 2484,
+      "hfRatio": 0.025,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "zombi.mossegada",
+      "espacial": true,
+      "durMs": 460,
+      "picDb": -7,
+      "rmsMaxDb": -19.2,
+      "centroideHz": 1613,
+      "hfRatio": 0.002,
+      "nan": 0,
+      "salt": 0.009
+    },
+    {
+      "id": "zombi.mor",
+      "espacial": true,
+      "durMs": 1210,
+      "picDb": -8.4,
+      "rmsMaxDb": -18.5,
+      "centroideHz": 306,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "vidre.trenca",
+      "espacial": true,
+      "durMs": 941,
+      "picDb": -6.9,
+      "rmsMaxDb": -22.1,
+      "centroideHz": 5442,
+      "hfRatio": 0.083,
+      "nan": 0,
+      "salt": 0.024
+    },
+    {
+      "id": "obj.agafa.farmaciola",
+      "espacial": true,
+      "durMs": 280,
+      "picDb": -10.5,
+      "rmsMaxDb": -23.2,
+      "centroideHz": 1533,
+      "hfRatio": 0.001,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "obj.usa.farmaciola",
+      "espacial": true,
+      "durMs": 1060,
+      "picDb": -21.4,
+      "rmsMaxDb": -32,
+      "centroideHz": 3945,
+      "hfRatio": 0.095,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "obj.agafa.adrenalina",
+      "espacial": true,
+      "durMs": 180,
+      "picDb": -15.3,
+      "rmsMaxDb": -32.6,
+      "centroideHz": 1929,
+      "hfRatio": 0.148,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "obj.usa.adrenalina",
+      "espacial": true,
+      "durMs": 1060,
+      "picDb": -10.6,
+      "rmsMaxDb": -24.2,
+      "centroideHz": 2398,
+      "hfRatio": 0.007,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "obj.agafa.sedant",
+      "espacial": true,
+      "durMs": 200,
+      "picDb": -14.9,
+      "rmsMaxDb": -32,
+      "centroideHz": 1405,
+      "hfRatio": 0.089,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "obj.usa.sedant",
+      "espacial": true,
+      "durMs": 1260,
+      "picDb": -13.7,
+      "rmsMaxDb": -25.9,
+      "centroideHz": 6811,
+      "hfRatio": 0.124,
+      "nan": 0,
+      "salt": 0.012
+    },
+    {
+      "id": "obj.agafa.llanterna",
+      "espacial": true,
+      "durMs": 240,
+      "picDb": -8.9,
+      "rmsMaxDb": -21.9,
+      "centroideHz": 559,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "obj.usa.llanterna",
+      "espacial": true,
+      "durMs": 320,
+      "picDb": -12.8,
+      "rmsMaxDb": -27.7,
+      "centroideHz": 576,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "obj.agafa.clau",
+      "espacial": true,
+      "durMs": 390,
+      "picDb": -19.8,
+      "rmsMaxDb": -33.8,
+      "centroideHz": 5010,
+      "hfRatio": 0.999,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "obj.usa.clau",
+      "espacial": true,
+      "durMs": 580,
+      "picDb": -7.4,
+      "rmsMaxDb": -19.4,
+      "centroideHz": 1413,
+      "hfRatio": 0.017,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "obj.agafa.municio",
+      "espacial": true,
+      "durMs": 358,
+      "picDb": -23.6,
+      "rmsMaxDb": -39.8,
+      "centroideHz": 2888,
+      "hfRatio": 0.681,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "obj.usa.municio",
+      "espacial": true,
+      "durMs": 700,
+      "picDb": -22.3,
+      "rmsMaxDb": -36.4,
+      "centroideHz": 3471,
+      "hfRatio": 0.842,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "obj.agafa.armilla",
+      "espacial": true,
+      "durMs": 240,
+      "picDb": -11.4,
+      "rmsMaxDb": -22.6,
+      "centroideHz": 2227,
+      "hfRatio": 0.003,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "obj.usa.armilla",
+      "espacial": true,
+      "durMs": 760,
+      "picDb": -10.6,
+      "rmsMaxDb": -21.2,
+      "centroideHz": 3188,
+      "hfRatio": 0.01,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "obj.agafa.radio",
+      "espacial": true,
+      "durMs": 190,
+      "picDb": -10.9,
+      "rmsMaxDb": -25,
+      "centroideHz": 661,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "obj.usa.radio",
+      "espacial": true,
+      "durMs": 850,
+      "picDb": -19.8,
+      "rmsMaxDb": -36,
+      "centroideHz": 4145,
+      "hfRatio": 0.139,
+      "nan": 0,
+      "salt": 0.011
+    },
+    {
+      "id": "obj.agafa.desfibril·lador",
+      "espacial": true,
+      "durMs": 310,
+      "picDb": -8.8,
+      "rmsMaxDb": -18.8,
+      "centroideHz": 438,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "obj.usa.desfibril·lador",
+      "espacial": true,
+      "durMs": 1960,
+      "picDb": -7.1,
+      "rmsMaxDb": -17.9,
+      "centroideHz": 3492,
+      "hfRatio": 0.014,
+      "nan": 0,
+      "salt": 0.018
+    },
+    {
+      "id": "obj.agafa.antidot",
+      "espacial": true,
+      "durMs": 230,
+      "picDb": -14.4,
+      "rmsMaxDb": -31.9,
+      "centroideHz": 1686,
+      "hfRatio": 0.182,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "obj.usa.antidot",
+      "espacial": true,
+      "durMs": 1590,
+      "picDb": -15.9,
+      "rmsMaxDb": -29.6,
+      "centroideHz": 3156,
+      "hfRatio": 0.012,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "cura.fi",
+      "espacial": true,
+      "durMs": 990,
+      "picDb": -20.1,
+      "rmsMaxDb": -30.2,
+      "centroideHz": 589,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "cura.inici",
+      "espacial": true,
+      "durMs": 360,
+      "picDb": -29,
+      "rmsMaxDb": -46.2,
+      "centroideHz": 4557,
+      "hfRatio": 0.3,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "reanima",
+      "espacial": true,
+      "durMs": 1460,
+      "picDb": -5.9,
+      "rmsMaxDb": -18.9,
+      "centroideHz": 2531,
+      "hfRatio": 0.007,
+      "nan": 0,
+      "salt": 0.013
+    },
+    {
+      "id": "minijoc.encert",
+      "espacial": false,
+      "durMs": 440,
+      "picDb": -17,
+      "rmsMaxDb": -27.2,
+      "centroideHz": 990,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.021
+    },
+    {
+      "id": "minijoc.fallo",
+      "espacial": false,
+      "durMs": 340,
+      "picDb": -15.3,
+      "rmsMaxDb": -26.4,
+      "centroideHz": 438,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.01
+    },
+    {
+      "id": "minijoc.clic",
+      "espacial": false,
+      "durMs": 90,
+      "picDb": -23.8,
+      "rmsMaxDb": -39.9,
+      "centroideHz": 3014,
+      "hfRatio": 0.07,
+      "nan": 0,
+      "salt": 0.025
+    },
+    {
+      "id": "minijoc.complet",
+      "espacial": false,
+      "durMs": 700,
+      "picDb": -19.4,
+      "rmsMaxDb": -28.2,
+      "centroideHz": 768,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.013
+    },
+    {
+      "id": "ui.confirma",
+      "espacial": false,
+      "durMs": 250,
+      "picDb": -22.6,
+      "rmsMaxDb": -33.8,
+      "centroideHz": 915,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "ui.cancela",
+      "espacial": false,
+      "durMs": 250,
+      "picDb": -24,
+      "rmsMaxDb": -35.3,
+      "centroideHz": 481,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "ui.tria",
+      "espacial": false,
+      "durMs": 100,
+      "picDb": -26.8,
+      "rmsMaxDb": -47.7,
+      "centroideHz": 3855,
+      "hfRatio": 0.203,
+      "nan": 0,
+      "salt": 0.018
+    },
+    {
+      "id": "ui.avis",
+      "espacial": false,
+      "durMs": 420,
+      "picDb": -23.4,
+      "rmsMaxDb": -33.7,
+      "centroideHz": 928,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "zombi.jadeig",
+      "espacial": true,
+      "durMs": 740,
+      "picDb": -32.2,
+      "rmsMaxDb": -45.1,
+      "centroideHz": 2994,
+      "hfRatio": 0.064,
+      "nan": 0,
+      "salt": 0.001
+    },
+    {
+      "id": "pas.zombi.corre",
+      "espacial": true,
+      "durMs": 180,
+      "picDb": -8.7,
+      "rmsMaxDb": -23.4,
+      "centroideHz": 1059,
+      "hfRatio": 0.001,
+      "nan": 0,
+      "salt": 0.011
+    },
+    {
+      "id": "zombi.ataca.1",
+      "espacial": true,
+      "durMs": 460,
+      "picDb": -13.2,
+      "rmsMaxDb": -27.4,
+      "centroideHz": 2808,
+      "hfRatio": 0.034,
+      "nan": 0,
+      "salt": 0.01
+    },
+    {
+      "id": "zombi.ataca.2",
+      "espacial": true,
+      "durMs": 610,
+      "picDb": -9,
+      "rmsMaxDb": -20.4,
+      "centroideHz": 588,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "zombi.ataca.3",
+      "espacial": true,
+      "durMs": 460,
+      "picDb": -8.6,
+      "rmsMaxDb": -22.8,
+      "centroideHz": 2115,
+      "hfRatio": 0.007,
+      "nan": 0,
+      "salt": 0.011
+    },
+    {
+      "id": "zombi.porta",
+      "espacial": true,
+      "durMs": 710,
+      "picDb": -7.6,
+      "rmsMaxDb": -16.7,
+      "centroideHz": 385,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "zombi.aturdit",
+      "espacial": true,
+      "durMs": 1160,
+      "picDb": -15.6,
+      "rmsMaxDb": -26.3,
+      "centroideHz": 766,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "zombi.aixeca",
+      "espacial": true,
+      "durMs": 1560,
+      "picDb": -10.4,
+      "rmsMaxDb": -21.5,
+      "centroideHz": 1268,
+      "hfRatio": 0.002,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "zombi.alerta",
+      "espacial": true,
+      "durMs": 610,
+      "picDb": -11.6,
+      "rmsMaxDb": -27.5,
+      "centroideHz": 5675,
+      "hfRatio": 0.38,
+      "nan": 0,
+      "salt": 0.015
+    },
+    {
+      "id": "zombi.boss.rugit",
+      "espacial": true,
+      "durMs": 3180,
+      "picDb": -6.7,
+      "rmsMaxDb": -14.8,
+      "centroideHz": 1232,
+      "hfRatio": 0.002,
+      "nan": 0,
+      "salt": 0.013
+    },
+    {
+      "id": "inf.ambient.1",
+      "espacial": false,
+      "durMs": 50,
+      "picDb": -26.6,
+      "rmsMaxDb": -30.2,
+      "centroideHz": 187,
+      "hfRatio": 0.002,
+      "nan": 0,
+      "salt": 0.001
+    },
+    {
+      "id": "inf.ambient.2",
+      "espacial": false,
+      "durMs": 50,
+      "picDb": -24.6,
+      "rmsMaxDb": -31.8,
+      "centroideHz": 817,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.001
+    },
+    {
+      "id": "inf.ambient.3",
+      "espacial": false,
+      "durMs": 50,
+      "picDb": -22.5,
+      "rmsMaxDb": -26.4,
+      "centroideHz": 186,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.001
+    },
+    {
+      "id": "inf.respira",
+      "espacial": true,
+      "durMs": 2010,
+      "picDb": -29.2,
+      "rmsMaxDb": -42.1,
+      "centroideHz": 2630,
+      "hfRatio": 0.039,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "inf.goteig",
+      "espacial": true,
+      "durMs": 380,
+      "picDb": -17.4,
+      "rmsMaxDb": -30.7,
+      "centroideHz": 879,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "inf.clic",
+      "espacial": true,
+      "durMs": 400,
+      "picDb": -25.9,
+      "rmsMaxDb": -40,
+      "centroideHz": 2942,
+      "hfRatio": 0.024,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "inf.xiuxiueig",
+      "espacial": true,
+      "durMs": 2260,
+      "picDb": -35.6,
+      "rmsMaxDb": -49.1,
+      "centroideHz": 1822,
+      "hfRatio": 0.005,
+      "nan": 0,
+      "salt": 0.001
+    },
+    {
+      "id": "inf.batec",
+      "espacial": false,
+      "durMs": 660,
+      "picDb": -7.2,
+      "rmsMaxDb": -13.5,
+      "centroideHz": 147,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "inf.entra",
+      "espacial": false,
+      "durMs": 1660,
+      "picDb": -14.9,
+      "rmsMaxDb": -19.8,
+      "centroideHz": 207,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "inf.surt",
+      "espacial": false,
+      "durMs": 960,
+      "picDb": -28.5,
+      "rmsMaxDb": -39.7,
+      "centroideHz": 3778,
+      "hfRatio": 0.136,
+      "nan": 0,
+      "salt": 0.012
+    },
+    {
+      "id": "inf.puja",
+      "espacial": false,
+      "durMs": 2060,
+      "picDb": -6.9,
+      "rmsMaxDb": -10.4,
+      "centroideHz": 1400,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.019
+    },
+    {
+      "id": "inf.baixa",
+      "espacial": false,
+      "durMs": 1260,
+      "picDb": -18.4,
+      "rmsMaxDb": -26.1,
+      "centroideHz": 3132,
+      "hfRatio": 0.016,
+      "nan": 0,
+      "salt": 0.02
+    },
+    {
+      "id": "inf.nido",
+      "espacial": true,
+      "durMs": 2460,
+      "picDb": -9.3,
+      "rmsMaxDb": -15.3,
+      "centroideHz": 238,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "inf.nido.mort",
+      "espacial": true,
+      "durMs": 2060,
+      "picDb": -12.1,
+      "rmsMaxDb": -18.1,
+      "centroideHz": 810,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "inf.ferit",
+      "espacial": true,
+      "durMs": 660,
+      "picDb": -13.6,
+      "rmsMaxDb": -24.5,
+      "centroideHz": 532,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "inf.brot",
+      "espacial": true,
+      "durMs": 1060,
+      "picDb": -6.8,
+      "rmsMaxDb": -15.7,
+      "centroideHz": 485,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.009
+    },
+    {
+      "id": "inf.sella",
+      "espacial": true,
+      "durMs": 1010,
+      "picDb": -7.8,
+      "rmsMaxDb": -17,
+      "centroideHz": 5290,
+      "hfRatio": 0.024,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "inf.neteja",
+      "espacial": true,
+      "durMs": 1960,
+      "picDb": -18.1,
+      "rmsMaxDb": -33.4,
+      "centroideHz": 6917,
+      "hfRatio": 0.622,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "accio.mira",
+      "espacial": true,
+      "durMs": 310,
+      "picDb": -29.9,
+      "rmsMaxDb": -45.9,
+      "centroideHz": 4896,
+      "hfRatio": 0.041,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "hab.crit",
+      "espacial": true,
+      "durMs": 760,
+      "picDb": -13.2,
+      "rmsMaxDb": -29.1,
+      "centroideHz": 5887,
+      "hfRatio": 0.435,
+      "nan": 0,
+      "salt": 0.013
+    },
+    {
+      "id": "hab.llesta",
+      "espacial": false,
+      "durMs": 540,
+      "picDb": -26.9,
+      "rmsMaxDb": -35.7,
+      "centroideHz": 1804,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.01
+    },
+    {
+      "id": "minijoc.obre",
+      "espacial": false,
+      "durMs": 210,
+      "picDb": -27.1,
+      "rmsMaxDb": -37.6,
+      "centroideHz": 2124,
+      "hfRatio": 0.006,
+      "nan": 0,
+      "salt": 0.02
+    },
+    {
+      "id": "minijoc.msg",
+      "espacial": false,
+      "durMs": 160,
+      "picDb": -29.3,
+      "rmsMaxDb": -42.3,
+      "centroideHz": 1348,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "minijoc.convit",
+      "espacial": false,
+      "durMs": 500,
+      "picDb": -21,
+      "rmsMaxDb": -31.5,
+      "centroideHz": 891,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.011
+    },
+    {
+      "id": "obj.deixa",
+      "espacial": true,
+      "durMs": 180,
+      "picDb": -10.6,
+      "rmsMaxDb": -24,
+      "centroideHz": 329,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "armilla.impacte",
+      "espacial": false,
+      "durMs": 180,
+      "picDb": -7.6,
+      "rmsMaxDb": -20.7,
+      "centroideHz": 1367,
+      "hfRatio": 0.001,
+      "nan": 0,
+      "salt": 0.025
+    },
+    {
+      "id": "arma.cau",
+      "espacial": true,
+      "durMs": 260,
+      "picDb": -9.6,
+      "rmsMaxDb": -21.4,
+      "centroideHz": 797,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "xat.envia",
+      "espacial": false,
+      "durMs": 130,
+      "picDb": -28,
+      "rmsMaxDb": -42.2,
+      "centroideHz": 817,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "xat.rep",
+      "espacial": false,
+      "durMs": 250,
+      "picDb": -25.1,
+      "rmsMaxDb": -38.1,
+      "centroideHz": 935,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.008
+    },
+    {
+      "id": "nit.avis",
+      "espacial": false,
+      "durMs": 240,
+      "picDb": -13.8,
+      "rmsMaxDb": -27,
+      "centroideHz": 530,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.007
+    },
+    {
+      "id": "company.mor",
+      "espacial": true,
+      "durMs": 710,
+      "picDb": -8.8,
+      "rmsMaxDb": -19.1,
+      "centroideHz": 381,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "company.reneix",
+      "espacial": true,
+      "durMs": 910,
+      "picDb": -28.7,
+      "rmsMaxDb": -34.3,
+      "centroideHz": 2189,
+      "hfRatio": 0.005,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "situacio.nova",
+      "espacial": true,
+      "durMs": 860,
+      "picDb": -20.8,
+      "rmsMaxDb": -29.3,
+      "centroideHz": 521,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.003
+    },
+    {
+      "id": "fase.cinematica",
+      "espacial": false,
+      "durMs": 1460,
+      "picDb": -8.2,
+      "rmsMaxDb": -13,
+      "centroideHz": 367,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "fase.nit.inici",
+      "espacial": false,
+      "durMs": 1260,
+      "picDb": -7.1,
+      "rmsMaxDb": -14.2,
+      "centroideHz": 242,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.01
+    },
+    {
+      "id": "fase.resultats",
+      "espacial": false,
+      "durMs": 1660,
+      "picDb": -20.5,
+      "rmsMaxDb": -28.7,
+      "centroideHz": 317,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "fase.final.victoria",
+      "espacial": false,
+      "durMs": 1680,
+      "picDb": -17.3,
+      "rmsMaxDb": -25.9,
+      "centroideHz": 569,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.012
+    },
+    {
+      "id": "fase.final.derrota",
+      "espacial": false,
+      "durMs": 2360,
+      "picDb": -10.2,
+      "rmsMaxDb": -14.7,
+      "centroideHz": 299,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "ui.error",
+      "espacial": false,
+      "durMs": 270,
+      "picDb": -24,
+      "rmsMaxDb": -35.7,
+      "centroideHz": 453,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.005
+    },
+    {
+      "id": "obj.llança",
+      "espacial": true,
+      "durMs": 740,
+      "picDb": -10.1,
+      "rmsMaxDb": -22.3,
+      "centroideHz": 1281,
+      "hfRatio": 0.001,
+      "nan": 0,
+      "salt": 0.006
+    },
+    {
+      "id": "jugador.salta",
+      "espacial": false,
+      "durMs": 220,
+      "picDb": -25.9,
+      "rmsMaxDb": -40.8,
+      "centroideHz": 4142,
+      "hfRatio": 0.209,
+      "nan": 0,
+      "salt": 0.022
+    },
+    {
+      "id": "jugador.aterra",
+      "espacial": false,
+      "durMs": 240,
+      "picDb": -7,
+      "rmsMaxDb": -17.9,
+      "centroideHz": 428,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.015
+    },
+    {
+      "id": "minijoc.abandona",
+      "espacial": false,
+      "durMs": 410,
+      "picDb": -23.8,
+      "rmsMaxDb": -34.8,
+      "centroideHz": 464,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.004
+    },
+    {
+      "id": "minijoc.equip",
+      "espacial": false,
+      "durMs": 860,
+      "picDb": -17.9,
+      "rmsMaxDb": -28.8,
+      "centroideHz": 536,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.009
+    },
+    {
+      "id": "minijoc.equip.sincro",
+      "espacial": false,
+      "durMs": 310,
+      "picDb": -20,
+      "rmsMaxDb": -31.8,
+      "centroideHz": 1929,
+      "hfRatio": 0.006,
+      "nan": 0,
+      "salt": 0.018
+    },
+    {
+      "id": "ui.pausa.obre",
+      "espacial": false,
+      "durMs": 360,
+      "picDb": -25.6,
+      "rmsMaxDb": -35.6,
+      "centroideHz": 2046,
+      "hfRatio": 0.02,
+      "nan": 0,
+      "salt": 0.01
+    },
+    {
+      "id": "ui.pausa.tanca",
+      "espacial": false,
+      "durMs": 310,
+      "picDb": -28.8,
+      "rmsMaxDb": -38.5,
+      "centroideHz": 761,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.002
+    },
+    {
+      "id": "obj.cau",
+      "espacial": true,
+      "durMs": 410,
+      "picDb": -9.5,
+      "rmsMaxDb": -22.3,
+      "centroideHz": 863,
+      "hfRatio": 0,
+      "nan": 0,
+      "salt": 0.009
+    }
+  ],
+  "distancia": [
+    {
+      "d": 1.6,
+      "rmsDb": -43.1,
+      "centroideHz": 5860
+    },
+    {
+      "d": 3,
+      "rmsDb": -47.6,
+      "centroideHz": 5714
+    },
+    {
+      "d": 6,
+      "rmsDb": -53.7,
+      "centroideHz": 5475
+    },
+    {
+      "d": 12,
+      "rmsDb": -60.1,
+      "centroideHz": 4861
+    },
+    {
+      "d": 24,
+      "rmsDb": -67.5,
+      "centroideHz": 3940
+    },
+    {
+      "d": 40,
+      "rmsDb": -84.2,
+      "centroideHz": 1471
+    }
+  ],
+  "panning": [
+    {
+      "cas": "dreta (gir 0, font a +x)",
+      "esperat": "R",
+      "rmsL_dB": -64.3,
+      "rmsR_dB": -53.6,
+      "difRmenysL_dB": 10.7
+    },
+    {
+      "cas": "esquerra (gir 0, font a -x)",
+      "esperat": "L",
+      "rmsL_dB": -53,
+      "rmsR_dB": -63.9,
+      "difRmenysL_dB": -10.9
+    },
+    {
+      "cas": "davant (centre)",
+      "esperat": "C",
+      "rmsL_dB": -56.5,
+      "rmsR_dB": -56.5,
+      "difRmenysL_dB": 0
+    },
+    {
+      "cas": "gir 90° (mira a -x): font a -z queda a la dreta",
+      "esperat": "R",
+      "rmsL_dB": -62.3,
+      "rmsR_dB": -51.5,
+      "difRmenysL_dB": 10.8
+    },
+    {
+      "cas": "gir -90° (mira a +x): font a -z queda a l'esquerra",
+      "esperat": "L",
+      "rmsL_dB": -53.5,
+      "rmsR_dB": -64.4,
+      "difRmenysL_dB": -10.9
+    },
+    {
+      "cas": "gir 180° (mira a +z): font a +x queda a l'esquerra",
+      "esperat": "L",
+      "rmsL_dB": -53.2,
+      "rmsR_dB": -63.9,
+      "difRmenysL_dB": -10.8
+    },
+    {
+      "hrtfIniciades": 107
+    }
+  ],
+  "oclusio": {
+    "parella": {
+      "lliure": {
+        "x": -12,
+        "z": 0,
+        "parets": 0
+      },
+      "amb": {
+        "x": -14,
+        "z": -6,
+        "parets": 1
+      }
+    },
+    "lliure": {
+      "rmsDb": -58.6,
+      "centroideHz": 5271,
+      "hfRatio": 0.588
+    },
+    "ocluida": {
+      "rmsDb": -65.3,
+      "centroideHz": 2463,
+      "hfRatio": 0.086
+    }
+  },
+  "reverb": {
+    "magatzem": {
+      "classe": "petita",
+      "picDb": -17.8,
+      "msFinsA30dB": 313
+    },
+    "entrada": {
+      "classe": "gran",
+      "picDb": -17.2,
+      "msFinsA30dB": 592
+    }
+  },
+  "limitVeus": {
+    "max": 24,
+    "veusAra": 24,
+    "tret": true,
+    "mort": true,
+    "robades": 33,
+    "descartades": 105,
+    "iniciades": 57,
+    "lluny": 0
+  },
+  "ducking": {
+    "abans": 0.9957846999168396,
+    "durant": 0.5,
+    "min": 0.5,
+    "despres": 0.9998927116394043,
+    "senseDuck": 1
+  },
+  "variacio": {
+    "mostres": [
+      {
+        "picDb": -14.2,
+        "centroide": 2561
+      },
+      {
+        "picDb": -15,
+        "centroide": 2588
+      },
+      {
+        "picDb": -13.1,
+        "centroide": 2525
+      },
+      {
+        "picDb": -13.1,
+        "centroide": 2494
+      },
+      {
+        "picDb": -16.5,
+        "centroide": 2459
+      },
+      {
+        "picDb": -12.4,
+        "centroide": 2487
+      },
+      {
+        "picDb": -14.4,
+        "centroide": 2384
+      },
+      {
+        "picDb": -15.3,
+        "centroide": 2506
+      }
+    ],
+    "picsDistints": 7,
+    "centroidesDistints": 7
+  },
+  "cos": {
+    "calma": {
+      "batec": 0,
+      "respira": 0,
+      "nivells": []
+    },
+    "ferit": {
+      "batec": 6,
+      "respira": 5,
+      "nivells": [
+        1
+      ]
+    },
+    "pànic": {
+      "batec": 10,
+      "respira": 7,
+      "nivells": [
+        2
+      ]
+    },
+    "mort": {
+      "batec": 0,
+      "respira": 0,
+      "nivells": []
+    }
+  },
+  "monitor": {
+    "pipsVius": 4,
+    "plana": 1,
+    "apaga": 1,
+    "pipsDespres": 0,
+    "encara": false
+  },
+  "volums": {
+    "normalDb": -39.8,
+    "efectes03Db": -55.3,
+    "efectes0Db": -180,
+    "senseVeuAmbMut": true
+  },
+  "zombiBoss": {
+    "3": {
+      "picDb": -10.2,
+      "rmsMaxDb": -21.9
+    },
+    "24": {
+      "picDb": -28.4,
+      "rmsMaxDb": -39.1
+    },
+    "pitchSegonsDistancia": [
+      0.5386666666666667,
+      0.6133333333333334,
+      0.8
+    ],
+    "pitch0.52": {
+      "centroideGreuHz": 256
+    },
+    "pitch0.8": {
+      "centroideGreuHz": 216
+    },
+    "variants": [
+      {
+        "id": "a",
+        "centroideHz": 557,
+        "greuHz": 57,
+        "rmsMaxDb": -21.7
+      },
+      {
+        "id": "b",
+        "centroideHz": 976,
+        "greuHz": 53,
+        "rmsMaxDb": -23.8
+      },
+      {
+        "id": "c",
+        "centroideHz": 680,
+        "greuHz": 63,
+        "rmsMaxDb": -24.5
+      },
+      {
+        "id": "d",
+        "centroideHz": 806,
+        "greuHz": 70,
+        "rmsMaxDb": -23.1
+      },
+      {
+        "id": "e",
+        "centroideHz": 878,
+        "greuHz": 63,
+        "rmsMaxDb": -23.3
+      },
+      {
+        "id": "f",
+        "centroideHz": 835,
+        "greuHz": 74,
+        "rmsMaxDb": -21.5
+      },
+      {
+        "id": "g",
+        "centroideHz": 657,
+        "greuHz": 88,
+        "rmsMaxDb": -20.7
+      },
+      {
+        "id": "h",
+        "centroideHz": 822,
+        "greuHz": 63,
+        "rmsMaxDb": -21.9
+      },
+      {
+        "id": "a",
+        "centroideHz": 575,
+        "greuHz": 57,
+        "rmsMaxDb": -21.3
+      }
+    ],
+    "perParets": {
+      "lliure": {
+        "picDb": -17.6,
+        "hfRatio": 0.003,
+        "centroideHz": 1246
+      },
+      "darrere_paret": {
+        "picDb": -21,
+        "hfRatio": 0,
+        "centroideHz": 623
+      }
+    }
+  },
+  "errors": [],
+  "resum": {
+    "esdeveniments": 139,
+    "falles": 0,
+    "segons": 309,
+    "picMaxDb": -5.9,
+    "picMinDb": -35.6,
+    "estats": {
+      "iniciades": 315,
+      "descartades": 105,
+      "robades": 33,
+      "lluny": 0,
+      "repetides": 0,
+      "hrtf": 177,
+      "hrtfVius": 0,
+      "ducks": 50
+    }
+  },
+  "infeccio": {
+    "nivell0": {
+      "rmsDb": -180,
+      "pic": 0,
+      "centroideHz": 0,
+      "greuHz": 0,
+      "nivell": 0,
+      "capes": [
+        0,
+        0,
+        0
+      ],
+      "veus": 0,
+      "nan": 0,
+      "salt": 0
+    },
+    "nivell1": {
+      "rmsDb": -18.9,
+      "pic": 0.248,
+      "centroideHz": 201,
+      "greuHz": 53,
+      "nivell": 1,
+      "capes": [
+        1,
+        0,
+        0
+      ],
+      "veus": 1,
+      "nan": 0,
+      "salt": 0.004
+    },
+    "nivell2": {
+      "rmsDb": -15.9,
+      "pic": 0.393,
+      "centroideHz": 477,
+      "greuHz": 50,
+      "nivell": 2,
+      "capes": [
+        1,
+        1,
+        0
+      ],
+      "veus": 3,
+      "nan": 0,
+      "salt": 0.007
+    },
+    "nivell3": {
+      "rmsDb": -14.7,
+      "pic": 0.454,
+      "centroideHz": 336,
+      "greuHz": 47,
+      "nivell": 3,
+      "capes": [
+        1,
+        1,
+        1
+      ],
+      "veus": 5,
+      "nan": 0,
+      "salt": 0.008
+    },
+    "transicio": [
+      {
+        "x": 18,
+        "z": 4,
+        "rmsDb": -21.7,
+        "salt": 0.003,
+        "nivell": 0
+      },
+      {
+        "x": 18,
+        "z": -2,
+        "rmsDb": -18.9,
+        "salt": 0.004,
+        "nivell": 0
+      },
+      {
+        "x": 18,
+        "z": -4,
+        "rmsDb": -15.4,
+        "salt": 0.007,
+        "nivell": 3
+      },
+      {
+        "x": 18,
+        "z": -8,
+        "rmsDb": -15.3,
+        "salt": 0.005,
+        "nivell": 3
+      }
+    ],
+    "stinger": [
+      0.9046666666666666
+    ],
+    "stingerNivell3": {
+      "picDb": -6.6,
+      "nan": 0
+    },
+    "reverb": {
+      "nivell0": {
+        "msFinsA30dB": 284,
+        "picDb": -17.5
+      },
+      "nivell2": {
+        "msFinsA30dB": 749,
+        "picDb": -18
+      },
+      "nivell3": {
+        "msFinsA30dB": 1389,
+        "picDb": -18
+      }
+    }
+  },
+  "falles": []
+}

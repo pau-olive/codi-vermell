@@ -1,0 +1,53 @@
+/* Inventari discret (public/inventari.js): res fix a la pantalla. */
+.inv { pointer-events: none; font-family: inherit; }
+
+/* «E» petita quan tens un objecte a l'abast i el mires. */
+.inv-e {
+  position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%);
+  z-index: 6; transition: opacity .12s;
+}
+.inv-e kbd {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
+  background: rgba(8, 16, 22, .72); color: #fff; font: 700 13px/1 inherit;
+  border: 1px solid rgba(255, 255, 255, .55); box-shadow: 0 0 12px rgba(255, 255, 255, .18);
+}
+.inv-e.ocult { opacity: 0; }
+
+/* L'objecte a la mà: petit, a baix a la dreta, només uns instants. */
+.inv-ma {
+  position: absolute; right: 26px; bottom: 26px; width: 54px; height: 54px; z-index: 6;
+  display: grid; place-items: center; border-radius: 14px;
+  background: rgba(8, 16, 22, .55); border: 1px solid rgba(255, 255, 255, .22);
+  opacity: 0; transform: translateY(6px); transition: opacity .22s, transform .22s;
+}
+.inv-ma.visible { opacity: 1; transform: none; }
+.inv-ma img { width: 38px; height: 38px; }
+.inv-ma.buida { border-style: dashed; }
+.inv-ma b {
+  position: absolute; right: 5px; bottom: 2px; font: 700 11px/1 inherit; color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* L'inventari sencer: només mentre es manté TAB. */
+.inv-panell {
+  position: absolute; left: 50%; bottom: 14%; transform: translate(-50%, 8px); z-index: 7;
+  width: min(440px, 92vw); padding: 14px 16px 12px; border-radius: 16px;
+  background: rgba(8, 16, 22, .86); border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(6px); color: #e8eef0; opacity: 0; visibility: hidden;
+  transition: opacity .14s, transform .14s;
+}
+.inv-panell.obert { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.inv-fila { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.inv-ran {
+  position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 11px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+}
+.inv-ran.sel { border-color: #fff; background: rgba(255, 255, 255, .14); }
+.inv-ran.buida { opacity: .55; }
+.inv-ran i { position: absolute; left: 6px; top: 3px; font: 600 10px/1 inherit; font-style: normal; opacity: .7; }
+.inv-ran img { width: 70%; height: 70%; }
+.inv-ran b { position: absolute; right: 5px; bottom: 3px; font: 700 11px/1 inherit; }
+.inv-nom { margin: 12px 2px 2px; font: 700 15px/1.2 inherit; min-height: 1.2em; }
+.inv-desc { margin: 0 2px; font: 400 13px/1.4 inherit; opacity: .85; min-height: 2.8em; }
+.inv-tecles { margin: 10px 2px 0; font-size: 11px; opacity: .6; }
+.inv-tecles kbd { padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .35); font: inherit; }

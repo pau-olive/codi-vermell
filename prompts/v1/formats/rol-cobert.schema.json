@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sortida de l'agent Jugador Suplent",
+  "type": "object",
+  "required": ["vot", "accio", "frase_publica"],
+  "additionalProperties": false,
+  "properties": {
+    "vot": { "type": "string", "minLength": 2, "maxLength": 40 },
+    "accio": { "type": "string", "minLength": 2, "maxLength": 40 },
+    "comparteix": { "type": "array", "maxItems": 3, "items": { "type": "integer", "minimum": 0, "maximum": 5 } },
+    "frase_publica": { "type": "string", "minLength": 10, "maxLength": 260 },
+    "raonament": { "type": "string", "maxLength": 300 }
+  }
+}

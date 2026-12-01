@@ -1,0 +1,1132 @@
+/* ==========================================================================
+   CODI VERMELL — fulla d'estil
+   --------------------------------------------------------------------------
+   Direcció visual: sala de comandament d'urgències a les tres de la matinada.
+   Fons quasi negre amb tirada verda de monitor, tipografia de senyalització
+   hospitalària, dades en monoespaiada i la narració en serif (la part humana
+   dins de la màquina).
+
+   El sistema de color NO és decoratiu: fa servir els codis de triatge reals
+   (vermell, taronja, groc, verd) per identificar cada rol i cada nivell de
+   gravetat. Qui ha trepitjat unes urgències els reconeix de seguida.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fonts/barlow-condensed-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fonts/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/plex-mono-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('fonts/newsreader-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Base: negre amb tirada de fòsfor verd */
+  --nit-0: #070b0a;
+  --nit-1: #0b1211;
+  --nit-2: #111b19;
+  --nit-3: #182522;
+  --linia: #22332f;
+  --linia-forta: #2f4540;
+
+  /* Tinta */
+  --tinta: #dde8e4;
+  --tinta-2: #9db0ab;
+  --tinta-3: #647872;
+
+  /* Codis de triatge — identitat de rol i gravetat */
+  --vermell: #ff4d5e;
+  --taronja: #ff8a3d;
+  --groc: #ffd23f;
+  --verd: #3ddc97;
+  --blau: #4db8ff;
+
+  --fosfor: #3ddc97;
+  --fosfor-fosc: #1d7a53;
+
+  --ombra: 0 18px 50px -24px #000;
+
+  --cond: 'Barlow Condensed', 'Oswald', 'Arial Narrow', sans-serif;
+  --mono: 'IBM Plex Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--nit-0);
+  color: var(--tinta);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Atmosfera: gra fi + vinyeta + línies d'escaneig molt subtils ------------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.016) 0px,
+    rgba(255, 255, 255, 0.016) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+/* La vinyeta.
+ *
+ * Era `radial-gradient(130% 90% at 50% 0%, …)`: el centre clar a DALT DE TOT i
+ * la foscor creixent cap avall. Com que el radi vertical (90%) és més curt que
+ * la distància del centre a la vora de baix (100%), la franja inferior de la
+ * pantalla arribava al negre ple —un 72 %— i s'hi menjava tot el que hi viu:
+ * la línia d'ajuda de les tecles, el «dir-ho ajuda l'equip» i el control de
+ * so. Això és el «a baix es veu fosc»: no era cap barra del HUD, era aquesta
+ * capa, que tapa el joc sencer des del z-index 59.
+ *
+ * Ara és una vinyeta de debò: centrada, i prou ampla perquè només enfosqueixi
+ * les CANTONADES. Al mig de cada vora —que és on el HUD posa les coses— amb
+ * prou feines arriba al 10 % de negre, i l'atmosfera es manté igual.
+ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 59;
+  background: radial-gradient(140% 140% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.46) 100%);
+}
+
+/* Tipografia base ---------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--cond);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.02;
+}
+.serif { font-family: var(--serif); font-size: 1.04rem; line-height: 1.68; letter-spacing: -0.005em; }
+
+.etiqueta {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+button { font-family: var(--cond); cursor: pointer; }
+
+/* ==========================================================================
+   PORTADA / VESTIDOR
+   ========================================================================== */
+.portada {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  position: relative;
+}
+@media (max-width: 920px) { .portada { grid-template-columns: 1fr; } }
+
+.portada-esq {
+  padding: clamp(28px, 5vw, 72px);
+  border-right: 1px solid var(--linia);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.portada-esq::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(255, 77, 94, 0.07), transparent 46%),
+    repeating-linear-gradient(68deg, rgba(61, 220, 151, 0.05) 0 1px, transparent 1px 86px);
+  pointer-events: none;
+}
+
+.marca { position: relative; z-index: 1; }
+.marca-codi {
+  font-family: var(--cond);
+  font-size: clamp(3.4rem, 9.5vw, 7.4rem);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 0.86;
+  margin: 0;
+}
+.marca-codi span:first-child { color: var(--vermell); display: block; }
+.marca-codi span:last-child { color: var(--tinta); display: block; }
+.marca-lloc {
+  margin: 20px 0 0;
+  max-width: 46ch;
+  color: var(--tinta-2);
+  font-size: 0.92rem;
+}
+.marca-sinopsi {
+  margin: 22px 0 0;
+  max-width: 54ch;
+  color: var(--tinta);
+  border-left: 2px solid var(--vermell);
+  padding-left: 18px;
+}
+
+.portada-peu {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--linia);
+  margin-top: 32px;
+}
+.portada-peu div { min-width: 86px; }
+.portada-peu strong {
+  display: block;
+  font-family: var(--cond);
+  font-size: 1.55rem;
+  color: var(--fosfor);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.portada-dre { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; gap: 26px; }
+
+/* Fitxes de rol com a targetes de triatge --------------------------------- */
+.graella-rols { display: grid; gap: 10px; }
+.fitxa-rol {
+  display: grid;
+  grid-template-columns: 6px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  background: var(--nit-1);
+  border: 1px solid var(--linia);
+  padding: 15px 18px 15px 0;
+  text-align: left;
+  color: inherit;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
+  position: relative;
+}
+.fitxa-rol:hover:not(:disabled) {
+  background: var(--nit-2);
+  border-color: var(--linia-forta);
+  transform: translateX(3px);
+}
+.fitxa-rol:disabled { opacity: 0.42; cursor: not-allowed; }
+.fitxa-rol .barra { align-self: stretch; background: var(--tinta-3); }
+.fitxa-rol[data-triatge='vermell'] .barra { background: var(--vermell); }
+.fitxa-rol[data-triatge='taronja'] .barra { background: var(--taronja); }
+.fitxa-rol[data-triatge='groc'] .barra { background: var(--groc); }
+.fitxa-rol[data-triatge='verd'] .barra { background: var(--verd); }
+.fitxa-rol.triat { border-color: var(--fosfor); background: var(--nit-3); }
+.fitxa-rol h3 { font-size: 1.12rem; letter-spacing: 0.02em; }
+.fitxa-rol p { margin: 3px 0 0; font-size: 0.78rem; color: var(--tinta-3); }
+.fitxa-rol .estat-rol {
+  font-family: var(--cond);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+  text-align: right;
+  white-space: nowrap;
+}
+.fitxa-rol .estat-rol.lliure { color: var(--fosfor); }
+.fitxa-rol .estat-rol.ia { color: var(--blau); }
+
+/* Controls ---------------------------------------------------------------- */
+.camp { display: flex; flex-direction: column; gap: 6px; }
+.camp input, .camp textarea, .camp select {
+  background: var(--nit-0);
+  border: 1px solid var(--linia-forta);
+  color: var(--tinta);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  padding: 11px 13px;
+  width: 100%;
+}
+.camp input:focus, .camp textarea:focus { outline: 1px solid var(--fosfor); border-color: var(--fosfor); }
+input[type='text']::placeholder, textarea::placeholder { color: var(--tinta-3); }
+
+.boto {
+  background: var(--fosfor);
+  color: #04120c;
+  border: none;
+  padding: 13px 26px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: filter 0.15s, transform 0.12s;
+}
+.boto:hover:not(:disabled) { filter: brightness(1.12); }
+.boto:active:not(:disabled) { transform: translateY(1px); }
+.boto:disabled { background: var(--linia-forta); color: var(--tinta-3); cursor: not-allowed; }
+.boto.fantasma {
+  background: transparent;
+  color: var(--tinta-2);
+  border: 1px solid var(--linia-forta);
+}
+.boto.fantasma:hover:not(:disabled) { color: var(--tinta); border-color: var(--fosfor); }
+.boto.alerta { background: var(--vermell); color: #1a0306; }
+
+.fila { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* ==========================================================================
+   CAPÇALERA DE PARTIDA — rellotge, ECG i indicadors
+   ========================================================================== */
+.capcalera {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(var(--nit-1), rgba(11, 18, 17, 0.93));
+  backdrop-filter: blur(7px);
+  border-bottom: 1px solid var(--linia);
+}
+.capcalera-dalt {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-bottom: 1px solid var(--linia);
+}
+.rellotge {
+  padding: 12px 22px;
+  border-right: 1px solid var(--linia);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 128px;
+}
+.rellotge .hora {
+  font-family: var(--cond);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+.fase-info { padding: 12px 22px; border-right: 1px solid var(--linia); flex: 1; min-width: 0; }
+.fase-info .codi-fase {
+  font-family: var(--cond);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vermell);
+}
+.fase-info .titular {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--tinta-2);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tira d'ECG: batega més de pressa com més risc hi ha a la partida -------- */
+.ecg { width: 190px; border-right: 1px solid var(--linia); position: relative; overflow: hidden; }
+.ecg svg { display: block; width: 100%; height: 100%; }
+.ecg .traç {
+  fill: none;
+  stroke: var(--fosfor);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 4px rgba(61, 220, 151, 0.55));
+  stroke-dasharray: 420;
+  animation: ecg 2.4s linear infinite;
+}
+.ecg[data-risc='mig'] .traç { stroke: var(--groc); animation-duration: 1.7s; filter: drop-shadow(0 0 4px rgba(255, 210, 63, 0.5)); }
+.ecg[data-risc='alt'] .traç { stroke: var(--taronja); animation-duration: 1.1s; filter: drop-shadow(0 0 5px rgba(255, 138, 61, 0.55)); }
+.ecg[data-risc='critic'] .traç { stroke: var(--vermell); animation-duration: 0.7s; filter: drop-shadow(0 0 6px rgba(255, 77, 94, 0.65)); }
+@keyframes ecg { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+
+.cronometre {
+  padding: 12px 20px;
+  min-width: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+}
+.cronometre .temps {
+  font-family: var(--cond);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--fosfor);
+}
+.cronometre.urgent .temps { color: var(--vermell); animation: pampalluga 0.9s steps(2) infinite; }
+@keyframes pampalluga { 50% { opacity: 0.35; } }
+
+/* Indicadors d'estat ------------------------------------------------------ */
+.indicadors { display: grid; grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 760px) { .indicadors { grid-template-columns: repeat(3, 1fr); } }
+.indicador {
+  padding: 9px 14px 11px;
+  border-right: 1px solid var(--linia);
+  position: relative;
+  overflow: hidden;
+}
+.indicador:last-child { border-right: none; }
+.indicador .nom {
+  font-family: var(--cond);
+  font-size: 0.66rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.indicador .valor {
+  font-family: var(--cond);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.indicador .delta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-left: 6px;
+  font-family: var(--mono);
+}
+.indicador .delta.puja { color: var(--verd); }
+.indicador .delta.baixa { color: var(--vermell); }
+.indicador .barreta { height: 2px; background: var(--linia); margin-top: 5px; }
+.indicador .barreta i { display: block; height: 100%; background: var(--fosfor); transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.indicador[data-nivell='baix'] .barreta i { background: var(--taronja); }
+.indicador[data-nivell='critic'] .barreta i { background: var(--vermell); }
+.indicador[data-nivell='critic'] .valor { color: var(--vermell); }
+.indicador[data-nivell='baix'] .valor { color: var(--taronja); }
+.indicador.destacat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--fosfor);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: respira 2.6s ease-in-out infinite;
+}
+@keyframes respira { 50% { opacity: 0.12; } }
+
+/* ==========================================================================
+   TAULER DE JOC
+   ========================================================================== */
+.tauler {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 0;
+  align-items: start;
+}
+@media (max-width: 1080px) { .tauler { grid-template-columns: 1fr; } }
+
+.columna { padding: clamp(18px, 2.4vw, 34px); min-width: 0; }
+.columna.lateral { border-left: 1px solid var(--linia); background: var(--nit-1); min-height: calc(100vh - 150px); }
+@media (max-width: 1080px) { .columna.lateral { border-left: none; border-top: 1px solid var(--linia); min-height: 0; } }
+
+.bloc { margin-bottom: 30px; }
+.bloc > .etiqueta { display: block; margin-bottom: 9px; }
+
+.briefing {
+  border-left: 2px solid var(--vermell);
+  padding-left: 20px;
+}
+.briefing h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: 12px; }
+
+.dossier {
+  background: var(--nit-2);
+  border: 1px solid var(--linia);
+  border-top: 2px solid var(--groc);
+  padding: 18px 20px;
+}
+.dossier .pressio {
+  margin: 14px 0 0;
+  padding-top: 13px;
+  border-top: 1px dashed var(--linia-forta);
+  color: var(--groc);
+  font-size: 0.88rem;
+}
+
+/* L'objectiu privat s'assembla al dossier però no és el mateix: és el que et
+   tempta a NO compartir-lo. Té classe pròpia perquè dues coses diferents no
+   poden compartir nom (ho va destapar una prova d'interfície en trobar dos
+   elements amb la mateixa classe). */
+.objectiu-privat {
+  background: var(--nit-2);
+  border: 1px solid var(--linia);
+  border-top: 2px solid var(--vermell);
+  padding: 16px 20px;
+  margin-top: 14px;
+}
+.objectiu-privat p { font-size: 0.88rem; margin-top: 5px; }
+
+/* Opcions de vot i accions ------------------------------------------------ */
+.opcions { display: grid; gap: 8px; }
+.opcio {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 13px;
+  align-items: start;
+  background: var(--nit-1);
+  border: 1px solid var(--linia);
+  padding: 14px 17px;
+  text-align: left;
+  color: inherit;
+  transition: border-color 0.16s, background 0.16s;
+}
+.opcio:hover:not(:disabled) { border-color: var(--linia-forta); background: var(--nit-2); }
+.opcio .marca-tria {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--linia-forta);
+  display: grid;
+  place-items: center;
+  font-family: var(--cond);
+  font-size: 0.8rem;
+  color: var(--tinta-3);
+  flex-shrink: 0;
+}
+.opcio.triada { border-color: var(--fosfor); background: var(--nit-3); }
+.opcio.triada .marca-tria { background: var(--fosfor); color: #04120c; border-color: var(--fosfor); }
+.opcio h4 { font-size: 1rem; letter-spacing: 0.015em; }
+.opcio p { margin: 4px 0 0; font-size: 0.8rem; color: var(--tinta-3); }
+.opcio .vots { margin-top: 7px; display: flex; gap: 5px; }
+.opcio .vots span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--tinta-3);
+}
+.opcio .vots span[data-t='vermell'] { background: var(--vermell); }
+.opcio .vots span[data-t='taronja'] { background: var(--taronja); }
+.opcio .vots span[data-t='groc'] { background: var(--groc); }
+.opcio .vots span[data-t='verd'] { background: var(--verd); }
+
+.risc {
+  font-family: var(--cond);
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+.risc[data-r='baix'] { color: var(--verd); }
+.risc[data-r='mig'] { color: var(--groc); }
+.risc[data-r='alt_cost'], .risc[data-r='dependent'] { color: var(--taronja); }
+.risc[data-r='alt_clinic'], .risc[data-r='alt_reputacional'] { color: var(--vermell); }
+
+/* Fets privats i compartició --------------------------------------------- */
+.fets { display: grid; gap: 7px; }
+.fet {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  background: var(--nit-0);
+  border: 1px solid var(--linia);
+  padding: 11px 14px;
+  font-size: 0.84rem;
+  text-align: left;
+  color: var(--tinta-2);
+}
+.fet:hover:not(:disabled) { border-color: var(--linia-forta); }
+.fet .cadenat { font-size: 0.9rem; color: var(--groc); line-height: 1.4; }
+.fet.compartit { border-color: var(--fosfor); color: var(--tinta); }
+.fet.compartit .cadenat { color: var(--fosfor); }
+
+.taula-compartida { display: grid; gap: 6px; }
+.compartit-item {
+  border-left: 2px solid var(--fosfor);
+  padding: 8px 0 8px 13px;
+  font-size: 0.84rem;
+  color: var(--tinta-2);
+}
+.compartit-item strong { font-family: var(--cond); letter-spacing: 0.06em; color: var(--fosfor); font-weight: 600; }
+
+/* Telèfon amb el PNJ ------------------------------------------------------ */
+.telefon { background: var(--nit-2); border: 1px solid var(--linia); border-top: 2px solid var(--blau); padding: 17px 19px; }
+.telefon .qui { font-family: var(--cond); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; color: var(--blau); }
+.conversa { display: grid; gap: 11px; margin: 13px 0; max-height: 290px; overflow-y: auto; }
+.missatge { font-size: 0.86rem; }
+.missatge.meu { color: var(--tinta-3); border-left: 2px solid var(--linia-forta); padding-left: 11px; }
+.missatge.seu { color: var(--tinta); border-left: 2px solid var(--blau); padding-left: 11px; }
+.missatge .to {
+  font-family: var(--cond);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+  display: block;
+}
+.missatge .dada { display: block; margin-top: 5px; color: var(--groc); font-size: 0.8rem; }
+.suggeriments { display: grid; gap: 5px; margin-bottom: 10px; }
+.suggeriments button {
+  background: none;
+  border: 1px dashed var(--linia-forta);
+  color: var(--tinta-3);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  text-align: left;
+  padding: 7px 10px;
+}
+.suggeriments button:hover { color: var(--tinta); border-color: var(--blau); }
+
+/* Equip a la sala --------------------------------------------------------- */
+.equip-sala { display: grid; gap: 5px; }
+.membre {
+  display: grid;
+  grid-template-columns: 4px 1fr auto;
+  gap: 11px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linia);
+  font-size: 0.84rem;
+}
+.membre .barra { align-self: stretch; min-height: 22px; }
+.membre[data-triatge='vermell'] .barra { background: var(--vermell); }
+.membre[data-triatge='taronja'] .barra { background: var(--taronja); }
+.membre[data-triatge='groc'] .barra { background: var(--groc); }
+.membre[data-triatge='verd'] .barra { background: var(--verd); }
+.membre .qui strong { font-family: var(--cond); font-weight: 600; letter-spacing: 0.05em; display: block; }
+.membre .qui span { color: var(--tinta-3); font-size: 0.76rem; }
+.membre .senyal {
+  font-family: var(--cond);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.membre .senyal.llest { color: var(--fosfor); }
+.membre .senyal.ia { color: var(--blau); }
+.membre .frase { grid-column: 2 / -1; color: var(--tinta-2); font-size: 0.8rem; font-style: italic; }
+
+/* ==========================================================================
+   RESOLUCIÓ
+   ========================================================================== */
+.resolucio { max-width: 980px; margin: 0 auto; padding: clamp(22px, 4vw, 54px); }
+.resolucio-titular {
+  font-family: var(--cond);
+  font-size: clamp(1.9rem, 4.6vw, 3.3rem);
+  font-weight: 700;
+  line-height: 0.98;
+  margin-bottom: 18px;
+}
+.deltes { display: flex; gap: 22px; flex-wrap: wrap; margin: 26px 0; padding: 18px 0; border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); }
+.delta-caixa { min-width: 92px; }
+.delta-caixa .nom { font-family: var(--cond); font-size: 0.66rem; letter-spacing: 0.17em; text-transform: uppercase; color: var(--tinta-3); }
+.delta-caixa .xifra { font-family: var(--cond); font-size: 1.75rem; font-weight: 700; line-height: 1; }
+.delta-caixa .xifra.puja { color: var(--verd); }
+.delta-caixa .xifra.baixa { color: var(--vermell); }
+.delta-caixa .xifra.igual { color: var(--tinta-3); }
+
+.traca { display: grid; gap: 4px; font-size: 0.82rem; }
+.traca-linia {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--nit-3);
+  align-items: baseline;
+}
+.traca-linia .qui { font-family: var(--cond); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.72rem; color: var(--tinta-3); }
+.traca-linia .efecte { font-size: 0.76rem; color: var(--tinta-3); white-space: nowrap; }
+.traca-linia.anullada { opacity: 0.5; text-decoration: line-through; }
+.traca-linia.es-colapse .qui { color: var(--vermell); }
+
+/* Caixa d'auditoria de l'agent ------------------------------------------- */
+.auditoria {
+  border: 1px solid var(--linia);
+  background: var(--nit-1);
+  padding: 15px 18px;
+  font-size: 0.8rem;
+  color: var(--tinta-3);
+}
+.auditoria dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 9px 0 0; }
+.auditoria dt { font-family: var(--cond); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.68rem; }
+.auditoria dd { margin: 0; color: var(--tinta-2); }
+.auditoria .retallat { color: var(--taronja); }
+
+/* ==========================================================================
+   PANTALLA FINAL
+   ========================================================================== */
+.final { max-width: 1060px; margin: 0 auto; padding: clamp(24px, 4vw, 60px); }
+.final-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: end; padding-bottom: 24px; border-bottom: 1px solid var(--linia); }
+@media (max-width: 760px) { .final-cap { grid-template-columns: 1fr; } }
+.final-titol { font-family: var(--cond); font-size: clamp(2.6rem, 8vw, 5.4rem); font-weight: 700; line-height: 0.88; }
+.final-titol[data-color='verd'] { color: var(--verd); }
+.final-titol[data-color='groc'] { color: var(--groc); }
+.final-titol[data-color='taronja'] { color: var(--taronja); }
+.final-titol[data-color='vermell'] { color: var(--vermell); }
+.final-punts { text-align: right; }
+.final-punts .xifra { font-family: var(--cond); font-size: 4rem; font-weight: 700; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.final-punts .de { color: var(--tinta-3); font-size: 0.8rem; }
+
+.motiu-dur { border-left: 2px solid var(--vermell); padding: 12px 0 12px 17px; margin: 22px 0; }
+.motiu-dur li { color: var(--vermell); }
+
+.graella-final { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 1px; background: var(--linia); margin: 30px 0; }
+.caixa-objectiu { background: var(--nit-1); padding: 17px 19px; }
+.caixa-objectiu .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.caixa-objectiu h4 { font-size: 0.95rem; }
+.caixa-objectiu .veredicte { font-family: var(--cond); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.caixa-objectiu.assolit .veredicte { color: var(--verd); }
+.caixa-objectiu.fallat .veredicte { color: var(--vermell); }
+.caixa-objectiu .obj { font-size: 0.8rem; color: var(--tinta-3); margin: 0 0 9px; }
+.caixa-objectiu .motiu { font-size: 0.85rem; color: var(--tinta-2); margin: 0; }
+
+.consequencia-item { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--linia); }
+.consequencia-item .num { font-family: var(--cond); font-size: 1.1rem; color: var(--vermell); font-weight: 700; }
+.consequencia-item .fet { background: none; border: none; padding: 0; display: block; color: var(--tinta); font-size: 0.92rem; }
+.consequencia-item .causa { color: var(--tinta-3); font-size: 0.83rem; margin: 4px 0 0; }
+
+.llico { border-left: 2px solid var(--fosfor); padding: 16px 0 16px 20px; margin: 26px 0; }
+
+/* Distintius -------------------------------------------------------------- */
+.distintiu {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--cond);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--linia-forta);
+  color: var(--tinta-3);
+}
+.distintiu.ia { color: var(--fosfor); border-color: var(--fosfor-fosc); }
+.distintiu.local { color: var(--taronja); border-color: var(--taronja); }
+.distintiu::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* Carregant --------------------------------------------------------------- */
+.carregant { display: grid; place-items: center; min-height: 58vh; gap: 18px; text-align: center; }
+.carregant .punts { font-family: var(--cond); font-size: 1.1rem; letter-spacing: 0.3em; color: var(--fosfor); }
+.carregant .punts::after { content: '···'; animation: carrega 1.2s steps(4) infinite; }
+@keyframes carrega { 0% { content: '·'; } 33% { content: '··'; } 66% { content: '···'; } }
+.carregant small { color: var(--tinta-3); max-width: 40ch; }
+
+/* Avís -------------------------------------------------------------------- */
+.avis { background: rgba(255, 77, 94, 0.1); border: 1px solid var(--vermell); color: var(--vermell); padding: 11px 15px; font-size: 0.85rem; }
+
+/* Entrada escalonada de blocs -------------------------------------------- */
+.apareix { animation: apareix 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.apareix:nth-child(1) { animation-delay: 0.02s; }
+.apareix:nth-child(2) { animation-delay: 0.08s; }
+.apareix:nth-child(3) { animation-delay: 0.14s; }
+.apareix:nth-child(4) { animation-delay: 0.2s; }
+.apareix:nth-child(5) { animation-delay: 0.26s; }
+@keyframes apareix { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+
+/* Qui demana menys moviment no vol cap excepció: això ho atura tot, també
+   l'entrada de les targetes i el bot de les tasques. Les esperes també han
+   de caure, perquè una transició de zero segons amb mig segon de retard
+   continua sent mig segon de res. El que anima el món 3D no passa per aquí:
+   `motor3d.js` consulta la mateixa preferència pel seu compte. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Utilitats --------------------------------------------------------------- */
+.ocult { display: none !important; }
+.cap-marge { margin: 0; }
+.scroll-h { overflow-x: auto; }
+hr.fi { border: none; border-top: 1px solid var(--linia); margin: 26px 0; }
+
+/* ==========================================================================
+   LA PARTIDA EN PRIMERA PERSONA
+   --------------------------------------------------------------------------
+   Tot el HUD és `pointer-events:none` menys el que es pot clicar: així el
+   ratolí mai es queda enganxat en un marge quan estàs mirant al voltant.
+   La regla de disseny és poc text: xifres grosses, dues paraules, i el que
+   calgui llegir amb calma va dins d'una targeta que s'obre a propòsit.
+   ========================================================================== */
+
+#llenc { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; font-family: var(--mono); }
+
+/* Rellotge i fase ---------------------------------------------------------- */
+#dalt-esq { position: absolute; top: 18px; left: 20px; }
+#dalt-esq .rellotge { display: flex; align-items: baseline; gap: 10px; }
+#dalt-esq .rellotge b {
+  font-family: var(--cond); font-size: 3rem; font-weight: 700; line-height: .85;
+  color: var(--tinta); font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 14px #000;
+}
+#dalt-esq .rellotge span { font-family: var(--cond); letter-spacing: .18em; font-size: .72rem; color: var(--tinta-3); }
+#dalt-esq .fase-nom {
+  font-family: var(--cond); font-weight: 700; font-size: 1.5rem; letter-spacing: .1em;
+  color: var(--vermell); text-shadow: 0 2px 14px #000; margin-top: 2px;
+}
+
+/* Cronòmetre i indicadors -------------------------------------------------- */
+#dalt-dre { position: absolute; top: 18px; right: 20px; text-align: right; }
+#crono {
+  font-family: var(--cond); font-size: 2.4rem; font-weight: 700; line-height: 1;
+  color: var(--fosfor); font-variant-numeric: tabular-nums; text-shadow: 0 2px 14px #000;
+}
+#crono.urgent { color: var(--vermell); animation: pampalluga .9s steps(2) infinite; }
+#indicadors { display: flex; gap: 14px; margin-top: 10px; justify-content: flex-end; }
+#indicadors .ind { text-align: center; min-width: 42px; }
+#indicadors .ind b {
+  display: block; font-family: var(--cond); font-size: 1.45rem; font-weight: 700;
+  line-height: 1; color: var(--tinta); text-shadow: 0 2px 10px #000;
+}
+#indicadors .ind span { font-size: .6rem; letter-spacing: .1em; color: var(--tinta-3); text-transform: uppercase; }
+#indicadors .ind.mal b { color: var(--vermell); }
+
+/* Punt de mira i què tens davant ------------------------------------------ */
+#mira { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#mira span {
+  display: block; width: 7px; height: 7px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .78); box-shadow: 0 0 6px #000;
+}
+#accio {
+  position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%);
+  background: rgba(7, 11, 10, .82); border: 1px solid var(--linia-forta);
+  padding: 7px 15px; font-size: .88rem; white-space: nowrap;
+  display: flex; align-items: center; gap: 9px;
+}
+#accio kbd {
+  font-family: var(--cond); font-weight: 700; background: var(--fosfor); color: #04120c;
+  padding: 1px 8px; font-size: .82rem; letter-spacing: .06em;
+}
+#accio i { color: var(--fosfor); font-style: normal; }
+
+/* Les tres feines de la fase ---------------------------------------------- */
+#baix { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); text-align: center; }
+#tasques { display: flex; gap: 10px; justify-content: center; }
+.tasca {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(7, 11, 10, .78); border: 1px solid var(--linia-forta);
+  padding: 8px 16px;
+}
+.tasca i { font-style: normal; font-size: 1.1rem; color: var(--tinta-3); }
+.tasca b { font-family: var(--cond); font-weight: 600; letter-spacing: .12em; font-size: .82rem; color: var(--tinta-2); text-transform: uppercase; }
+.tasca.feta { border-color: var(--fosfor-fosc); background: rgba(29, 122, 83, .2); }
+.tasca.feta i, .tasca.feta b { color: var(--fosfor); }
+/* La línia de tecles és l'última cosa de la pantalla i queda sobre el terra
+   del 3D, que és clar: en gris fluix i sense ombra no es llegia, i era part
+   del «a baix es veu fosc». */
+#ajuda {
+  margin-top: 9px; font-size: .68rem; color: var(--tinta-2); letter-spacing: .06em;
+  text-shadow: 0 1px 6px #000, 0 0 12px #000;
+}
+#ajuda kbd {
+  font-family: var(--cond); background: var(--nit-3); border: 1px solid var(--linia-forta);
+  padding: 0 6px; margin: 0 2px 0 8px; color: var(--tinta-2);
+}
+
+/* Minimapa ----------------------------------------------------------------- */
+#minimapa {
+  position: absolute; bottom: 20px; left: 20px;
+  width: 190px; height: 190px; border: 1px solid var(--linia-forta);
+}
+
+/* Clica per jugar ---------------------------------------------------------- */
+/* Avís de «clica per jugar».
+ *
+ * Era una cortina a pantalla completa, i això volia dir que prement ESC per
+ * alliberar el ratolí no podies clicar RES: el cartell es quedava el clic.
+ * Ara és un rètol que no intercepta res (`pointer-events: none`), de manera
+ * que amb el ratolí lliure pots clicar els botons i el mapa; per tornar al
+ * joc, cliques la imatge.
+ *
+ * I puja fins al 26 %: a 13 % queia just damunt de la barra que diu la feina
+ * d'ara, de manera que l'avís d'ESC tapava justament allò que has d'anar a
+ * fer. Per sobre del bloc de baix sencer no trepitja res. */
+#clic-per-jugar {
+  position: fixed; left: 50%; bottom: 26%; transform: translateX(-50%); z-index: 20;
+  display: grid; justify-items: center; gap: 6px; text-align: center;
+  padding: 14px 30px; background: rgba(7, 11, 10, .88); border: 1px solid var(--linia-forta);
+  pointer-events: none;
+}
+#clic-per-jugar b { font-family: var(--cond); font-size: 1.35rem; letter-spacing: .14em; color: var(--tinta); text-transform: uppercase; }
+#clic-per-jugar span { font-family: var(--mono); font-size: .78rem; color: var(--tinta-2); }
+
+/* Targeta d'interacció ----------------------------------------------------- */
+#targeta {
+  position: fixed; z-index: 30; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(560px, 92vw); max-height: 86vh; overflow-y: auto;
+  background: var(--nit-1); border: 1px solid var(--linia-forta);
+  box-shadow: 0 30px 80px -20px #000; padding: 0 0 16px;
+}
+#targeta header {
+  font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  font-size: 1.05rem; padding: 14px 22px; border-bottom: 2px solid var(--linia-forta);
+  display: flex; align-items: center; gap: 10px;
+}
+#targeta .gran {
+  font-family: var(--cond); font-weight: 700; font-size: 5.2rem; line-height: .92;
+  text-align: center; margin: 18px 0 0; font-variant-numeric: tabular-nums;
+}
+#targeta .titular {
+  font-family: var(--cond); font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  text-align: center; color: var(--tinta-3); font-size: .78rem; margin-bottom: 14px;
+}
+#targeta p { margin: 0 22px; font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; }
+#targeta .pregunta {
+  font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  font-size: 1.25rem; padding: 16px 22px 10px;
+}
+#targeta footer {
+  margin-top: 16px; padding: 10px 22px 0; border-top: 1px solid var(--linia);
+  font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-3);
+}
+.avis-privat {
+  margin: 14px 22px 0; padding: 9px 13px; font-size: .78rem;
+  background: rgba(255, 210, 63, .08); border-left: 2px solid var(--groc); color: var(--groc);
+}
+.opcions3d { list-style: none; margin: 0; padding: 0 16px; display: grid; gap: 6px; }
+.opcions3d button {
+  width: 100%; display: flex; align-items: center; gap: 13px; text-align: left;
+  background: var(--nit-2); border: 1px solid var(--linia); color: var(--tinta);
+  padding: 12px 15px; font-family: var(--mono); font-size: .9rem; cursor: pointer;
+}
+.opcions3d button:hover:not(:disabled) { border-color: var(--linia-forta); background: var(--nit-3); }
+.opcions3d button.triada { border-color: var(--fosfor); background: var(--nit-3); }
+.opcions3d button:disabled { opacity: .4; cursor: not-allowed; }
+.opcions3d kbd {
+  font-family: var(--cond); font-weight: 700; background: var(--nit-0);
+  border: 1px solid var(--linia-forta); padding: 2px 9px; flex-shrink: 0; color: var(--tinta-2);
+}
+.boto3d {
+  display: block; margin: 14px 22px 0; width: calc(100% - 44px);
+  background: var(--fosfor); color: #04120c; border: none; padding: 12px;
+  font-family: var(--cond); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+}
+.boto3d:disabled { background: var(--linia-forta); color: var(--tinta-3); cursor: not-allowed; }
+#targeta input[type='text'] {
+  display: block; margin: 12px 22px 0; width: calc(100% - 44px);
+  background: var(--nit-0); border: 1px solid var(--linia-forta); color: var(--tinta);
+  font-family: var(--mono); padding: 11px 13px;
+}
+.resposta-pnj { margin: 0 22px; border-left: 2px solid var(--blau); padding-left: 14px; }
+.resposta-pnj b { font-size: .82rem; color: var(--tinta-3); display: block; margin-bottom: 5px; }
+.resposta-pnj p { margin: 0; font-size: .95rem; }
+.graella-estat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linia); margin: 16px; }
+.graella-estat div { background: var(--nit-2); padding: 14px; text-align: center; }
+.graella-estat b { display: block; font-family: var(--cond); font-size: 2rem; font-weight: 700; line-height: 1; }
+.graella-estat span { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
+
+/* Mapa gran ---------------------------------------------------------------- */
+#mapa-gran {
+  position: fixed; inset: 0; z-index: 28; background: rgba(5, 8, 10, .93);
+  display: grid; place-items: center; gap: 14px; padding: 30px;
+}
+#mapa-llenc { width: min(80vh, 92vw); height: min(80vh, 92vw); border: 1px solid var(--linia-forta); }
+.llegenda-mapa { display: flex; gap: 22px; align-items: center; font-size: .74rem; color: var(--tinta-3); }
+.llegenda-mapa i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
+.llegenda-mapa b { font-family: var(--cond); letter-spacing: .14em; color: var(--fosfor); }
+
+/* Tutorial — en Quim, el zelador -------------------------------------------- */
+#tutorial { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
+.quim {
+  /* Ancorat per BAIX, no centrat.
+     Centrat verticalment, cada frase d'en Quim de llargada diferent movia
+     tota la caixa, i amb ella els botons: el «Saltar» es movia de sota el
+     cursor just quan el premies. Ancorant el peu, els botons no es mouen
+     mai. */
+  position: absolute; left: 24px; bottom: 32%; z-index: 2;
+  display: flex; align-items: flex-end; gap: 12px; max-width: 390px;
+  animation: entra-quim .45s cubic-bezier(.2, .9, .2, 1) both;
+}
+@keyframes entra-quim { from { opacity: 0; transform: translateX(-24px); } }
+.quim .cara {
+  width: 72px; height: 72px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
+  background: var(--nit-2); border: 2px solid var(--fosfor); box-shadow: 0 0 28px -6px var(--fosfor);
+}
+.quim .cara svg { width: 100%; height: 100%; display: block; }
+.quim .globus {
+  background: var(--nit-1); border: 1px solid var(--fosfor-fosc);
+  border-left: 3px solid var(--fosfor); padding: 13px 17px; position: relative;
+}
+.quim .globus b {
+  font-family: var(--cond); font-size: .68rem; letter-spacing: .18em;
+  color: var(--fosfor); text-transform: uppercase; display: block;
+}
+.quim .globus p { margin: 5px 0 7px; font-size: 1rem; line-height: 1.45; color: var(--tinta); }
+.quim .globus small { font-size: .66rem; color: var(--tinta-3); }
+.quim .globus kbd {
+  font-family: var(--cond); background: var(--nit-3); border: 1px solid var(--linia-forta);
+  padding: 0 5px; color: var(--tinta-2);
+}
+
+/* Fletxa cap a l'objectiu --------------------------------------------------- */
+#tut-fletxa {
+  position: absolute; left: 50%; top: calc(50% - 92px);
+  width: 76px; height: 76px; display: grid; place-items: center;
+}
+#tut-fletxa span { font-size: 2.4rem; color: var(--fosfor); text-shadow: 0 0 16px var(--fosfor); line-height: 1; }
+#tut-fletxa b {
+  position: absolute; bottom: -4px; font-family: var(--cond); font-size: .74rem;
+  letter-spacing: .1em; color: var(--fosfor); background: rgba(7, 11, 10, .8); padding: 1px 7px;
+}
+
+/* ==========================================================================
+   TRIA DE CÀRREC I NORMES
+   ========================================================================== */
+.tria { min-height: 100vh; padding: clamp(20px, 3vw, 42px); display: flex; flex-direction: column; gap: 22px; }
+.tria-cap { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.tria-cap h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin-top: 4px; }
+
+.graella-tria { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; flex: 1; }
+.carta {
+  background: var(--nit-1); border: 1px solid var(--linia); border-top: 3px solid var(--c);
+  padding: 20px 18px; text-align: left; color: inherit; cursor: pointer;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform .18s, border-color .18s, background .18s;
+}
+.carta:hover:not(:disabled) { transform: translateY(-4px); background: var(--nit-2); border-color: var(--c); }
+.carta:disabled { opacity: .38; cursor: not-allowed; }
+.carta.meva { background: var(--nit-3); border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+.carta-dalt { display: flex; justify-content: center; }
+.carta .avatar { width: 92px; height: 108px; filter: drop-shadow(0 6px 18px #000); }
+.carta h3 { font-size: 1.05rem; letter-spacing: .02em; color: var(--c); text-align: center; }
+.carta .estat-carta {
+  font-family: var(--cond); font-size: .68rem; letter-spacing: .2em; text-align: center;
+  color: var(--tinta-3); text-transform: uppercase;
+}
+.carta.meva .estat-carta { color: var(--c); }
+.carta dl { margin: 6px 0 0; display: grid; gap: 7px; }
+.carta dt {
+  font-family: var(--cond); font-size: .62rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--tinta-3);
+}
+.carta dd { margin: 1px 0 0; font-size: .82rem; line-height: 1.4; color: var(--tinta-2); }
+
+.tria-peu { display: flex; flex-direction: column; gap: 10px; }
+.tria-peu p { margin: 0; font-size: .78rem; color: var(--tinta-3); }
+
+/* Normes ------------------------------------------------------------------- */
+.normes { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(24px, 5vw, 64px); max-width: 860px; margin: 0 auto; }
+.normes h1 { font-size: clamp(2rem, 6vw, 3.6rem); }
+.normes ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 14px; }
+.normes li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; }
+.normes li i { font-style: normal; font-family: var(--cond); font-size: 2rem; color: var(--fosfor); line-height: 1; }
+.normes li b { font-family: var(--cond); font-size: 1.2rem; letter-spacing: .03em; text-transform: uppercase; display: block; }
+.normes li p { margin: 3px 0 0; color: var(--tinta-2); font-size: .94rem; }
+.controls-normes { display: flex; gap: 20px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); font-size: .82rem; color: var(--tinta-3); }
+.controls-normes kbd {
+  font-family: var(--cond); background: var(--nit-2); border: 1px solid var(--linia-forta);
+  padding: 2px 8px; margin-right: 7px; color: var(--tinta); letter-spacing: .08em;
+}
+.normes .boto { align-self: flex-start; }
+
+/* Brúixola cap al següent objectiu ----------------------------------------- */
+#brúixola {
+  position: absolute; left: 50%; top: calc(50% - 108px); transform: translateX(-50%);
+  display: grid; place-items: center; gap: 1px; pointer-events: none;
+}
+#brúixola span { font-size: 1.9rem; color: var(--fosfor); text-shadow: 0 0 14px var(--fosfor); line-height: 1; display: block; }
+#brúixola b {
+  font-family: var(--cond); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--tinta); background: rgba(7, 11, 10, .8); padding: 2px 9px; white-space: nowrap;
+}
+#brúixola i { font-style: normal; font-size: .68rem; color: var(--fosfor); font-family: var(--mono); }
+
+/* ==========================================================================
+   VIDA DEL HUD
+   --------------------------------------------------------------------------
+   Res del HUD no apareix ni desapareix de cop. Quan una cosa salta a la
+   pantalla sense avisar, l'ull hi va i perd de vista el joc; amb dues
+   dècimes de transició, el mateix canvi s'entén sense haver de mirar-lo.
+
+   Els avisos que han de cridar l'atenció —una feina acabada, un indicador
+   que es mou— són curts i només surten el cop que passa la cosa: una
+   animació que es repeteix deixa de dir res al segon cop.
+   ========================================================================== */
+
+/* `.ocult` amaga amb `display:none`, i d'allà no se'n pot sortir amb una
+   transició. Per als tres rètols que van i vénen contínuament es canvia per
+   opacitat, que sí que es pot animar i no toca la disposició de res. */
+#accio, #brúixola {
+  transition: opacity .18s ease, transform .18s ease;
+}
+#accio.ocult, #brúixola.ocult {
+  display: flex !important;
+  opacity: 0;
+  pointer-events: none;
+}
+#accio.ocult { transform: translateX(-50%) translateY(7px); }
+#brúixola.ocult { display: grid !important; transform: translateX(-50%) scale(.88); }
+
+/* La targeta sí que atrapa clics, i per això no en té prou amb l'opacitat:
+   la visibilitat espera que s'acabi el fosa per no quedar-se al mig. */
+#targeta {
+  transition: opacity .2s ease, transform .2s cubic-bezier(.2, .9, .2, 1), visibility 0s;
+}
+#targeta.ocult {
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -46%) scale(.97);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s .16s;
+}
+
+/* Una feina acabada: un bot i prou. Dura mig segon i no es repeteix. */
+.tasca.feta.celebra { animation: celebra-tasca .55s cubic-bezier(.25, 1.4, .4, 1); }
+@keyframes celebra-tasca {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16); box-shadow: 0 0 26px -4px var(--fosfor); }
+  100% { transform: scale(1); }
+}
+.tasca.feta.celebra i { animation: celebra-icona .55s ease-out; }
+@keyframes celebra-icona {
+  0% { transform: scale(1) rotate(0); }
+  45% { transform: scale(1.5) rotate(-14deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Un indicador que es mou: verd si va a millor, vermell si va a pitjor. El
+   color de repòs no es toca al final de l'animació, de manera que una xifra
+   en alerta hi torna sola. */
+.ind.millora b { animation: ind-millora .9s ease-out; }
+.ind.empitjora b { animation: ind-empitjora .9s ease-out; }
+@keyframes ind-millora {
+  0% { color: var(--fosfor); text-shadow: 0 0 18px var(--fosfor); transform: translateY(-6px) scale(1.3); }
+  55% { color: var(--fosfor); }
+  100% { transform: none; }
+}
+@keyframes ind-empitjora {
+  0% { color: var(--vermell); text-shadow: 0 0 18px var(--vermell); transform: translateY(6px) scale(1.3); }
+  55% { color: var(--vermell); }
+  100% { transform: none; }
+}

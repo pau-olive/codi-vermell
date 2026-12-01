@@ -1,0 +1,29 @@
+node_modules/
+.env
+dades/partides/
+video/sortida/
+video/narracio/*.mp3
+video/captures/
+tests/informes/*.json
+test-results/
+playwright-report/
+*.log
+mesura-tmp.js
+*-tmp.js
+public/*.tmp.*
+.proves-tmp/
+# el .glb acabat de coure, abans de copiar-lo a public/model/
+eines-3d/sortida/
+# Captures de diagnòstic del model 3D: 52 MB de PNG que no són codi.
+eines-3d/captures/
+# Les sales desades en marxa (el servidor les escriu sol).
+dades/nits/
+dades/veu-cache/
+eines-3d/ia-3d/concept/*.png
+eines-3d/ia-3d/concept/*.log
+eines-3d/ia-3d/tex/*.png
+eines-3d/ia-3d/tex/*.log
+_site/
+test-results-zombis/
+tests/informes/
+__pycache__/
